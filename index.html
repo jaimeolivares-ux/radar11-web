@@ -894,7 +894,7 @@
             </p>
 
             <!-- Formulario -->
-            <form id="pilotForm" class="space-y-4" novalidate>
+           <form id="pilotForm" action="https://formspree.io/f/xnpdkgjg" method="POST" class="space-y-4">
               <div>
                 <label for="coordinatorName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                   Nombre del Coordinador o Entrenador *
@@ -945,7 +945,13 @@
               <div id="formError" class="hidden bg-red-500/10 border border-red-500/40 text-red-300 text-xs rounded-xl px-4 py-3">
                 Por favor, completa todos los campos obligatorios correctamente antes de enviar.
               </div>
-
+              <!-- Casilla obligatoria RGPD y Protección de Menores -->
+              <div class="flex items-start gap-3 my-4 text-left">
+              <input type="checkbox" id="rgpd" name="rgpd_aceptado" value="Aceptado" required class="mt-1 w-4 h-4 rounded border-slate-700 bg-[#050B14] text-radarNeon focus:ring-radarNeon cursor-pointer">
+              <label for="rgpd" class="text-xs text-slate-400 leading-relaxed cursor-pointer">
+              He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad y Protección de Menores</a>, y confirmo que cuento con autorización del club para coordinar el partido piloto. *
+              </label>
+              </div>
               <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-base py-4 rounded-xl shadow-neon transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 mt-2">
                 <span>Reservar mi Partido Piloto Gratis</span>
                 <i class="fa-solid fa-paper-plane text-sm"></i>
@@ -1105,16 +1111,42 @@
 
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      if (!name || !club || !category || !phone || !emailValid) {
+    const rgpdChecked = document.getElementById('rgpd') ? document.getElementById('rgpd').checked : true;
+
+      if (!name || !club || !category || !phone || !emailValid || !rgpdChecked) {
         formError.classList.remove('hidden');
         return;
       }
 
       formError.classList.add('hidden');
-      pilotForm.classList.add('hidden');
-      formSuccess.classList.remove('hidden');
+      const submitBtn = pilotForm.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Enviando solicitud...</span>';
 
-      successSummary.innerHTML = `Gracias, <strong class="text-white">${name}</strong>. Hemos registrado la solicitud para <strong class="text-radarNeon">${club}</strong> (${category}). Te escribiremos al <strong class="text-white">${phone}</strong> en menos de 24 horas para coordinar vuestro partido piloto gratuito.`;
+      fetch('https://formspree.io/f/xnpdkgjg', {
+        method: 'POST',
+        body: new FormData(pilotForm),
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(response => {
+        if (response.ok) {
+          pilotForm.classList.add('hidden');
+          formSuccess.classList.remove('hidden');
+          successSummary.innerHTML = `Gracias, <strong class="text-white">${name}</strong>. Hemos registrado la solicitud para <strong class="text-radarNeon">${club}</strong> (${category}). Te contactaremos en el <strong class="text-white">${phone}</strong> en menos de 24h.`;
+        } else {
+          formError.textContent = 'Hubo un problema al enviar la solicitud. Escríbenos directamente por WhatsApp.';
+          formError.classList.remove('hidden');
+        }
+      })
+      .catch(() => {
+        formError.textContent = 'Error de conexión. Inténtalo de nuevo o escríbenos por WhatsApp.';
+        formError.classList.remove('hidden');
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      });
     });
 
     resetFormBtn.addEventListener('click', () => {
