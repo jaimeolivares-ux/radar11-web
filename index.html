@@ -173,7 +173,7 @@
         <div class="lg:col-span-7 text-left">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-radarCard border border-radarNeon/30 text-radarNeon text-xs font-bold tracking-widest uppercase mb-6">
             <span class="w-2 h-2 rounded-full bg-radarNeon animate-ping"></span>
-            <span>FÚTBOL BASE Y REGIONAL · COMUNIDAD DE MADRID</span>
+           <span>FÚTBOL BASE Y REGIONAL · COMUNIDADES AUTÓNOMAS</span>
           </div>
 
           <h1 class="font-display-sport font-extrabold uppercase text-5xl sm:text-6xl lg:text-7xl xl:text-[82px] text-white leading-[0.96] tracking-tight mb-6">
@@ -850,7 +850,7 @@
           </h2>
 
           <p class="text-slate-300 text-lg leading-relaxed mb-8">
-            Estamos seleccionando clubes referentes de fútbol base y regional en Madrid para demostrar el impacto de <strong class="text-white">Radar11</strong> en campo real. <strong class="text-radarNeon">Analizamos vuestro próximo partido sin coste y sin compromiso.</strong>
+            Estamos seleccionando clubes referentes de fútbol base y regional en España para demostrar el impacto de <strong class="text-white">Radar11</strong> en campo real. <strong class="text-radarNeon">Analizamos vuestro próximo partido sin coste y sin compromiso.</strong>
           </p>
 
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-6 space-y-4 mb-8">
@@ -910,19 +910,67 @@
                   <input type="text" id="clubName" name="clubName" required placeholder="Ej. AD Unión Madrid" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
                 </div>
 
-                <div>
-                  <label for="category" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                    Categoría Principal *
-                  </label>
-                  <select id="category" name="category" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition-colors">
-                    <option value="">Selecciona categoría...</option>
-                    <option value="Juvenil (Div. Honor / Nacional / Preferente)">Juvenil (DH / Nacional / Preferente)</option>
-                    <option value="Juvenil (Primera / Segunda)">Juvenil (Primera / Segunda)</option>
-                    <option value="Senior (Preferente / Primera Regional)">Senior (Preferente / 1ª Regional)</option>
-                    <option value="Cadete / Infantil">Cadete / Infantil</option>
-                    <option value="Toda la Escuela / Cantera">Toda la Escuela / Cantera</option>
-                  </select>
-                </div>
+   <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="requesterProfile" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  Perfil *
+                </label>
+                <select id="requesterProfile" name="perfil" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                  <option value="">Selecciona perfil...</option>
+                  <option value="Club / Coordinación / Cuerpo Técnico">Club / Coordinación / Cuerpo Técnico</option>
+                  <option value="Familia / Jugador">Familia / Jugador</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="regionFederation" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  Comunidad Autónoma *
+                </label>
+                <select id="regionFederation" name="comunidad_federacion" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                  <option value="">Selecciona Comunidad / Federación...</option>
+                  <option value="Comunidad de Madrid (RFFM)">Comunidad de Madrid (RFFM)</option>
+                  <option value="Andalucía (RFAF)">Andalucía (RFAF)</option>
+                  <option value="Cataluña (FCF)">Cataluña (FCF)</option>
+                  <option value="Comunitat Valenciana (FFCV)">Comunitat Valenciana (FFCV)</option>
+                  <option value="Galicia (RFGF)">Galicia (RFGF)</option>
+                  <option value="País Vasco (EFF-FVF)">País Vasco (EFF-FVF)</option>
+                  <option value="Castilla y León (RFCYLF)">Castilla y León (RFCYLF)</option>
+                  <option value="Castilla-La Mancha (FFCM)">Castilla-La Mancha (FFCM)</option>
+                  <option value="Aragón (RFAF Aragón)">Aragón (RFAF Aragón)</option>
+                  <option value="Región de Murcia (FFRM)">Región de Murcia (FFRM)</option>
+                  <option value="Illes Balears (FFIB)">Illes Balears (FFIB)</option>
+                  <option value="Canarias (FIFLP / FTF)">Canarias (FIFLP / FTF)</option>
+                  <option value="Asturias (RFFPA)">Asturias (RFFPA)</option>
+                  <option value="Cantabria (RFCF)">Cantabria (RFCF)</option>
+                  <option value="La Rioja (FRF)">La Rioja (FRF)</option>
+                  <option value="Navarra (FNF)">Navarra (FNF)</option>
+                  <option value="Extremadura (FEX Fútbol)">Extremadura (FEX Fútbol)</option>
+                  <option value="Ceuta / Melilla (RFFCE / RFMF)">Ceuta / Melilla (RFFCE / RFMF)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="category" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                Categoría Principal *
+              </label>
+              <select id="category" name="categoria" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                <option value="">Selecciona categoría federativa...</option>
+                <option value="Prebenjamín (F8)">Prebenjamín (F8)</option>
+                <option value="Benjamín (F8)">Benjamín (F8)</option>
+                <option value="Alevín (Autonómica / Preferente / F8)">Alevín (Autonómica / Preferente / F8)</option>
+                <option value="Alevín (Primera / Segunda / F8)">Alevín (Primera / Segunda / F8)</option>
+                <option value="Infantil (Autonómica / Preferente / F11)">Infantil (Autonómica / Preferente / F11)</option>
+                <option value="Infantil (Primera / Segunda / F11)">Infantil (Primera / Segunda / F11)</option>
+                <option value="Cadete (Autonómica / Preferente / F11)">Cadete (Autonómica / Preferente / F11)</option>
+                <option value="Cadete (Primera / Segunda / F11)">Cadete (Primera / Segunda / F11)</option>
+                <option value="Juvenil (Div. Honor / Nacional / Preferente)">Juvenil (Div. Honor / Nacional / Preferente)</option>
+                <option value="Juvenil (Primera / Segunda / Autonómica)">Juvenil (Primera / Segunda / Autonómica)</option>
+                <option value="Senior / Aficionado (Preferente / Regional)">Senior / Aficionado (Preferente / Regional)</option>
+                <option value="Fútbol Femenino (Base / Regional)">Fútbol Femenino (Base / Regional)</option>
+                <option value="Toda la Escuela / Cantera">Toda la Escuela / Cantera</option>
+              </select>
+            </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
