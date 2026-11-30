@@ -714,7 +714,9 @@
 
       </div>
     </div>
-   <!-- EJEMPLOS ADICIONALES INTERACTIVOS: ENEKO LARRAÑAGA (F8) Y LAIA PUIG (EQUIPO/FEMENINO) -->
+  
+  </section>
+<!-- EJEMPLOS ADICIONALES INTERACTIVOS: ENEKO LARRAÑAGA (F8) Y LAIA PUIG (EQUIPO/FEMENINO) -->
       <div class="max-w-5xl mx-auto mt-10 grid lg:grid-cols-2 gap-6">
 
         <!-- FICHA INTERACTIVA 1: ENEKO LARRAÑAGA (FÚTBOL 8 · PAÍS VASCO) -->
@@ -819,9 +821,169 @@
                   <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
                   <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
                   <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <ellipse cx="395" cy="125" rx
-  </section>
+                  <ellipse cx="395" cy="125" rx="95" ry="62" fill="url(#enekoHeatHot)" />
+                  <ellipse cx="330" cy="175" rx="85" ry="58" fill="url(#enekoHeatCool)" />
+                </svg>
+              </div>
+              <p class="text-xs text-slate-300">
+                Alta actividad en banda izquierda y zona de tres cuartos ofensivos en Fútbol 8 (muestra ilustrativa).
+              </p>
+            </div>
 
+            <!-- Clips Eneko -->
+            <div id="eneko-panel-clips" class="eneko-panel hidden space-y-3">
+              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[11px] font-bold text-radarNeon uppercase">1ª Parte · Control y Pared</span>
+                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Recepción orientada y devolución al primer toque</p>
+                <p class="text-xs text-slate-400 mt-0.5">Clip formativo · 0:11s (muestra ilustrativa)</p>
+              </div>
+              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[11px] font-bold text-amber-400 uppercase">2ª Parte · Desmarque y Asistencia</span>
+                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Ruptura por banda y centro raso al segundo palo</p>
+                <p class="text-xs text-slate-400 mt-0.5">Clip formativo · 0:14s (muestra ilustrativa)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 py-3 bg-[#070E1A] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Datos ilustrativos · Cantera F8</span>
+            <span class="text-radarNeon font-semibold">EFF-FVF</span>
+          </div>
+        </div>
+
+        <!-- FICHA INTERACTIVA 2: LAIA PUIG (CATALUÑA · EQUIPO Y PERFIL INDIVIDUAL) -->
+        <div class="bg-radarCard border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+          <div class="bg-gradient-to-r from-[#0A1426] via-[#0F1E36] to-[#0A1426] p-6 border-b border-slate-800 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-[#050B14] border-2 border-sky-400 flex flex-col items-center justify-center flex-shrink-0">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
+                <span class="font-display-sport font-extrabold text-2xl text-sky-400 leading-none">#6</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded-md bg-sky-400/15 border border-sky-400/30 text-sky-400 text-[11px] font-bold uppercase">
+                    Muestra Ficticia · Equipo
+                  </span>
+                  <span class="text-xs text-slate-400">Cataluña (FCF)</span>
+                </div>
+                <h4 class="font-display-sport font-extrabold uppercase text-xl sm:text-2xl text-white leading-tight">
+                  Laia Puig
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-300">
+                  17 años · <strong class="text-white">Pivote / Organizadora</strong> · Fútbol Femenino
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-[#050B14]/80 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-center flex-shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Índice</span>
+              <span class="font-display-sport font-extrabold text-2xl text-sky-400">8.5</span>
+            </div>
+          </div>
+
+          <!-- Pestañas de Laia -->
+          <div class="bg-[#070E1A] px-4 border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-bold">
+            <button type="button" data-laia-tab="stats" class="laia-tab py-3 px-3 border-b-2 border-sky-400 text-sky-400 whitespace-nowrap">
+              Estadísticas
+            </button>
+            <button type="button" data-laia-tab="heatmap" class="laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+              Mapa de Calor
+            </button>
+            <button type="button" data-laia-tab="clips" class="laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+              Clips (2)
+            </button>
+          </div>
+
+          <div class="p-6 flex-1">
+            <!-- Stats Laia -->
+            <div id="laia-panel-stats" class="laia-panel space-y-4">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-1">
+                  <span class="font-semibold text-white">Salida limpia y progresión de balón</span>
+                  <span class="font-bold text-sky-400">76%</span>
+                </div>
+                <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
+                  <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width: 76%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-1">
+                  <span class="font-semibold text-white">Precisión en pases entre líneas</span>
+                  <span class="font-bold text-sky-400">82%</span>
+                </div>
+                <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
+                  <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width: 82%"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-1 text-center">
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                  <p class="font-display-sport font-extrabold text-xl text-sky-400">6.4 s</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Repliegue equipo</p>
+                </div>
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                  <p class="font-display-sport font-extrabold text-xl text-white">13</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Llegadas al área</p>
+                </div>
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                  <p class="font-display-sport font-extrabold text-xl text-white">9.8 km</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Distancia est.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mapa de Calor Laia -->
+            <div id="laia-panel-heatmap" class="laia-panel hidden space-y-3">
+              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                <svg viewBox="0 0 600 380" class="w-full h-auto rounded-xl">
+                  <defs>
+                    <radialGradient id="laiaHeatHot" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+                      <stop offset="55%" stop-color="#00E676" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="laiaHeatWarm" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.8" />
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect x="10" y="10" width="580" height="360" rx="10" fill="#0d2e22" stroke="#34d399" stroke-width="2" />
+                  <line x1="300" y1="10" x2="300" y2="370" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                  <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                  <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                  <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                  <ellipse cx="275" cy="195" rx="95" ry="68" fill="url(#laiaHeatHot)" />
+                  <ellipse cx="365" cy="175" rx="75" ry="52" fill="url(#laiaHeatWarm)" />
+                </svg>
+              </div>
+              <p class="text-xs text-slate-300">
+                Zona de base y organización en campo propio/medio con incorporaciones a carril central (muestra ilustrativa · FCF).
+              </p>
+            </div>
+
+            <!-- Clips Laia -->
+            <div id="laia-panel-clips" class="laia-panel hidden space-y-3">
+              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[11px] font-bold text-sky-400 uppercase">Min 19' · Organización y Pase</span>
+                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Orientación del juego y envío a banda opuesta</p>
+                <p class="text-xs text-slate-400 mt-0.5">Clip táctico · 0:15s (muestra ilustrativa)</p>
+              </div>
+              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[11px] font-bold text-radarNeon uppercase">Min 54' · Basculación y Robo</span>
+                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Cierre de línea interior y recuperación rápida</p>
+                <p class="text-xs text-slate-400 mt-0.5">Clip táctico · 0:13s (muestra ilustrativa)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 py-3 bg-[#070E1A] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Datos ilustrativos · Equipo y Cuerpo Técnico</span>
+            <span class="text-sky-400 font-semibold">FCF</span>
+          </div>
+        </div>
+
+      </div>
   <!-- =========================================================
        5. SECCIÓN TRIPARTITA: UN ECOSISTEMA DONDE GANAN LOS TRES
        ========================================================= -->
