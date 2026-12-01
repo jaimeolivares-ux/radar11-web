@@ -86,7 +86,7 @@
 <body class="antialiased selection:bg-radarNeon selection:text-radarBg">
 
   <!-- =========================================================
-       1. NAVBAR FIJA (SIN BOTÓN VERDE CONSTANTE + ACCESO CUENTA)
+1. NAVBAR FIJA (SIN BOTÓN VERDE CONSTANTE + ACCESO CUENTA)
        ========================================================= -->
   <header class="fixed top-0 inset-x-0 z-50 bg-[#050B14]/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
@@ -148,7 +148,7 @@
         </div>
 
         <div id="authUserButtons" class="hidden items-center gap-2 sm:gap-3">
-          <button type="button" onclick="showPlayerDashboard()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-radarNeon/15 border border-radarNeon/50 text-radarNeon text-xs sm:text-sm font-bold hover:bg-radarNeon/25 transition-colors">
+          <button type="button" onclick="renderUserProfile()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-radarNeon/15 border border-radarNeon/50 text-radarNeon text-xs sm:text-sm font-bold hover:bg-radarNeon/25 transition-colors">
             <i class="fa-solid fa-user-check"></i>
             <span id="navPlayerName">Mi Perfil</span>
           </button>
@@ -181,7 +181,7 @@
   </header>
 
   <!-- =========================================================
-       VISTA PRIVADA DEL JUGADOR (TRAS INICIAR SESIÓN)
+       VISTA PRIVADA DEL JUGADOR (TRAS INICIAR SESIÓN O REGISTRARSE)
        ========================================================= -->
   <section id="playerDashboardView" class="hidden pt-28 pb-24 min-h-screen radar-grid-bg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -198,22 +198,18 @@
               <span class="px-2.5 py-0.5 rounded-md bg-radarNeon/15 border border-radarNeon/30 text-radarNeon text-xs font-bold uppercase">
                 Espacio Personal del Jugador
               </span>
-              <span id="dashAgeBadge" class="text-xs font-medium text-slate-400">Mayor de edad · Verificado</span>
+              <span id="dashAgeBadge" class="text-xs font-medium text-slate-400">Mayor de edad (18+)</span>
             </div>
             <h1 id="dashPlayerName" class="font-display-sport font-extrabold uppercase text-3xl sm:text-4xl text-white">
-              Alejandro Martín
+              Jugador Radar11
             </h1>
             <p id="dashPlayerMeta" class="text-sm text-slate-300">
-              Mediocentro · Juvenil Preferente · Temporada 2026/27
+              Mediocentro · Temporada 2026/27
             </p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <div class="bg-[#050B14] border border-slate-800 rounded-2xl px-4 py-2.5 text-center">
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Rating Medio</span>
-            <span class="font-display-sport font-extrabold text-2xl text-radarNeon">8.6</span>
-          </div>
           <button type="button" onclick="showPublicSite()" class="px-4 py-3 rounded-xl bg-[#050B14] hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-white transition-colors">
             <i class="fa-solid fa-globe mr-1.5 text-radarNeon"></i> Ver web pública
           </button>
@@ -223,84 +219,74 @@
         </div>
       </div>
 
-      <!-- Resumen rápido de temporada -->
+      <!-- Resumen rápido de temporada (dinámico por usuario) -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
-          <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Partidos analizados</p>
-          <p class="font-display-sport font-extrabold text-3xl text-white mt-1">14 jornadas</p>
-          <p class="text-xs text-radarNeon mt-1">Último actualizado: Jornada 14</p>
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Rating medio / Partidos</p>
+          <p id="statAvgRating" class="font-display-sport font-extrabold text-3xl text-radarNeon mt-1">—</p>
+          <p id="statMatches" class="text-xs text-slate-400 mt-1">0 partidos</p>
         </div>
         <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
           <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Minutos auditados</p>
-          <p class="font-display-sport font-extrabold text-3xl text-white mt-1">1.180'</p>
-          <p class="text-xs text-slate-400 mt-1">84% de minutos disputados</p>
+          <p id="statMinutes" class="font-display-sport font-extrabold text-3xl text-white mt-1">0'</p>
+          <p class="text-xs text-slate-400 mt-1">Acumulado de partidos subidos</p>
         </div>
         <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
           <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Pases progresivos</p>
-          <p class="font-display-sport font-extrabold text-3xl text-radarNeon mt-1">14.2 / 90'</p>
-          <p class="text-xs text-slate-400 mt-1">+82% sobre media de liga</p>
+          <p id="statProg90" class="font-display-sport font-extrabold text-3xl text-radarNeon mt-1">0.0 / 90'</p>
+          <p class="text-xs text-slate-400 mt-1">Promedio normalizado a 90 min</p>
         </div>
         <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
           <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Clips disponibles</p>
-          <p class="font-display-sport font-extrabold text-3xl text-white mt-1">28 jugadas</p>
-          <p class="text-xs text-sky-400 mt-1">Listos para reel o descarga</p>
+          <p id="statClips" class="font-display-sport font-extrabold text-3xl text-white mt-1">0 jugadas</p>
+          <p class="text-xs text-sky-400 mt-1">Recortes registrados por partido</p>
         </div>
       </div>
 
-      <!-- Historial de partidos del jugador -->
+      <!-- Formulario para añadir un partido nuevo -->
+      <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
+        <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white mb-1">
+          Añadir partido a mi perfil
+        </h2>
+        <p class="text-sm text-slate-400 mb-5">
+          Cada partido que guardes actualizará tu valoración media, minutos y métricas al instante.
+        </p>
+
+        <form id="addMatchForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <input type="text" id="matchOpponent" required placeholder="Rival (Ej. CD Unión)" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="text" id="matchDate" placeholder="Jornada o fecha (Ej. J15)" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="text" id="matchResult" placeholder="Resultado (Ej. Victoria 2-1)" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="number" id="matchMinutes" min="0" max="130" required placeholder="Minutos jugados (Ej. 90)" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+
+          <input type="number" id="matchRating" step="0.1" min="0" max="10" required placeholder="Valoración (Ej. 8.5)" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="number" id="matchProgPasses" min="0" value="0" placeholder="Pases progresivos" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="number" id="matchRecoveries" min="0" value="0" placeholder="Recuperaciones" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="number" id="matchClips" min="0" value="0" placeholder="Nº de clips" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+
+          <input type="number" id="matchGoals" min="0" value="0" placeholder="Goles" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="number" id="matchAssists" min="0" value="0" placeholder="Asistencias" class="bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="url" id="matchVideoUrl" placeholder="Enlace de vídeo / YouTube (opcional)" class="sm:col-span-2 bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+
+          <button type="submit" class="sm:col-span-2 lg:col-span-4 bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
+            Guardar partido y actualizar métricas
+          </button>
+        </form>
+      </div>
+
+      <!-- Historial dinámico de partidos del usuario -->
       <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white">
               Mis partidos analizados
             </h2>
-            <p class="text-sm text-slate-400">Accede al detalle de cada encuentro, valoración y jugadas recortadas.</p>
-          </div>
-          <a href="#piloto" onclick="showPublicSite()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-radarNeon text-[#050B14] font-bold text-xs sm:text-sm hover:bg-[#19ff8c] transition-colors">
-            <i class="fa-solid fa-plus"></i> Solicitar análisis de partido
-          </a>
-        </div>
-
-        <div class="space-y-3">
-          <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="text-xs font-bold uppercase text-radarNeon">Jornada 14 · Victoria 3-1</span>
-              <p class="text-base font-bold text-white mt-0.5">CD Unión vs. Rayo Vallecano B</p>
-              <p class="text-xs text-slate-400 mt-0.5">90' jugados · 15 pases progresivos · 9 recuperaciones · 4 clips</p>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1.5 rounded-xl bg-radarNeon/15 border border-radarNeon/40 font-display-sport font-extrabold text-xl text-radarNeon">8.8</span>
-              <button type="button" onclick="openMatchDetail('Jornada 14 · CD Unión vs. Rayo Vallecano B (Rating 8.8)', '15 pases progresivos, 9 recuperaciones y participación directa en el segundo gol tras robo en campo rival.')" class="px-3.5 py-2 rounded-xl bg-radarCard hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white">
-                Ver informe
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="text-xs font-bold uppercase text-sky-400">Jornada 13 · Empate 1-1</span>
-              <p class="text-base font-bold text-white mt-0.5">Getafe CF B vs. CD Unión</p>
-              <p class="text-xs text-slate-400 mt-0.5">86' jugados · 13 pases progresivos · 8 recuperaciones · 3 clips</p>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1.5 rounded-xl bg-sky-400/15 border border-sky-400/40 font-display-sport font-extrabold text-xl text-sky-400">8.4</span>
-              <button type="button" onclick="openMatchDetail('Jornada 13 · Getafe CF B vs. CD Unión (Rating 8.4)', '88% de precisión en pase bajo presión y 10.6 km estimados con gran despliegue en transición defensiva.')" class="px-3.5 py-2 rounded-xl bg-radarCard hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white">
-                Ver informe
-              </button>
-            </div>
+            <p class="text-sm text-slate-400">Historial propio de tu cuenta actualizado con cada encuentro añadido.</p>
           </div>
         </div>
 
-        <div id="matchDetailBox" class="hidden mt-5 bg-[#050B14] border border-radarNeon/40 rounded-2xl p-5 flex items-start justify-between gap-4">
-          <div>
-            <p id="matchDetailTitle" class="font-bold text-white text-base"></p>
-            <p id="matchDetailSummary" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
-          </div>
-          <button type="button" onclick="document.getElementById('matchDetailBox').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-white">
-            Cerrar ✕
-          </button>
-        </div>
+        <div id="playerMatchesList" class="space-y-3"></div>
       </div>
+
     </div>
   </section>
 
@@ -1419,7 +1405,7 @@
   </div><!-- /#publicSiteContent -->
 
   <!-- =========================================================
-       7. FOOTER LIMPIO CON ENLACES FUNCIONALES
+7. FOOTER LIMPIO CON ENLACES FUNCIONALES
        ========================================================= -->
   <footer class="bg-[#03070E] border-t border-slate-800/90 py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1568,7 +1554,8 @@
        SCRIPTS INTERACTIVOS
        ========================================================= -->
   <script>
-    const SESSION_KEY = 'radar11_player_session';
+    const USERS_KEY = 'radar11_users_db';
+    const ACTIVE_EMAIL_KEY = 'radar11_active_user_email';
 
     // 1. Menú móvil
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -1642,25 +1629,104 @@
       document.getElementById('piloto').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 5. Sistema de sesión y redirección al perfil del jugador
-    function getSession() {
+    // 5. Sistema de usuarios, perfil propio y cálculo dinámico de partidos
+    function loadUsers() {
       try {
-        return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
       } catch {
-        return null;
+        return {};
       }
     }
 
-    function showPlayerDashboard() {
-      const session = getSession();
-      if (!session) return;
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      const email = localStorage.getItem(ACTIVE_EMAIL_KEY);
+      if (!email) return null;
+      const users = loadUsers();
+      return users[email.toLowerCase()] || null;
+    }
+
+    function setActiveUser(email) {
+      localStorage.setItem(ACTIVE_EMAIL_KEY, email.toLowerCase());
+    }
+
+    function computePlayerStats(matches = []) {
+      if (!matches.length) {
+        return {
+          matchCount: 0,
+          totalMinutes: 0,
+          avgRating: '—',
+          progressivePer90: '0.0',
+          totalClips: 0
+        };
+      }
+
+      const matchCount = matches.length;
+      const totalMinutes = matches.reduce((acc, m) => acc + Number(m.minutes || 0), 0);
+      const totalProgressive = matches.reduce((acc, m) => acc + Number(m.progressivePasses || 0), 0);
+      const totalClips = matches.reduce((acc, m) => acc + Number(m.clips || 0), 0);
+      const avgRatingNum = matches.reduce((acc, m) => acc + Number(m.rating || 0), 0) / matchCount;
+      const factor90 = totalMinutes > 0 ? totalMinutes / 90 : 1;
+
+      return {
+        matchCount,
+        totalMinutes,
+        avgRating: avgRatingNum.toFixed(1),
+        progressivePer90: (totalProgressive / factor90).toFixed(1),
+        totalClips
+      };
+    }
+
+    function renderUserProfile(user = getCurrentUser()) {
+      if (!user) return;
+      const stats = computePlayerStats(user.matches);
 
       document.getElementById('publicSiteContent').classList.add('hidden');
       document.getElementById('playerDashboardView').classList.remove('hidden');
-      document.getElementById('dashPlayerName').textContent = session.name || 'Alejandro Martín';
-      document.getElementById('dashPlayerMeta').textContent = `${session.position || 'Mediocentro'} · ${session.email} · Temporada 2026/27`;
-      document.getElementById('dashAgeBadge').textContent = session.ageGroup || 'Mayor de edad (18+)';
-      document.getElementById('navPlayerName').textContent = session.name ? session.name.split(' ')[0] : 'Mi Perfil';
+
+      document.getElementById('dashPlayerName').textContent = user.name;
+      document.getElementById('dashPlayerMeta').textContent = `${user.position} · ${user.email} · Temporada 2026/27`;
+      document.getElementById('dashAgeBadge').textContent = user.ageGroup || 'Mayor de edad (18+)';
+      document.getElementById('navPlayerName').textContent = user.name.split(' ')[0];
+
+      document.getElementById('statAvgRating').textContent = stats.avgRating;
+      document.getElementById('statMatches').textContent = `${stats.matchCount} ${stats.matchCount === 1 ? 'partido' : 'partidos'}`;
+      document.getElementById('statMinutes').textContent = `${stats.totalMinutes}'`;
+      document.getElementById('statProg90').textContent = `${stats.progressivePer90} / 90'`;
+      document.getElementById('statClips').textContent = `${stats.totalClips} ${stats.totalClips === 1 ? 'jugada' : 'jugadas'}`;
+
+      const listEl = document.getElementById('playerMatchesList');
+      if (!user.matches.length) {
+        listEl.innerHTML = `
+          <div class="bg-[#050B14] border border-dashed border-slate-700 rounded-2xl p-6 text-center text-sm text-slate-400">
+            Aún no has añadido ningún partido. Usa el formulario de arriba para registrar el primero.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = user.matches
+          .slice()
+          .reverse()
+          .map(m => `
+            <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase text-radarNeon">${m.date} · ${m.result}</span>
+                <p class="text-base font-bold text-white mt-0.5">${m.opponent}</p>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  ${m.minutes}' jugados · ${m.progressivePasses} pases prog. · ${m.recoveries} recuperaciones · ${m.goals}G / ${m.assists}A · ${m.clips} clips
+                </p>
+                ${m.videoUrl ? `<a href="${m.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-radarNeon hover:underline mt-1">Ver vídeo vinculado ↗</a>` : ''}
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-radarNeon/15 border border-radarNeon/40 font-display-sport font-extrabold text-xl text-radarNeon self-start sm:self-center">
+                ${Number(m.rating).toFixed(1)}
+              </span>
+            </div>
+          `)
+          .join('');
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1670,11 +1736,11 @@
     }
 
     function updateAuthUI() {
-      const session = getSession();
+      const user = getCurrentUser();
       const guestBtns = document.getElementById('authGuestButtons');
       const userBtns = document.getElementById('authUserButtons');
 
-      if (session) {
+      if (user) {
         guestBtns.classList.add('hidden');
         userBtns.classList.remove('hidden');
         userBtns.classList.add('flex');
@@ -1714,58 +1780,87 @@
     }
 
     function logoutUser() {
-      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(ACTIVE_EMAIL_KEY);
       updateAuthUI();
       showPublicSite();
     }
 
-    function openMatchDetail(title, summary) {
-      const box = document.getElementById('matchDetailBox');
-      document.getElementById('matchDetailTitle').textContent = title;
-      document.getElementById('matchDetailSummary').textContent = summary;
-      box.classList.remove('hidden');
-    }
-
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const derivedName = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) || 'Jugador Radar11';
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const users = loadUsers();
 
-      localStorage.setItem(SESSION_KEY, JSON.stringify({
-        name: derivedName,
-        email,
-        position: 'Mediocentro',
-        ageGroup: 'Mayor de edad (18+)'
-      }));
+      if (!users[email]) {
+        const derivedName = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) || 'Jugador Radar11';
+        users[email] = {
+          name: derivedName,
+          email,
+          position: 'Mediocentro',
+          ageGroup: 'Mayor de edad (18+)',
+          matches: []
+        };
+        saveUsers(users);
+      }
 
+      setActiveUser(email);
       closeAuthModal();
       updateAuthUI();
-      showPlayerDashboard();
+      renderUserProfile(users[email]);
     });
 
     document.getElementById('registerForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
       const position = document.getElementById('regPosition').value.trim() || 'Jugador';
       const ageGroup = document.getElementById('regAgeGroup').value;
 
-      localStorage.setItem(SESSION_KEY, JSON.stringify({
+      const users = loadUsers();
+      users[email] = {
         name,
         email,
         position,
-        ageGroup
-      }));
+        ageGroup,
+        matches: users[email]?.matches || []
+      };
 
+      saveUsers(users);
+      setActiveUser(email);
       closeAuthModal();
       updateAuthUI();
-      showPlayerDashboard();
+      renderUserProfile(users[email]);
     });
 
-    // Al cargar la página, si hay sesión de jugador activa, redirige directo a su perfil
-    if (getSession()) {
-      updateAuthUI();
-      showPlayerDashboard();
+    document.getElementById('addMatchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const currentUser = getCurrentUser();
+      if (!currentUser) return;
+
+      const newMatch = {
+        id: Date.now(),
+        opponent: document.getElementById('matchOpponent').value.trim(),
+        date: document.getElementById('matchDate').value.trim() || 'Partido',
+        result: document.getElementById('matchResult').value.trim() || 'Registrado',
+        minutes: Number(document.getElementById('matchMinutes').value || 0),
+        rating: Number(document.getElementById('matchRating').value || 0),
+        progressivePasses: Number(document.getElementById('matchProgPasses').value || 0),
+        recoveries: Number(document.getElementById('matchRecoveries').value || 0),
+        clips: Number(document.getElementById('matchClips').value || 0),
+        goals: Number(document.getElementById('matchGoals').value || 0),
+        assists: Number(document.getElementById('matchAssists').value || 0),
+        videoUrl: document.getElementById('matchVideoUrl').value.trim()
+      };
+
+      const users = loadUsers();
+      users[currentUser.email].matches.push(newMatch);
+      saveUsers(users);
+      e.target.reset();
+      renderUserProfile(users[currentUser.email]);
+    });
+
+    updateAuthUI();
+    if (getCurrentUser()) {
+      renderUserProfile();
     }
 
     // 6. Validación y envío del formulario
