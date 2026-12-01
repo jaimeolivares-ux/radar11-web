@@ -86,13 +86,13 @@
 <body class="antialiased selection:bg-radarNeon selection:text-radarBg">
 
   <!-- =========================================================
-       1. NAVBAR FIJA CON LOGO VECTORIAL FIEL DE RADAR11
+       1. NAVBAR FIJA (SIN BOTÓN VERDE CONSTANTE + ACCESO CUENTA)
        ========================================================= -->
   <header class="fixed top-0 inset-x-0 z-50 bg-[#050B14]/90 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       
-      <!-- Logo Radar11 (Balón + Radar neón + Tipografía inclinada) -->
-      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+      <!-- Logo Radar11 -->
+      <a href="#top" onclick="showPublicSite()" class="flex items-center gap-3 group focus:outline-none flex-shrink-0">
         <div class="relative w-11 h-11 flex-shrink-0">
           <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_10px_rgba(0,230,118,0.45)]" aria-label="Isotipo Radar11">
             <defs>
@@ -104,9 +104,7 @@
                 <circle cx="50" cy="50" r="44" />
               </clipPath>
             </defs>
-            <!-- Base oscura del balón -->
             <circle cx="50" cy="50" r="44" fill="#050B14" stroke="#FFFFFF" stroke-width="4.5" />
-            <!-- Gajos blancos exteriores del balón clásico -->
             <g clip-path="url(#ballClipNav)" fill="#FFFFFF">
               <polygon points="50,3 66,14 58,25 42,25 34,14" />
               <polygon points="94,35 89,54 76,50 75,33 86,23" />
@@ -114,16 +112,13 @@
               <polygon points="22,87 13,71 26,64 38,75 34,90" />
               <polygon points="78,87 66,90 62,75 74,64 87,71" />
             </g>
-            <!-- Anillos concéntricos de radar verde neón -->
             <circle cx="50" cy="50" r="26" fill="none" stroke="#00E676" stroke-width="2.6" opacity="0.85" />
             <circle cx="50" cy="50" r="17" fill="none" stroke="#00E676" stroke-width="2.6" opacity="0.9" />
             <circle cx="50" cy="50" r="8.5" fill="none" stroke="#00E676" stroke-width="2.4" />
-            <!-- Haz de barrido luminoso animado -->
             <g class="radar-beam-spin">
               <path d="M50,50 L76,20 A38,38 0 0,1 87,38 Z" fill="url(#beamGradNav)" />
               <line x1="50" y1="50" x2="78" y2="22" stroke="#00E676" stroke-width="3.2" stroke-linecap="round" />
             </g>
-            <!-- Punto central -->
             <circle cx="50" cy="50" r="4.2" fill="#00E676" />
           </svg>
         </div>
@@ -134,19 +129,34 @@
       </a>
 
       <!-- Enlaces Desktop -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#como-funciona" class="hover:text-radarNeon transition-colors">Cómo funciona</a>
-        <a href="#pasaporte" class="hover:text-radarNeon transition-colors">Pasaporte Deportivo</a>
-        <a href="#ecosistema" class="hover:text-radarNeon transition-colors">Clubes y Scouts</a>
-        <a href="#piloto" class="hover:text-radarNeon transition-colors">Clubes Fundadores</a>
+      <nav id="publicNavLinks" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#como-funciona" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Cómo funciona</a>
+        <a href="#pasaporte" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Pasaporte Deportivo</a>
+        <a href="#ecosistema" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Clubes y Scouts</a>
+        <a href="#piloto" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Clubes Fundadores</a>
       </nav>
 
-      <!-- CTA Principal + Botón Menú Móvil -->
-      <div class="flex items-center gap-3">
-        <a href="#piloto" class="inline-flex items-center gap-2 bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-bold text-sm px-5 py-2.5 rounded-xl shadow-neon transition-all transform hover:-translate-y-0.5">
-          <span>Probar Partido Gratis</span>
-          <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
+      <!-- Zona de Cuenta: Iniciar Sesión / Registrarse (o Perfil Activo) -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div id="authGuestButtons" class="flex items-center gap-2 sm:gap-2.5">
+          <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl border border-slate-700 hover:border-radarNeon/60 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-colors">
+            Iniciar sesión
+          </button>
+          <button type="button" onclick="openAuthModal('register')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-radarCard hover:bg-slate-800 border border-radarNeon/40 text-radarNeon text-xs sm:text-sm font-bold transition-colors">
+            Regístrate
+          </button>
+        </div>
+
+        <div id="authUserButtons" class="hidden items-center gap-2 sm:gap-3">
+          <button type="button" onclick="showPlayerDashboard()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-radarNeon/15 border border-radarNeon/50 text-radarNeon text-xs sm:text-sm font-bold hover:bg-radarNeon/25 transition-colors">
+            <i class="fa-solid fa-user-check"></i>
+            <span id="navPlayerName">Mi Perfil</span>
+          </button>
+          <button type="button" onclick="logoutUser()" class="px-3 py-2 rounded-xl border border-slate-700 hover:border-red-400/50 text-slate-300 hover:text-red-300 text-xs font-semibold transition-colors">
+            Salir
+          </button>
+        </div>
+
         <button id="mobileMenuBtn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-radarCard border border-slate-800 text-slate-200 hover:text-radarNeon">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
@@ -154,1165 +164,1269 @@
     </div>
 
     <!-- Menú Móvil Desplegable -->
-    <div id="mobileMenu" class="hidden md:hidden bg-[#0A1322] border-b border-slate-800 px-6 py-5 space-y-4">
-      <a href="#como-funciona" class="block text-base font-medium text-slate-200 hover:text-radarNeon">Cómo funciona</a>
-      <a href="#pasaporte" class="block text-base font-medium text-slate-200 hover:text-radarNeon">Pasaporte Deportivo</a>
-      <a href="#ecosistema" class="block text-base font-medium text-slate-200 hover:text-radarNeon">Para Clubes y Scouts</a>
-      <a href="#piloto" class="block text-base font-medium text-radarNeon font-semibold">Solicitar Partido Piloto Gratis</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0A1322] border-b border-slate-800 px-6 py-5 space-y-3.5">
+      <a href="#como-funciona" onclick="showPublicSite()" class="block text-base font-medium text-slate-200 hover:text-radarNeon">Cómo funciona</a>
+      <a href="#pasaporte" onclick="showPublicSite()" class="block text-base font-medium text-slate-200 hover:text-radarNeon">Pasaporte Deportivo</a>
+      <a href="#ecosistema" onclick="showPublicSite()" class="block text-base font-medium text-slate-200 hover:text-radarNeon">Clubes y Scouts</a>
+      <a href="#piloto" onclick="showPublicSite()" class="block text-base font-medium text-slate-200 hover:text-radarNeon">Clubes Fundadores</a>
+      <div class="pt-3 border-t border-slate-800 flex gap-3">
+        <button type="button" onclick="openAuthModal('login'); mobileMenu.classList.add('hidden')" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-white">
+          Iniciar sesión
+        </button>
+        <button type="button" onclick="openAuthModal('register'); mobileMenu.classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-radarNeon text-[#050B14] text-sm font-extrabold">
+          Regístrate
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================
-       2. HERO SECTION DE ALTO IMPACTO
+       VISTA PRIVADA DEL JUGADOR (TRAS INICIAR SESIÓN)
        ========================================================= -->
-  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 radar-grid-bg border-b border-slate-800/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        
-        <!-- Columna Izquierda: Mensaje Principal -->
-        <div class="lg:col-span-7 text-left">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-radarCard border border-radarNeon/30 text-radarNeon text-xs font-bold tracking-widest uppercase mb-6">
-            <span class="w-2 h-2 rounded-full bg-radarNeon animate-ping"></span>
-           <span>FÚTBOL BASE Y REGIONAL · COMUNIDADES AUTÓNOMAS</span>
-          </div>
-
-          <h1 class="font-display-sport font-extrabold uppercase text-5xl sm:text-6xl lg:text-7xl xl:text-[82px] text-white leading-[0.96] tracking-tight mb-6">
-            EL TALENTO <br class="hidden sm:inline" />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-radarNeon via-[#4ade80] to-emerald-400">
-              MERECE SER VISTO.
-            </span>
-          </h1>
-
-          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-9">
-            Convertimos los vídeos que ya grabáis cada fin de semana en <strong class="text-white font-semibold">estadísticas verificadas, mapas de calor y clips individuales</strong> para que tus jugadores lleguen al radar de ojeadores y canteras. Sin comprar cámaras ni contratar analistas.
-          </p>
-
-          <!-- Botones de Acción -->
-          <div class="flex flex-col sm:flex-row gap-4 mb-10">
-            <a href="#piloto" class="inline-flex justify-center items-center gap-3 bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-base px-8 py-4 rounded-xl shadow-neonStrong transition-all transform hover:-translate-y-0.5">
-              <i class="fa-solid fa-play"></i>
-              <span>Solicitar Partido Piloto Gratis</span>
-            </a>
-            <a href="#pasaporte" class="inline-flex justify-center items-center gap-3 bg-radarCard hover:bg-slate-800 text-white border border-slate-700 hover:border-radarNeon/50 font-semibold text-base px-8 py-4 rounded-xl transition-all">
-              <i class="fa-regular fa-id-card text-radarNeon"></i>
-              <span>Ver Ejemplo de Ficha</span>
-            </a>
-          </div>
-
-          <!-- Indicadores de Valor Rápido -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon">
-                <i class="fa-solid fa-video-slash text-sm"></i>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">0 € en hardware</p>
-                <p class="text-xs text-slate-400">Usa tu móvil o cámara actual</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon">
-                <i class="fa-solid fa-bolt text-sm"></i>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">Entrega en 48h</p>
-                <p class="text-xs text-slate-400">Listo cada lunes por la mañana</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon">
-                <i class="fa-solid fa-shield-halved text-sm"></i>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">Control del Club</p>
-                <p class="text-xs text-slate-400">100% adaptado a RGPD</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Columna Derecha: Visual del Emblema + Tarjeta de Señal en Vivo -->
-        <div class="lg:col-span-5">
-          <div class="relative bg-gradient-to-b from-radarCard to-radarSurface border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
-            <!-- Brillo superior -->
-            <div class="absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-radarNeon to-transparent"></div>
-
-            <!-- Emblema Central de Marca -->
-            <div class="flex flex-col items-center text-center pb-6 border-b border-slate-800/80">
-              <div class="w-24 h-24 mb-3">
-                <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_22px_rgba(0,230,118,0.4)]">
-                  <defs>
-                    <linearGradient id="beamGradHero" x1="50" y1="50" x2="88" y2="18" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#00E676" stop-opacity="0.95" />
-                      <stop offset="100%" stop-color="#00E676" stop-opacity="0.05" />
-                    </linearGradient>
-                    <clipPath id="ballClipHero">
-                      <circle cx="50" cy="50" r="44" />
-                    </clipPath>
-                  </defs>
-                  <circle cx="50" cy="50" r="44" fill="#050B14" stroke="#FFFFFF" stroke-width="4.5" />
-                  <g clip-path="url(#ballClipHero)" fill="#FFFFFF">
-                    <polygon points="50,3 66,14 58,25 42,25 34,14" />
-                    <polygon points="94,35 89,54 76,50 75,33 86,23" />
-                    <polygon points="6,35 14,23 25,33 24,50 11,54" />
-                    <polygon points="22,87 13,71 26,64 38,75 34,90" />
-                    <polygon points="78,87 66,90 62,75 74,64 87,71" />
-                  </g>
-                  <circle cx="50" cy="50" r="26" fill="none" stroke="#00E676" stroke-width="2.6" opacity="0.85" />
-                  <circle cx="50" cy="50" r="17" fill="none" stroke="#00E676" stroke-width="2.6" opacity="0.9" />
-                  <circle cx="50" cy="50" r="8.5" fill="none" stroke="#00E676" stroke-width="2.4" />
-                  <g class="radar-beam-spin">
-                    <path d="M50,50 L76,20 A38,38 0 0,1 87,38 Z" fill="url(#beamGradHero)" />
-                    <line x1="50" y1="50" x2="78" y2="22" stroke="#00E676" stroke-width="3.2" stroke-linecap="round" />
-                  </g>
-                  <circle cx="50" cy="50" r="4.2" fill="#00E676" />
-                </svg>
-              </div>
-              <div class="flex items-baseline justify-center">
-                <span class="font-display-sport italic font-extrabold text-4xl text-white tracking-tight">Radar</span>
-                <span class="font-display-sport italic font-extrabold text-4xl text-radarNeon tracking-tight ml-0.5">11</span>
-              </div>
-              <p class="text-xs font-bold tracking-[0.22em] text-slate-400 uppercase mt-1">EL TALENTO MERECE SER VISTO</p>
-            </div>
-
-            <!-- Simulación de Detección en Campo -->
-            <div class="mt-6 space-y-3.5">
-              <div class="flex items-center justify-between text-xs text-slate-400">
-                <span class="uppercase tracking-wider font-semibold">Última señal detectada</span>
-                <span class="inline-flex items-center gap-1.5 text-radarNeon font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-radarNeon"></span> Auditado por analista
-                </span>
-              </div>
-
-              <div class="bg-[#050B14] border border-slate-800 rounded-xl p-4 flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-radarNeon">Juvenil Preferente · J14</span>
-                  <p class="text-base font-bold text-white mt-0.5">A. Martín · Mediocentro (#8)</p>
-                  <p class="text-xs text-slate-400 mt-0.5">14 pases progresivos · 9 recuperaciones</p>
-                </div>
-                <div class="bg-radarNeon/15 border border-radarNeon/40 rounded-xl px-3.5 py-2 text-center">
-                  <span class="block text-[10px] font-bold text-radarNeon uppercase">Rating</span>
-                  <span class="font-display-sport font-extrabold text-2xl text-white leading-none">8.6</span>
-                </div>
-              </div>
-
-              <div class="bg-[#050B14] border border-slate-800 rounded-xl p-4 flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Primera Regional · J11</span>
-                  <p class="text-base font-bold text-white mt-0.5">D. Navarro · Extremo Izq (#11)</p>
-                  <p class="text-xs text-slate-400 mt-0.5">6 regates exitosos · 1 gol · 22 sprints</p>
-                </div>
-                <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl px-3.5 py-2 text-center">
-                  <span class="block text-[10px] font-bold text-amber-400 uppercase">Rating</span>
-                  <span class="font-display-sport font-extrabold text-2xl text-white leading-none">8.9</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       3. EL PROBLEMA VS. LA SOLUCIÓN (3 PASOS VISUALES)
-       ========================================================= -->
-  <section id="como-funciona" class="py-20 lg:py-28 bg-radarSurface border-b border-slate-800/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="playerDashboardView" class="hidden pt-28 pb-24 min-h-screen radar-grid-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       
-      <!-- Contraste Problema vs Solución -->
-      <div class="max-w-3xl mx-auto text-center mb-16">
-        <p class="font-display-sport font-bold text-radarNeon tracking-[0.18em] uppercase text-sm mb-2">
-          DEL CAMPO DE BARRIO AL DESPACHO DEL OJEADOR
-        </p>
-        <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
-          Cada domingo hay talento brillando donde nadie está mirando
-        </h2>
-        <p class="text-slate-300 text-lg mt-4">
-          Los ojeadores no pueden recorrer 40 campos municipales cada fin de semana, y tus vídeos actuales acaban olvidados en un grupo de WhatsApp. <strong class="text-white">Radar11 convierte esa grabación en visibilidad real.</strong>
-        </p>
-      </div>
-
-      <!-- 3 Pasos Visuales -->
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Paso 1 -->
-        <div class="relative bg-radarCard border border-slate-800 hover:border-radarNeon/40 rounded-2xl p-8 transition-all group">
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <span class="font-display-sport font-extrabold text-4xl text-slate-700 group-hover:text-radarNeon/40 transition-colors">01</span>
+      <!-- Barra superior del perfil del jugador -->
+      <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-2xl">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0 shadow-neon">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
+            <span id="dashDorsal" class="font-display-sport font-extrabold text-3xl text-radarNeon leading-none">#8</span>
           </div>
-          <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">
-            Grabáis como siempre
-          </h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Usad el móvil en un trípode, una GoPro o la cámara que ya tengáis en el club. Nos compartís el enlace del partido y los dorsales titulares en 10 segundos.
-          </p>
-        </div>
-
-        <!-- Paso 2 -->
-        <div class="relative bg-radarCard border border-slate-800 hover:border-radarNeon/40 rounded-2xl p-8 transition-all group">
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-crosshairs"></i>
-            </div>
-            <span class="font-display-sport font-extrabold text-4xl text-slate-700 group-hover:text-radarNeon/40 transition-colors">02</span>
-          </div>
-          <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">
-            IA + Analistas verifican
-          </h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Nuestra visión artificial detecta posiciones y acciones clave, y nuestro equipo de analistas revisa cada dorsal para garantizar datos 100% reales y sin errores.
-          </p>
-        </div>
-
-        <!-- Paso 3 -->
-        <div class="relative bg-radarCard border border-slate-800 hover:border-radarNeon/40 rounded-2xl p-8 transition-all group">
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-trophy"></i>
-            </div>
-            <span class="font-display-sport font-extrabold text-4xl text-slate-700 group-hover:text-radarNeon/40 transition-colors">03</span>
-          </div>
-          <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">
-            Informe y Escaparate el lunes
-          </h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            En 48 horas el entrenador recibe su informe táctico colectivo y cada jugador actualiza su <strong class="text-white">Pasaporte Deportivo</strong> con clips listos para ojeadores.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       4. SECCIÓN INTERACTIVA: EL PASAPORTE DEPORTIVO VERIFICADO
-       ========================================================= -->
-  <section id="pasaporte" class="py-20 lg:py-28 bg-radarBg border-b border-slate-800/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <p class="font-display-sport font-bold text-radarNeon tracking-[0.18em] uppercase text-sm mb-2">
-          DEMO INTERACTIVA DE PRODUCTO
-        </p>
-        <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
-          El Pasaporte Deportivo Verificado
-        </h2>
-        <p class="text-slate-300 text-base sm:text-lg mt-3">
-          Explora cómo luce la ficha evolutiva de un futbolista de tu club. Cambia entre pestañas para ver sus estadísticas auditadas, su mapa de calor o sus clips recortados.
-        </p>
-      </div>
-
-      <!-- Contenedor Principal del Mockup Interactivo -->
-      <div class="max-w-5xl mx-auto bg-radarCard border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-        
-        <!-- Cabecera de la Ficha del Jugador -->
-        <div class="bg-gradient-to-r from-[#0A1426] via-[#0F1E36] to-[#0A1426] p-6 sm:p-8 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="flex items-center gap-4 sm:gap-5">
-            <!-- Avatar / Dorsal -->
-            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0 shadow-neon">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
-              <span class="font-display-sport font-extrabold text-3xl sm:text-4xl text-radarNeon leading-none">#8</span>
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-md bg-radarNeon/15 border border-radarNeon/30 text-radarNeon text-xs font-bold uppercase">
-                  Perfil Verificado
-                </span>
-                <span class="text-xs font-medium text-slate-400">Temporada 2026/27 · 14 Partidos</span>
-              </div>
-              <h3 class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white">
-                Alejandro Martín
-              </h3>
-              <p class="text-sm text-slate-300">
-                18 años · <strong class="text-white">Mediocentro (Box-to-Box)</strong> · Diestro · Juvenil Preferente (Madrid)
-              </p>
-            </div>
-          </div>
-
-          <!-- Rating General -->
-          <div class="flex items-center gap-4 bg-[#050B14]/80 border border-slate-800 rounded-2xl px-5 py-3.5 self-start md:self-auto">
-            <div>
-              <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Índice Radar11</span>
-              <span class="text-xs text-radarNeon font-medium">Top 8% de su liga</span>
-            </div>
-            <div class="w-14 h-14 rounded-xl bg-radarNeon text-[#050B14] flex items-center justify-center font-display-sport font-extrabold text-3xl shadow-neon">
-              8.6
-            </div>
-          </div>
-        </div>
-
-        <!-- Selector de Pestañas -->
-        <div class="bg-[#070E1A] px-4 sm:px-8 border-b border-slate-800 flex overflow-x-auto gap-2 sm:gap-4" role="tablist">
-          <button type="button" data-tab="stats" class="passport-tab active-tab py-4 px-4 text-sm font-bold border-b-2 border-radarNeon text-radarNeon whitespace-nowrap flex items-center gap-2 transition-colors">
-            <i class="fa-solid fa-chart-simple"></i>
-            <span>Estadísticas y Rating (8.6)</span>
-          </button>
-          <button type="button" data-tab="heatmap" class="passport-tab py-4 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2 transition-colors">
-            <i class="fa-solid fa-fire"></i>
-            <span>Mapa de Calor Real</span>
-          </button>
-          <button type="button" data-tab="clips" class="passport-tab py-4 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2 transition-colors">
-            <i class="fa-solid fa-film"></i>
-            <span>Clips y Reels Listos (4)</span>
-          </button>
-  
-        </div>
-
-        <!-- Contenido de Pestañas -->
-        <div class="p-6 sm:p-8">
-          
-          <!-- PANEL 1: ESTADÍSTICAS Y RATING -->
-          <div id="panel-stats" class="tab-panel">
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-              <!-- Barras de Progreso vs Media de la Liga -->
-              <div class="space-y-5">
-                <div class="flex items-center justify-between text-xs text-slate-400 pb-2 border-b border-slate-800">
-                  <span>MÉTRICAS POR 90 MINUTOS</span>
-                  <span class="text-radarNeon font-semibold">Comparado con media de su puesto</span>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-sm mb-1.5">
-                    <span class="font-semibold text-white">Pases progresivos completados</span>
-                    <span class="font-bold text-radarNeon">14.2 <span class="text-slate-500 font-normal">/ 7.8 media</span></span>
-                  </div>
-                  <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
-                    <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 88%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-sm mb-1.5">
-                    <span class="font-semibold text-white">Recuperaciones en campo contrario</span>
-                    <span class="font-bold text-radarNeon">8.5 <span class="text-slate-500 font-normal">/ 4.9 media</span></span>
-                  </div>
-                  <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
-                    <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 82%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-sm mb-1.5">
-                    <span class="font-semibold text-white">Duelos divididos ganados (%)</span>
-                    <span class="font-bold text-radarNeon">68% <span class="text-slate-500 font-normal">/ 51% media</span></span>
-                  </div>
-                  <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
-                    <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 68%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between text-sm mb-1.5">
-                    <span class="font-semibold text-white">Acierto en pase bajo presión</span>
-                    <span class="font-bold text-radarNeon">87% <span class="text-slate-500 font-normal">/ 74% media</span></span>
-                  </div>
-                  <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
-                    <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 87%"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tarjetas Resumen Físico / Posicional -->
-              <div class="grid grid-cols-2 gap-4">
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
-                  <i class="fa-solid fa-person-running text-radarNeon text-lg mb-2"></i>
-                  <p class="font-display-sport font-extrabold text-3xl text-white">10.4 km</p>
-                  <p class="text-xs text-slate-400 mt-1">Distancia estimada / partido (sin chaleco GPS)</p>
-                </div>
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
-                  <i class="fa-solid fa-bolt text-amber-400 text-lg mb-2"></i>
-                  <p class="font-display-sport font-extrabold text-3xl text-white">19</p>
-                  <p class="text-xs text-slate-400 mt-1">Sprints de alta intensidad (&gt;21 km/h)</p>
-                </div>
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
-                  <i class="fa-solid fa-bullseye text-radarNeon text-lg mb-2"></i>
-                  <p class="font-display-sport font-extrabold text-3xl text-white">5 G / 7 A</p>
-                  <p class="text-xs text-slate-400 mt-1">Goles y asistencias auditadas en vídeo</p>
-                </div>
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
-                  <i class="fa-regular fa-clock text-sky-400 text-lg mb-2"></i>
-                  <p class="font-display-sport font-extrabold text-3xl text-white">1.180'</p>
-                  <p class="text-xs text-slate-400 mt-1">Minutos reales disputados en 14 jornadas</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 2: MAPA DE CALOR REAL -->
-          <div id="panel-heatmap" class="tab-panel hidden-panel">
-            <div class="grid md:grid-cols-12 gap-8 items-center">
-              <div class="md:col-span-7 bg-[#050B14] border border-slate-800 rounded-2xl p-4 sm:p-5">
-                <svg viewBox="0 0 600 380" class="w-full h-auto rounded-xl">
-                  <defs>
-                    <radialGradient id="heatZoneHot" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95" />
-                      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.72" />
-                      <stop offset="80%" stop-color="#00E676" stop-opacity="0.35" />
-                      <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
-                    </radialGradient>
-                    <radialGradient id="heatZoneMed" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.82" />
-                      <stop offset="55%" stop-color="#00E676" stop-opacity="0.45" />
-                      <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
-                    </radialGradient>
-                    <radialGradient id="heatZoneCool" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#00E676" stop-opacity="0.65" />
-                      <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <!-- Césped -->
-                  <rect x="10" y="10" width="580" height="360" rx="10" fill="#0d2e22" stroke="#34d399" stroke-width="2" />
-                  <rect x="68" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
-                  <rect x="184" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
-                  <rect x="300" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
-                  <rect x="416" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
-                  <!-- Líneas reglamentarias -->
-                  <line x1="300" y1="10" x2="300" y2="370" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <circle cx="300" cy="190" r="3.5" fill="#6ee7b7" />
-                  <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <rect x="10" y="142" width="34" height="96" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <rect x="556" y="142" width="34" height="96" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <!-- Manchas de calor (Mediocentro llegada y presión) -->
-                  <ellipse cx="345" cy="165" rx="95" ry="70" fill="url(#heatZoneHot)" />
-                  <ellipse cx="425" cy="140" rx="75" ry="56" fill="url(#heatZoneHot)" />
-                  <ellipse cx="265" cy="205" rx="85" ry="64" fill="url(#heatZoneMed)" />
-                  <ellipse cx="195" cy="185" rx="65" ry="50" fill="url(#heatZoneCool)" />
-                </svg>
-                <div class="flex items-center justify-between mt-3 text-xs text-slate-400 px-1">
-                  <span>Dirección de ataque →</span>
-                  <div class="flex items-center gap-2">
-                    <span>Menor</span>
-                    <div class="w-24 h-2 rounded-full bg-gradient-to-r from-radarNeon via-amber-400 to-red-500"></div>
-                    <span class="text-white font-semibold">Máxima actividad</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="md:col-span-5 space-y-4">
-                <span class="inline-block px-3 py-1 rounded-lg bg-radarNeon/10 text-radarNeon text-xs font-bold uppercase">
-                  Homografía desde cámara estándar
-                </span>
-                <h4 class="font-display-sport font-bold uppercase text-2xl text-white">
-                  Lectura táctica sin gastar en chalecos GPS
-                </h4>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Mapeamos las coordenadas del vídeo grabado desde la grada a las dimensiones reales del terreno de juego para visualizar dónde influye realmente cada futbolista.
-                </p>
-                <ul class="space-y-2.5 text-sm text-slate-200 pt-2">
-                  <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-check text-radarNeon mt-1"></i>
-                    <span><strong class="text-white">64% de intervenciones</strong> en campo rival y carril interior derecho.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-check text-radarNeon mt-1"></i>
-                    <span>Alta disciplina en repliegue tras pérdida en zona de medios.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 3: CLIPS Y REELS LISTOS -->
-          <div id="panel-clips" class="tab-panel hidden-panel">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-              <div>
-                <h4 class="font-display-sport font-bold uppercase text-2xl text-white">
-                  Jugadas clave recortadas automáticamente
-                </h4>
-                <p class="text-sm text-slate-400">Cada estadística está vinculada al segundo exacto del vídeo para que el ojeador lo compruebe.</p>
-              </div>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-radarNeon/10 border border-radarNeon/30 text-radarNeon text-xs font-bold">
-                <i class="fa-brands fa-instagram"></i> Exportable en Reel Vertical 9:16
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-md bg-radarNeon/15 border border-radarNeon/30 text-radarNeon text-xs font-bold uppercase">
+                Espacio Personal del Jugador
               </span>
+              <span id="dashAgeBadge" class="text-xs font-medium text-slate-400">Mayor de edad · Verificado</span>
             </div>
+            <h1 id="dashPlayerName" class="font-display-sport font-extrabold uppercase text-3xl sm:text-4xl text-white">
+              Alejandro Martín
+            </h1>
+            <p id="dashPlayerMeta" class="text-sm text-slate-300">
+              Mediocentro · Juvenil Preferente · Temporada 2026/27
+            </p>
+          </div>
+        </div>
 
-            <div class="grid sm:grid-cols-2 gap-4">
-              <!-- Clip 1 -->
-              <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 23 · Robo tras presión y pase filtrado', 'Recuperación en tres cuartos de campo rival y asistencia vertical rompiendo dos líneas defensivas.')">
-                <div class="flex items-center gap-4">
-                  <div class="w-14 h-14 rounded-xl bg-radarNeon/15 border border-radarNeon/40 flex items-center justify-center text-radarNeon group-hover:bg-radarNeon group-hover:text-[#050B14] transition-colors flex-shrink-0">
-                    <i class="fa-solid fa-play text-lg"></i>
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold text-radarNeon uppercase">Min 23' · Asistencia</span>
-                    <p class="text-sm font-bold text-white mt-0.5">Robo y pase al hueco</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Duración: 0:14s · Alta definición</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-expand text-slate-500 group-hover:text-radarNeon"></i>
-              </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-[#050B14] border border-slate-800 rounded-2xl px-4 py-2.5 text-center">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Rating Medio</span>
+            <span class="font-display-sport font-extrabold text-2xl text-radarNeon">8.6</span>
+          </div>
+          <button type="button" onclick="showPublicSite()" class="px-4 py-3 rounded-xl bg-[#050B14] hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-white transition-colors">
+            <i class="fa-solid fa-globe mr-1.5 text-radarNeon"></i> Ver web pública
+          </button>
+          <button type="button" onclick="logoutUser()" class="px-4 py-3 rounded-xl border border-slate-700 hover:border-red-400/50 text-xs sm:text-sm font-semibold text-slate-300 hover:text-red-300 transition-colors">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
 
-              <!-- Clip 2 -->
-              <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 67 · Gol desde la frontal del área', 'Control orientado con pierna derecha, recorte hacia dentro y disparo ajustado al palo largo.')">
-                <div class="flex items-center gap-4">
-                  <div class="w-14 h-14 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 group-hover:bg-amber-400 group-hover:text-[#050B14] transition-colors flex-shrink-0">
-                    <i class="fa-solid fa-futbol text-lg"></i>
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold text-amber-400 uppercase">Min 67' · Gol Auditado</span>
-                    <p class="text-sm font-bold text-white mt-0.5">Gol desde la frontal</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Duración: 0:18s · Alta definición</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-expand text-slate-500 group-hover:text-amber-400"></i>
-              </div>
+      <!-- Resumen rápido de temporada -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Partidos analizados</p>
+          <p class="font-display-sport font-extrabold text-3xl text-white mt-1">14 jornadas</p>
+          <p class="text-xs text-radarNeon mt-1">Último actualizado: Jornada 14</p>
+        </div>
+        <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Minutos auditados</p>
+          <p class="font-display-sport font-extrabold text-3xl text-white mt-1">1.180'</p>
+          <p class="text-xs text-slate-400 mt-1">84% de minutos disputados</p>
+        </div>
+        <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Pases progresivos</p>
+          <p class="font-display-sport font-extrabold text-3xl text-radarNeon mt-1">14.2 / 90'</p>
+          <p class="text-xs text-slate-400 mt-1">+82% sobre media de liga</p>
+        </div>
+        <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Clips disponibles</p>
+          <p class="font-display-sport font-extrabold text-3xl text-white mt-1">28 jugadas</p>
+          <p class="text-xs text-sky-400 mt-1">Listos para reel o descarga</p>
+        </div>
+      </div>
 
-              <!-- Clip 3 -->
-              <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 41 · Salida bajo presión de dos rivales', 'Giro de 180 grados en zona de creación y cambio de orientación de 35 metros.')">
-                <div class="flex items-center gap-4">
-                  <div class="w-14 h-14 rounded-xl bg-radarNeon/15 border border-radarNeon/40 flex items-center justify-center text-radarNeon group-hover:bg-radarNeon group-hover:text-[#050B14] transition-colors flex-shrink-0">
-                    <i class="fa-solid fa-play text-lg"></i>
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold text-radarNeon uppercase">Min 41' · Pase Progresivo</span>
-                    <p class="text-sm font-bold text-white mt-0.5">Salida limpia bajo presión</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Duración: 0:12s · Alta definición</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-expand text-slate-500 group-hover:text-radarNeon"></i>
-              </div>
+      <!-- Historial de partidos del jugador -->
+      <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white">
+              Mis partidos analizados
+            </h2>
+            <p class="text-sm text-slate-400">Accede al detalle de cada encuentro, valoración y jugadas recortadas.</p>
+          </div>
+          <a href="#piloto" onclick="showPublicSite()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-radarNeon text-[#050B14] font-bold text-xs sm:text-sm hover:bg-[#19ff8c] transition-colors">
+            <i class="fa-solid fa-plus"></i> Solicitar análisis de partido
+          </a>
+        </div>
 
-              <!-- Clip 4 -->
-              <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 82 · Repliegue defensivo y corte en área', 'Carrera de 45 metros en transición defensiva para evitar mano a mano contra el portero.')">
-                <div class="flex items-center gap-4">
-                  <div class="w-14 h-14 rounded-xl bg-sky-400/15 border border-sky-400/40 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-[#050B14] transition-colors flex-shrink-0">
-                    <i class="fa-solid fa-shield text-lg"></i>
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold text-sky-400 uppercase">Min 82' · Acción Defensiva</span>
-                    <p class="text-sm font-bold text-white mt-0.5">Repliegue y corte clave</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Duración: 0:15s · Alta definición</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-expand text-slate-500 group-hover:text-sky-400"></i>
-              </div>
+        <div class="space-y-3">
+          <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-radarNeon">Jornada 14 · Victoria 3-1</span>
+              <p class="text-base font-bold text-white mt-0.5">CD Unión vs. Rayo Vallecano B</p>
+              <p class="text-xs text-slate-400 mt-0.5">90' jugados · 15 pases progresivos · 9 recuperaciones · 4 clips</p>
             </div>
-
-            <!-- Visor simulado al hacer clic en un clip -->
-            <div id="clipPreviewBox" class="hidden mt-5 bg-[#050B14] border border-radarNeon/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-radarNeon text-[#050B14] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <i class="fa-solid fa-video"></i>
-                </div>
-                <div>
-                  <p id="clipPreviewTitle" class="font-bold text-white text-base"></p>
-                  <p id="clipPreviewDesc" class="text-xs text-slate-300 mt-1"></p>
-                </div>
-              </div>
-              <button type="button" onclick="document.getElementById('clipPreviewBox').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-white self-end sm:self-center">
-                Cerrar vista previa ✕
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-radarNeon/15 border border-radarNeon/40 font-display-sport font-extrabold text-xl text-radarNeon">8.8</span>
+              <button type="button" onclick="openMatchDetail('Jornada 14 · CD Unión vs. Rayo Vallecano B (Rating 8.8)', '15 pases progresivos, 9 recuperaciones y participación directa en el segundo gol tras robo en campo rival.')" class="px-3.5 py-2 rounded-xl bg-radarCard hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white">
+                Ver informe
               </button>
             </div>
           </div>
 
-        </div>
-
-      </div>
-    </div>
-  
-  </section>
-<!-- EJEMPLOS ADICIONALES INTERACTIVOS: ENEKO LARRAÑAGA (F8) Y LAIA PUIG (EQUIPO/FEMENINO) -->
-      <div class="max-w-5xl mx-auto mt-10 grid lg:grid-cols-2 gap-6">
-
-        <!-- FICHA INTERACTIVA 1: ENEKO LARRAÑAGA (FÚTBOL 8 · PAÍS VASCO) -->
-        <div class="bg-radarCard border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col">
-          <div class="bg-gradient-to-r from-[#0A1426] via-[#0F1E36] to-[#0A1426] p-6 border-b border-slate-800 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0">
-                <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
-                <span class="font-display-sport font-extrabold text-2xl text-radarNeon leading-none">#10</span>
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="px-2 py-0.5 rounded-md bg-radarNeon/15 border border-radarNeon/30 text-radarNeon text-[11px] font-bold uppercase">
-                    Muestra Ficticia · F8
-                  </span>
-                  <span class="text-xs text-slate-400">País Vasco (EFF-FVF)</span>
-                </div>
-                <h4 class="font-display-sport font-extrabold uppercase text-xl sm:text-2xl text-white leading-tight">
-                  Eneko Larrañaga
-                </h4>
-                <p class="text-xs sm:text-sm text-slate-300">
-                  11 años · <strong class="text-white">Interior / Extremo</strong> · Alevín Fútbol 8
-                </p>
-              </div>
+          <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-sky-400">Jornada 13 · Empate 1-1</span>
+              <p class="text-base font-bold text-white mt-0.5">Getafe CF B vs. CD Unión</p>
+              <p class="text-xs text-slate-400 mt-0.5">86' jugados · 13 pases progresivos · 8 recuperaciones · 3 clips</p>
             </div>
-
-            <div class="bg-[#050B14]/80 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-center flex-shrink-0">
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Índice</span>
-              <span class="font-display-sport font-extrabold text-2xl text-radarNeon">8.2</span>
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-sky-400/15 border border-sky-400/40 font-display-sport font-extrabold text-xl text-sky-400">8.4</span>
+              <button type="button" onclick="openMatchDetail('Jornada 13 · Getafe CF B vs. CD Unión (Rating 8.4)', '88% de precisión en pase bajo presión y 10.6 km estimados con gran despliegue en transición defensiva.')" class="px-3.5 py-2 rounded-xl bg-radarCard hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white">
+                Ver informe
+              </button>
             </div>
-          </div>
-
-          <!-- Pestañas de Eneko -->
-          <div class="bg-[#070E1A] px-4 border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-bold">
-            <button type="button" data-eneko-tab="stats" class="eneko-tab py-3 px-3 border-b-2 border-radarNeon text-radarNeon whitespace-nowrap">
-              Estadísticas
-            </button>
-            <button type="button" data-eneko-tab="heatmap" class="eneko-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
-              Mapa de Calor
-            </button>
-            <button type="button" data-eneko-tab="clips" class="eneko-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
-              Clips (2)
-            </button>
-          </div>
-
-          <div class="p-6 flex-1">
-            <!-- Stats Eneko -->
-            <div id="eneko-panel-stats" class="eneko-panel space-y-4">
-              <div>
-                <div class="flex justify-between text-xs sm:text-sm mb-1">
-                  <span class="font-semibold text-white">Controles orientados útiles</span>
-                  <span class="font-bold text-radarNeon">79%</span>
-                </div>
-                <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
-                  <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 79%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between text-xs sm:text-sm mb-1">
-                  <span class="font-semibold text-white">Apoyos y líneas de pase ofrecidas</span>
-                  <span class="font-bold text-radarNeon">84%</span>
-                </div>
-                <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
-                  <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 84%"></div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-3 gap-3 pt-1 text-center">
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                  <p class="font-display-sport font-extrabold text-xl text-radarNeon">36</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Acciones c/balón</p>
-                </div>
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                  <p class="font-display-sport font-extrabold text-xl text-white">6.1 km</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Distancia F8</p>
-                </div>
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                  <p class="font-display-sport font-extrabold text-xl text-white">4 G / 5 A</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Goles / asist.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mapa de Calor Eneko -->
-            <div id="eneko-panel-heatmap" class="eneko-panel hidden space-y-3">
-              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                <svg viewBox="0 0 600 380" class="w-full h-auto rounded-xl">
-                  <defs>
-                    <radialGradient id="enekoHeatHot" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9" />
-                      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.65" />
-                      <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
-                    </radialGradient>
-                    <radialGradient id="enekoHeatCool" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#00E676" stop-opacity="0.65" />
-                      <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <rect x="10" y="10" width="580" height="360" rx="10" fill="#0d2e22" stroke="#34d399" stroke-width="2" />
-                  <line x1="300" y1="10" x2="300" y2="370" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <ellipse cx="395" cy="125" rx="95" ry="62" fill="url(#enekoHeatHot)" />
-                  <ellipse cx="330" cy="175" rx="85" ry="58" fill="url(#enekoHeatCool)" />
-                </svg>
-              </div>
-              <p class="text-xs text-slate-300">
-                Alta actividad en banda izquierda y zona de tres cuartos ofensivos en Fútbol 8 (muestra ilustrativa).
-              </p>
-            </div>
-
-            <!-- Clips Eneko -->
-            <div id="eneko-panel-clips" class="eneko-panel hidden space-y-3">
-              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
-                <span class="text-[11px] font-bold text-radarNeon uppercase">1ª Parte · Control y Pared</span>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Recepción orientada y devolución al primer toque</p>
-                <p class="text-xs text-slate-400 mt-0.5">Clip formativo · 0:11s (muestra ilustrativa)</p>
-              </div>
-              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
-                <span class="text-[11px] font-bold text-amber-400 uppercase">2ª Parte · Desmarque y Asistencia</span>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Ruptura por banda y centro raso al segundo palo</p>
-                <p class="text-xs text-slate-400 mt-0.5">Clip formativo · 0:14s (muestra ilustrativa)</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="px-6 py-3 bg-[#070E1A] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <span>Datos ilustrativos · Cantera F8</span>
-            <span class="text-radarNeon font-semibold">EFF-FVF</span>
           </div>
         </div>
 
-        <!-- FICHA INTERACTIVA 2: LAIA PUIG (CATALUÑA · EQUIPO Y PERFIL INDIVIDUAL) -->
-        <div class="bg-radarCard border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col">
-          <div class="bg-gradient-to-r from-[#0A1426] via-[#0F1E36] to-[#0A1426] p-6 border-b border-slate-800 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-[#050B14] border-2 border-sky-400 flex flex-col items-center justify-center flex-shrink-0">
-                <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
-                <span class="font-display-sport font-extrabold text-2xl text-sky-400 leading-none">#6</span>
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="px-2 py-0.5 rounded-md bg-sky-400/15 border border-sky-400/30 text-sky-400 text-[11px] font-bold uppercase">
-                    Muestra Ficticia · Equipo
-                  </span>
-                  <span class="text-xs text-slate-400">Cataluña (FCF)</span>
-                </div>
-                <h4 class="font-display-sport font-extrabold uppercase text-xl sm:text-2xl text-white leading-tight">
-                  Laia Puig
-                </h4>
-                <p class="text-xs sm:text-sm text-slate-300">
-                  17 años · <strong class="text-white">Pivote / Organizadora</strong> · Fútbol Femenino
-                </p>
-              </div>
-            </div>
-
-            <div class="bg-[#050B14]/80 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-center flex-shrink-0">
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Índice</span>
-              <span class="font-display-sport font-extrabold text-2xl text-sky-400">8.5</span>
-            </div>
-          </div>
-
-          <!-- Pestañas de Laia -->
-          <div class="bg-[#070E1A] px-4 border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-bold">
-            <button type="button" data-laia-tab="stats" class="laia-tab py-3 px-3 border-b-2 border-sky-400 text-sky-400 whitespace-nowrap">
-              Estadísticas
-            </button>
-            <button type="button" data-laia-tab="heatmap" class="laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
-              Mapa de Calor
-            </button>
-            <button type="button" data-laia-tab="clips" class="laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
-              Clips (2)
-            </button>
-          </div>
-
-          <div class="p-6 flex-1">
-            <!-- Stats Laia -->
-            <div id="laia-panel-stats" class="laia-panel space-y-4">
-              <div>
-                <div class="flex justify-between text-xs sm:text-sm mb-1">
-                  <span class="font-semibold text-white">Salida limpia y progresión de balón</span>
-                  <span class="font-bold text-sky-400">76%</span>
-                </div>
-                <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
-                  <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width: 76%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between text-xs sm:text-sm mb-1">
-                  <span class="font-semibold text-white">Precisión en pases entre líneas</span>
-                  <span class="font-bold text-sky-400">82%</span>
-                </div>
-                <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
-                  <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width: 82%"></div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-3 gap-3 pt-1 text-center">
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                  <p class="font-display-sport font-extrabold text-xl text-sky-400">6.4 s</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Repliegue equipo</p>
-                </div>
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                  <p class="font-display-sport font-extrabold text-xl text-white">13</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Llegadas al área</p>
-                </div>
-                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                  <p class="font-display-sport font-extrabold text-xl text-white">9.8 km</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Distancia est.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mapa de Calor Laia -->
-            <div id="laia-panel-heatmap" class="laia-panel hidden space-y-3">
-              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
-                <svg viewBox="0 0 600 380" class="w-full h-auto rounded-xl">
-                  <defs>
-                    <radialGradient id="laiaHeatHot" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
-                      <stop offset="55%" stop-color="#00E676" stop-opacity="0.55" />
-                      <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
-                    </radialGradient>
-                    <radialGradient id="laiaHeatWarm" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.8" />
-                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <rect x="10" y="10" width="580" height="360" rx="10" fill="#0d2e22" stroke="#34d399" stroke-width="2" />
-                  <line x1="300" y1="10" x2="300" y2="370" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
-                  <ellipse cx="275" cy="195" rx="95" ry="68" fill="url(#laiaHeatHot)" />
-                  <ellipse cx="365" cy="175" rx="75" ry="52" fill="url(#laiaHeatWarm)" />
-                </svg>
-              </div>
-              <p class="text-xs text-slate-300">
-                Zona de base y organización en campo propio/medio con incorporaciones a carril central (muestra ilustrativa · FCF).
-              </p>
-            </div>
-
-            <!-- Clips Laia -->
-            <div id="laia-panel-clips" class="laia-panel hidden space-y-3">
-              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
-                <span class="text-[11px] font-bold text-sky-400 uppercase">Min 19' · Organización y Pase</span>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Orientación del juego y envío a banda opuesta</p>
-                <p class="text-xs text-slate-400 mt-0.5">Clip táctico · 0:15s (muestra ilustrativa)</p>
-              </div>
-              <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
-                <span class="text-[11px] font-bold text-radarNeon uppercase">Min 54' · Basculación y Robo</span>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Cierre de línea interior y recuperación rápida</p>
-                <p class="text-xs text-slate-400 mt-0.5">Clip táctico · 0:13s (muestra ilustrativa)</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="px-6 py-3 bg-[#070E1A] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <span>Datos ilustrativos · Equipo y Cuerpo Técnico</span>
-            <span class="text-sky-400 font-semibold">FCF</span>
-          </div>
-        </div>
-
-      </div>
-  <!-- =========================================================
-       5. SECCIÓN TRIPARTITA: UN ECOSISTEMA DONDE GANAN LOS TRES
-       ========================================================= -->
-  <section id="ecosistema" class="py-20 lg:py-28 bg-radarSurface border-b border-slate-800/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <p class="font-display-sport font-bold text-radarNeon tracking-[0.18em] uppercase text-sm mb-2">
-          MODELO DE VALOR COMPARTIDO
-        </p>
-        <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
-          Un ecosistema donde ganan los tres
-        </h2>
-        <p class="text-slate-300 text-lg mt-3">
-          Conectamos la metodología del club, la ilusión del futbolista y el trabajo de los ojeadores sobre una misma base de datos verificada.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-3 gap-8">
-        
-        <!-- Tarjeta 1: Clubes y Entrenadores -->
-        <div class="bg-radarCard border border-slate-800 rounded-2xl p-8 flex flex-col justify-between hover:border-radarNeon/40 transition-all">
+        <div id="matchDetailBox" class="hidden mt-5 bg-[#050B14] border border-radarNeon/40 rounded-2xl p-5 flex items-start justify-between gap-4">
           <div>
-            <div class="w-13 h-13 w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl mb-6">
-              <i class="fa-solid fa-clipboard-user"></i>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Para la Entidad</span>
-            <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">
-              Clubes y Entrenadores
-            </h3>
-            <ul class="space-y-3.5 text-sm text-slate-300">
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Herramientas tácticas sin coste extra:</strong> Informes por jornada, mapas de calor colectivos y cortes de balón parado.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Revalorización de tu cantera:</strong> Posiciona tu escuela como un trampolín real hacia categorías superiores.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Efecto llamada para fichajes:</strong> Atrae al mejor talento joven de tu zona gracias a la visibilidad profesional.</span>
-              </li>
-            </ul>
+            <p id="matchDetailTitle" class="font-bold text-white text-base"></p>
+            <p id="matchDetailSummary" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
           </div>
-          <div class="mt-8 pt-5 border-t border-slate-800 text-xs font-semibold text-slate-400">
-            Cero horas de edición manual para el cuerpo técnico
-          </div>
+          <button type="button" onclick="document.getElementById('matchDetailBox').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-white">
+            Cerrar ✕
+          </button>
         </div>
-
-        <!-- Tarjeta 2: Jugadores y Familias -->
-        <div class="bg-radarCard border-2 border-radarNeon/50 rounded-2xl p-8 flex flex-col justify-between relative shadow-neon">
-          <div class="absolute -top-3.5 right-6 bg-radarNeon text-[#050B14] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-            Protagonistas del juego
-          </div>
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-radarNeon/15 border border-radarNeon/40 flex items-center justify-center text-radarNeon text-xl mb-6">
-              <i class="fa-solid fa-user-astronaut"></i>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Para el Futbolista</span>
-            <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">
-              Jugadores y Familias
-            </h3>
-            <ul class="space-y-3.5 text-sm text-slate-300">
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Historial verificado jornada a jornada:</strong> Evolución objetiva de minutos, rendimiento y métricas por puesto.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Reels verticales listos para compartir:</strong> Sus mejores acciones editadas con calidad para redes sociales.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">CV Deportivo descargable en PDF:</strong> Carta de presentación oficial para pruebas, becas o clubes.</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-8 pt-5 border-t border-slate-800 text-xs font-semibold text-radarNeon">
-            El talento deja de depender de la suerte de quién esté en la grada
-          </div>
-        </div>
-
-        <!-- Tarjeta 3: Ojeadores y Agencias -->
-        <div class="bg-radarCard border border-slate-800 rounded-2xl p-8 flex flex-col justify-between hover:border-radarNeon/40 transition-all">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl mb-6">
-              <i class="fa-solid fa-binoculars"></i>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Captación Inteligente</span>
-            <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">
-              Ojeadores y Agencias
-            </h3>
-            <ul class="space-y-3.5 text-sm text-slate-300">
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Radar con filtros reales:</strong> Filtra por edad, demarcación, pierna hábil y métricas auditadas en vídeo.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Ahorro masivo de desplazamientos:</strong> Detecta perfiles destacados en Regional y Juvenil antes de ir al campo.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
-                <span><strong class="text-white">Contacto siempre vía Coordinador:</strong> Respeto total a la estructura y derechos formativos del club.</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-8 pt-5 border-t border-slate-800 text-xs font-semibold text-slate-400">
-            Privacidad blindada y autorización expresa bajo RGPD
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       6. PROGRAMA DE CLUBES FUNDADORES + FORMULARIO DE CONTACTO
+       CONTENIDO PÚBLICO PRINCIPAL DE RADAR11
        ========================================================= -->
-  <section id="piloto" class="py-20 lg:py-28 bg-radarBg relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-start">
-        
-        <!-- Columna Izquierda: Oferta Clubes Fundadores -->
-        <div class="lg:col-span-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-5">
-            <i class="fa-solid fa-star"></i>
-            <span>Plazas limitadas · Temporada 2026/27</span>
-          </div>
+  <div id="publicSiteContent">
 
-          <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight mb-5">
-            Programa de Clubes Fundadores (Piloto Gratuito)
-          </h2>
-
-          <p class="text-slate-300 text-lg leading-relaxed mb-8">
-            Estamos seleccionando clubes referentes de fútbol base y regional en España para demostrar el impacto de <strong class="text-white">Radar11</strong> en campo real. <strong class="text-radarNeon">Analizamos vuestro próximo partido sin coste y sin compromiso.</strong>
-          </p>
-
-          <div class="bg-radarCard border border-slate-800 rounded-2xl p-6 space-y-4 mb-8">
-            <h3 class="font-display-sport font-bold uppercase text-xl text-white">
-              ¿Qué recibe tu club en esta prueba gratuita?
-            </h3>
-            <div class="space-y-3 text-sm text-slate-300">
-              <div class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-radarNeon/20 text-radarNeon flex items-center justify-center text-xs font-bold">1</span>
-                <span>Informe táctico colectivo del partido para el cuerpo técnico.</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-radarNeon/20 text-radarNeon flex items-center justify-center text-xs font-bold">2</span>
-                <span>Pasaporte Deportivo Verificado de tus jugadores titulares.</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-radarNeon/20 text-radarNeon flex items-center justify-center text-xs font-bold">3</span>
-                <span>Clips individuales recortados listos para compartir con las familias.</span>
-              </div>
+    <!-- 2. HERO SECTION DE ALTO IMPACTO -->
+    <section id="top" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 radar-grid-bg border-b border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Columna Izquierda: Mensaje Principal -->
+          <div class="lg:col-span-7 text-left">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-radarCard border border-radarNeon/30 text-radarNeon text-xs font-bold tracking-widest uppercase mb-6">
+              <span class="w-2 h-2 rounded-full bg-radarNeon animate-ping"></span>
+              <span>FÚTBOL BASE Y REGIONAL · COMUNIDADES AUTÓNOMAS</span>
             </div>
-          </div>
 
-          <!-- Botón Directo WhatsApp -->
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-            <a href="https://wa.me/34609550188?text=Hola%20equipo%20de%20Radar11,%20soy%20coordinador/entrenador%20y%20me%20gustar%C3%ADa%20probar%20el%20partido%20piloto%20gratuito%20con%20mi%20club." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-[#050B14] font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all">
-              <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span>WhatsApp: 609 55 01 88</span>
-            </a>
-            <span class="text-xs text-slate-400">Respuesta en menos de 24h laborables</span>
-          </div>
-        </div>
+            <h1 class="font-display-sport font-extrabold uppercase text-5xl sm:text-6xl lg:text-7xl xl:text-[82px] text-white leading-[0.96] tracking-tight mb-6">
+              EL TALENTO <br class="hidden sm:inline" />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-radarNeon via-[#4ade80] to-emerald-400">
+                MERECE SER VISTO.
+              </span>
+            </h1>
 
-        <!-- Columna Derecha: Formulario Interactivo -->
-        <div class="lg:col-span-6">
-          <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-            <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mb-2">
-              Solicita tu partido piloto gratis
-            </h3>
-            <p class="text-sm text-slate-400 mb-6">
-              Déjanos los datos de tu club y te contactamos para coordinar la grabación de este fin de semana.
+            <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-9">
+              Convertimos los vídeos que ya grabáis cada fin de semana en <strong class="text-white font-semibold">estadísticas verificadas, mapas de calor y clips individuales</strong> para que tus jugadores lleguen al radar de ojeadores y canteras. Sin comprar cámaras ni contratar analistas.
             </p>
 
-            <!-- Formulario -->
-           <form id="pilotForm" action="https://formspree.io/f/xnpdkgjg" method="POST" class="space-y-4">
-              <div>
-                <label for="coordinatorName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Nombre del Coordinador o Entrenador *
-                </label>
-                <input type="text" id="coordinatorName" name="coordinatorName" required placeholder="Ej. Carlos Mendoza" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+            <!-- Botones de Acción -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-10">
+              <a href="#piloto" class="inline-flex justify-center items-center gap-3 bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-base px-8 py-4 rounded-xl shadow-neonStrong transition-all transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-play"></i>
+                <span>Solicitar Partido Piloto Gratis</span>
+              </a>
+              <a href="#pasaporte" class="inline-flex justify-center items-center gap-3 bg-radarCard hover:bg-slate-800 text-white border border-slate-700 hover:border-radarNeon/50 font-semibold text-base px-8 py-4 rounded-xl transition-all">
+                <i class="fa-regular fa-id-card text-radarNeon"></i>
+                <span>Ver Ejemplo de Ficha</span>
+              </a>
+            </div>
+
+            <!-- Indicadores de Valor Rápido -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon">
+                  <i class="fa-solid fa-video-slash text-sm"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">0 € en hardware</p>
+                  <p class="text-xs text-slate-400">Usa tu móvil o cámara actual</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon">
+                  <i class="fa-solid fa-bolt text-sm"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">Entrega en 48h</p>
+                  <p class="text-xs text-slate-400">Listo cada lunes por la mañana</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon">
+                  <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">Control y Privacidad</p>
+                  <p class="text-xs text-slate-400">100% adaptado a RGPD</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Visual del Emblema + Tarjeta de Señal en Vivo -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-gradient-to-b from-radarCard to-radarSurface border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+              <div class="absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-radarNeon to-transparent"></div>
+
+              <div class="flex flex-col items-center text-center pb-6 border-b border-slate-800/80">
+                <div class="w-24 h-24 mb-3">
+                  <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_22px_rgba(0,230,118,0.4)]">
+                    <defs>
+                      <linearGradient id="beamGradHero" x1="50" y1="50" x2="88" y2="18" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#00E676" stop-opacity="0.95" />
+                        <stop offset="100%" stop-color="#00E676" stop-opacity="0.05" />
+                      </linearGradient>
+                      <clipPath id="ballClipHero">
+                        <circle cx="50" cy="50" r="44" />
+                      </clipPath>
+                    </defs>
+                    <circle cx="50" cy="50" r="44" fill="#050B14" stroke="#FFFFFF" stroke-width="4.5" />
+                    <g clip-path="url(#ballClipHero)" fill="#FFFFFF">
+                      <polygon points="50,3 66,14 58,25 42,25 34,14" />
+                      <polygon points="94,35 89,54 76,50 75,33 86,23" />
+                      <polygon points="6,35 14,23 25,33 24,50 11,54" />
+                      <polygon points="22,87 13,71 26,64 38,75 34,90" />
+                      <polygon points="78,87 66,90 62,75 74,64 87,71" />
+                    </g>
+                    <circle cx="50" cy="50" r="26" fill="none" stroke="#00E676" stroke-width="2.6" opacity="0.85" />
+                    <circle cx="50" cy="50" r="17" fill="none" stroke="#00E676" stroke-width="2.6" opacity="0.9" />
+                    <circle cx="50" cy="50" r="8.5" fill="none" stroke="#00E676" stroke-width="2.4" />
+                    <g class="radar-beam-spin">
+                      <path d="M50,50 L76,20 A38,38 0 0,1 87,38 Z" fill="url(#beamGradHero)" />
+                      <line x1="50" y1="50" x2="78" y2="22" stroke="#00E676" stroke-width="3.2" stroke-linecap="round" />
+                    </g>
+                    <circle cx="50" cy="50" r="4.2" fill="#00E676" />
+                  </svg>
+                </div>
+                <div class="flex items-baseline justify-center">
+                  <span class="font-display-sport italic font-extrabold text-4xl text-white tracking-tight">Radar</span>
+                  <span class="font-display-sport italic font-extrabold text-4xl text-radarNeon tracking-tight ml-0.5">11</span>
+                </div>
+                <p class="text-xs font-bold tracking-[0.22em] text-slate-400 uppercase mt-1">EL TALENTO MERECE SER VISTO</p>
               </div>
 
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="clubName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                    Nombre del Club *
-                  </label>
-                  <input type="text" id="clubName" name="clubName" required placeholder="Ej. AD Unión Madrid" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+              <div class="mt-6 space-y-3.5">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span class="uppercase tracking-wider font-semibold">Última señal detectada</span>
+                  <span class="inline-flex items-center gap-1.5 text-radarNeon font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-radarNeon"></span> Auditado por analista
+                  </span>
                 </div>
 
-   <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="requesterProfile" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Perfil *
-                </label>
-                <select id="requesterProfile" name="perfil" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
-                  <option value="">Selecciona perfil...</option>
-                  <option value="Club / Coordinación / Cuerpo Técnico">Club / Coordinación / Cuerpo Técnico</option>
-                  <option value="Familia / Jugador">Familia / Jugador</option>
-                </select>
-              </div>
+                <div class="bg-[#050B14] border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-radarNeon">Juvenil Preferente · J14</span>
+                    <p class="text-base font-bold text-white mt-0.5">A. Martín · Mediocentro (#8)</p>
+                    <p class="text-xs text-slate-400 mt-0.5">14 pases progresivos · 9 recuperaciones</p>
+                  </div>
+                  <div class="bg-radarNeon/15 border border-radarNeon/40 rounded-xl px-3.5 py-2 text-center">
+                    <span class="block text-[10px] font-bold text-radarNeon uppercase">Rating</span>
+                    <span class="font-display-sport font-extrabold text-2xl text-white leading-none">8.6</span>
+                  </div>
+                </div>
 
+                <div class="bg-[#050B14] border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Primera Regional · J11</span>
+                    <p class="text-base font-bold text-white mt-0.5">D. Navarro · Extremo Izq (#11)</p>
+                    <p class="text-xs text-slate-400 mt-0.5">6 regates exitosos · 1 gol · 22 sprints</p>
+                  </div>
+                  <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl px-3.5 py-2 text-center">
+                    <span class="block text-[10px] font-bold text-amber-400 uppercase">Rating</span>
+                    <span class="font-display-sport font-extrabold text-2xl text-white leading-none">8.9</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EL PROBLEMA VS. LA SOLUCIÓN (3 PASOS VISUALES) -->
+    <section id="como-funciona" class="py-20 lg:py-28 bg-radarSurface border-b border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <p class="font-display-sport font-bold text-radarNeon tracking-[0.18em] uppercase text-sm mb-2">
+            DEL CAMPO DE BARRIO AL DESPACHO DEL OJEADOR
+          </p>
+          <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
+            Cada domingo hay talento brillando donde nadie está mirando
+          </h2>
+          <p class="text-slate-300 text-lg mt-4">
+            Los ojeadores no pueden recorrer 40 campos municipales cada fin de semana, y tus vídeos actuales acaban olvidados en un grupo de WhatsApp. <strong class="text-white">Radar11 convierte esa grabación en visibilidad real.</strong>
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="relative bg-radarCard border border-slate-800 hover:border-radarNeon/40 rounded-2xl p-8 transition-all group">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <span class="font-display-sport font-extrabold text-4xl text-slate-700 group-hover:text-radarNeon/40 transition-colors">01</span>
+            </div>
+            <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">
+              Grabáis como siempre
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Usad el móvil en un trípode, una GoPro o la cámara que ya tengáis en el club. Nos compartís el enlace del partido y los dorsales titulares en 10 segundos.
+            </p>
+          </div>
+
+          <div class="relative bg-radarCard border border-slate-800 hover:border-radarNeon/40 rounded-2xl p-8 transition-all group">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-crosshairs"></i>
+              </div>
+              <span class="font-display-sport font-extrabold text-4xl text-slate-700 group-hover:text-radarNeon/40 transition-colors">02</span>
+            </div>
+            <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">
+              IA + Analistas verifican
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Nuestra visión artificial detecta posiciones y acciones clave, y nuestro equipo de analistas revisa cada dorsal para garantizar datos 100% reales y sin errores.
+            </p>
+          </div>
+
+          <div class="relative bg-radarCard border border-slate-800 hover:border-radarNeon/40 rounded-2xl p-8 transition-all group">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <span class="font-display-sport font-extrabold text-4xl text-slate-700 group-hover:text-radarNeon/40 transition-colors">03</span>
+            </div>
+            <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">
+              Informe y Escaparate el lunes
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              En 48 horas el entrenador recibe su informe táctico colectivo y cada jugador actualiza su <strong class="text-white">Pasaporte Deportivo</strong> con clips listos para ojeadores.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN INTERACTIVA: EL PASAPORTE DEPORTIVO VERIFICADO -->
+    <section id="pasaporte" class="py-20 lg:py-28 bg-radarBg border-b border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <p class="font-display-sport font-bold text-radarNeon tracking-[0.18em] uppercase text-sm mb-2">
+            DEMO INTERACTIVA DE PRODUCTO
+          </p>
+          <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
+            El Pasaporte Deportivo Verificado
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg mt-3">
+            Explora cómo luce la ficha evolutiva de un futbolista de tu club. Cambia entre pestañas para ver sus estadísticas auditadas, su mapa de calor o sus clips recortados.
+          </p>
+        </div>
+
+        <!-- Contenedor Principal del Mockup Interactivo -->
+        <div class="max-w-5xl mx-auto bg-radarCard border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+          
+          <div class="bg-gradient-to-r from-[#0A1426] via-[#0F1E36] to-[#0A1426] p-6 sm:p-8 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-center gap-4 sm:gap-5">
+              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0 shadow-neon">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
+                <span class="font-display-sport font-extrabold text-3xl sm:text-4xl text-radarNeon leading-none">#8</span>
+              </div>
               <div>
-                <label for="regionFederation" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Comunidad Autónoma *
-                </label>
-                <select id="regionFederation" name="comunidad_federacion" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
-                  <option value="">Selecciona Comunidad / Federación...</option>
-                  <option value="Comunidad de Madrid (RFFM)">Comunidad de Madrid (RFFM)</option>
-                  <option value="Andalucía (RFAF)">Andalucía (RFAF)</option>
-                  <option value="Cataluña (FCF)">Cataluña (FCF)</option>
-                  <option value="Comunitat Valenciana (FFCV)">Comunitat Valenciana (FFCV)</option>
-                  <option value="Galicia (RFGF)">Galicia (RFGF)</option>
-                  <option value="País Vasco (EFF-FVF)">País Vasco (EFF-FVF)</option>
-                  <option value="Castilla y León (RFCYLF)">Castilla y León (RFCYLF)</option>
-                  <option value="Castilla-La Mancha (FFCM)">Castilla-La Mancha (FFCM)</option>
-                  <option value="Aragón (RFAF Aragón)">Aragón (RFAF Aragón)</option>
-                  <option value="Región de Murcia (FFRM)">Región de Murcia (FFRM)</option>
-                  <option value="Illes Balears (FFIB)">Illes Balears (FFIB)</option>
-                  <option value="Canarias (FIFLP / FTF)">Canarias (FIFLP / FTF)</option>
-                  <option value="Asturias (RFFPA)">Asturias (RFFPA)</option>
-                  <option value="Cantabria (RFCF)">Cantabria (RFCF)</option>
-                  <option value="La Rioja (FRF)">La Rioja (FRF)</option>
-                  <option value="Navarra (FNF)">Navarra (FNF)</option>
-                  <option value="Extremadura (FEX Fútbol)">Extremadura (FEX Fútbol)</option>
-                  <option value="Ceuta / Melilla (RFFCE / RFMF)">Ceuta / Melilla (RFFCE / RFMF)</option>
-                </select>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-md bg-radarNeon/15 border border-radarNeon/30 text-radarNeon text-xs font-bold uppercase">
+                    Perfil Verificado
+                  </span>
+                  <span class="text-xs font-medium text-slate-400">Temporada 2026/27 · 14 Partidos</span>
+                </div>
+                <h3 class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white">
+                  Alejandro Martín
+                </h3>
+                <p class="text-sm text-slate-300">
+                  18 años · <strong class="text-white">Mediocentro (Box-to-Box)</strong> · Diestro · Juvenil Preferente (Madrid)
+                </p>
               </div>
             </div>
 
-            <div>
-              <label for="category" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Categoría Principal *
-              </label>
-              <select id="category" name="categoria" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
-                <option value="">Selecciona categoría federativa...</option>
-                <option value="Prebenjamín (F8)">Prebenjamín (F8)</option>
-                <option value="Benjamín (F8)">Benjamín (F8)</option>
-                <option value="Alevín (Autonómica / Preferente / F8)">Alevín (Autonómica / Preferente / F8)</option>
-                <option value="Alevín (Primera / Segunda / F8)">Alevín (Primera / Segunda / F8)</option>
-                <option value="Infantil (Autonómica / Preferente / F11)">Infantil (Autonómica / Preferente / F11)</option>
-                <option value="Infantil (Primera / Segunda / F11)">Infantil (Primera / Segunda / F11)</option>
-                <option value="Cadete (Autonómica / Preferente / F11)">Cadete (Autonómica / Preferente / F11)</option>
-                <option value="Cadete (Primera / Segunda / F11)">Cadete (Primera / Segunda / F11)</option>
-                <option value="Juvenil (Div. Honor / Nacional / Preferente)">Juvenil (Div. Honor / Nacional / Preferente)</option>
-                <option value="Juvenil (Primera / Segunda / Autonómica)">Juvenil (Primera / Segunda / Autonómica)</option>
-                <option value="Senior / Aficionado (Preferente / Regional)">Senior / Aficionado (Preferente / Regional)</option>
-                <option value="Fútbol Femenino (Base / Regional)">Fútbol Femenino (Base / Regional)</option>
-                <option value="Toda la Escuela / Cantera">Toda la Escuela / Cantera</option>
-              </select>
+            <div class="flex items-center gap-4 bg-[#050B14]/80 border border-slate-800 rounded-2xl px-5 py-3.5 self-start md:self-auto">
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Índice Radar11</span>
+                <span class="text-xs text-radarNeon font-medium">Top 8% de su liga</span>
+              </div>
+              <div class="w-14 h-14 rounded-xl bg-radarNeon text-[#050B14] flex items-center justify-center font-display-sport font-extrabold text-3xl shadow-neon">
+                8.6
+              </div>
             </div>
+          </div>
+
+          <div class="bg-[#070E1A] px-4 sm:px-8 border-b border-slate-800 flex overflow-x-auto gap-2 sm:gap-4" role="tablist">
+            <button type="button" data-tab="stats" class="passport-tab active-tab py-4 px-4 text-sm font-bold border-b-2 border-radarNeon text-radarNeon whitespace-nowrap flex items-center gap-2 transition-colors">
+              <i class="fa-solid fa-chart-simple"></i>
+              <span>Estadísticas y Rating (8.6)</span>
+            </button>
+            <button type="button" data-tab="heatmap" class="passport-tab py-4 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2 transition-colors">
+              <i class="fa-solid fa-fire"></i>
+              <span>Mapa de Calor Real</span>
+            </button>
+            <button type="button" data-tab="clips" class="passport-tab py-4 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2 transition-colors">
+              <i class="fa-solid fa-film"></i>
+              <span>Clips y Reels Listos (4)</span>
+            </button>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div id="panel-stats" class="tab-panel">
+              <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-5">
+                  <div class="flex items-center justify-between text-xs text-slate-400 pb-2 border-b border-slate-800">
+                    <span>MÉTRICAS POR 90 MINUTOS</span>
+                    <span class="text-radarNeon font-semibold">Comparado con media de su puesto</span>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm mb-1.5">
+                      <span class="font-semibold text-white">Pases progresivos completados</span>
+                      <span class="font-bold text-radarNeon">14.2 <span class="text-slate-500 font-normal">/ 7.8 media</span></span>
+                    </div>
+                    <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
+                      <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 88%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm mb-1.5">
+                      <span class="font-semibold text-white">Recuperaciones en campo contrario</span>
+                      <span class="font-bold text-radarNeon">8.5 <span class="text-slate-500 font-normal">/ 4.9 media</span></span>
+                    </div>
+                    <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
+                      <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 82%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm mb-1.5">
+                      <span class="font-semibold text-white">Duelos divididos ganados (%)</span>
+                      <span class="font-bold text-radarNeon">68% <span class="text-slate-500 font-normal">/ 51% media</span></span>
+                    </div>
+                    <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
+                      <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 68%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm mb-1.5">
+                      <span class="font-semibold text-white">Acierto en pase bajo presión</span>
+                      <span class="font-bold text-radarNeon">87% <span class="text-slate-500 font-normal">/ 74% media</span></span>
+                    </div>
+                    <div class="w-full h-3 bg-[#050B14] rounded-full overflow-hidden p-0.5 border border-slate-800">
+                      <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 87%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
+                    <i class="fa-solid fa-person-running text-radarNeon text-lg mb-2"></i>
+                    <p class="font-display-sport font-extrabold text-3xl text-white">10.4 km</p>
+                    <p class="text-xs text-slate-400 mt-1">Distancia estimada / partido (sin chaleco GPS)</p>
+                  </div>
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
+                    <i class="fa-solid fa-bolt text-amber-400 text-lg mb-2"></i>
+                    <p class="font-display-sport font-extrabold text-3xl text-white">19</p>
+                    <p class="text-xs text-slate-400 mt-1">Sprints de alta intensidad (&gt;21 km/h)</p>
+                  </div>
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
+                    <i class="fa-solid fa-bullseye text-radarNeon text-lg mb-2"></i>
+                    <p class="font-display-sport font-extrabold text-3xl text-white">5 G / 7 A</p>
+                    <p class="text-xs text-slate-400 mt-1">Goles y asistencias auditadas en vídeo</p>
+                  </div>
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-5">
+                    <i class="fa-regular fa-clock text-sky-400 text-lg mb-2"></i>
+                    <p class="font-display-sport font-extrabold text-3xl text-white">1.180'</p>
+                    <p class="text-xs text-slate-400 mt-1">Minutos reales disputados en 14 jornadas</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-heatmap" class="tab-panel hidden-panel">
+              <div class="grid md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 bg-[#050B14] border border-slate-800 rounded-2xl p-4 sm:p-5">
+                  <svg viewBox="0 0 600 380" class="w-full h-auto rounded-xl">
+                    <defs>
+                      <radialGradient id="heatZoneHot" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95" />
+                        <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.72" />
+                        <stop offset="80%" stop-color="#00E676" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="heatZoneMed" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.82" />
+                        <stop offset="55%" stop-color="#00E676" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="heatZoneCool" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#00E676" stop-opacity="0.65" />
+                        <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="10" y="10" width="580" height="360" rx="10" fill="#0d2e22" stroke="#34d399" stroke-width="2" />
+                    <rect x="68" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
+                    <rect x="184" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
+                    <rect x="300" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
+                    <rect x="416" y="12" width="58" height="356" fill="#103829" opacity="0.6" />
+                    <line x1="300" y1="10" x2="300" y2="370" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <circle cx="300" cy="190" r="3.5" fill="#6ee7b7" />
+                    <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <rect x="10" y="142" width="34" height="96" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <rect x="556" y="142" width="34" height="96" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <ellipse cx="345" cy="165" rx="95" ry="70" fill="url(#heatZoneHot)" />
+                    <ellipse cx="425" cy="140" rx="75" ry="56" fill="url(#heatZoneHot)" />
+                    <ellipse cx="265" cy="205" rx="85" ry="64" fill="url(#heatZoneMed)" />
+                    <ellipse cx="195" cy="185" rx="65" ry="50" fill="url(#heatZoneCool)" />
+                  </svg>
+                  <div class="flex items-center justify-between mt-3 text-xs text-slate-400 px-1">
+                    <span>Dirección de ataque →</span>
+                    <div class="flex items-center gap-2">
+                      <span>Menor</span>
+                      <div class="w-24 h-2 rounded-full bg-gradient-to-r from-radarNeon via-amber-400 to-red-500"></div>
+                      <span class="text-white font-semibold">Máxima actividad</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:col-span-5 space-y-4">
+                  <span class="inline-block px-3 py-1 rounded-lg bg-radarNeon/10 text-radarNeon text-xs font-bold uppercase">
+                    Homografía desde cámara estándar
+                  </span>
+                  <h4 class="font-display-sport font-bold uppercase text-2xl text-white">
+                    Lectura táctica sin gastar en chalecos GPS
+                  </h4>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Mapeamos las coordenadas del vídeo grabado desde la grada a las dimensiones reales del terreno de juego para visualizar dónde influye realmente cada futbolista.
+                  </p>
+                  <ul class="space-y-2.5 text-sm text-slate-200 pt-2">
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-check text-radarNeon mt-1"></i>
+                      <span><strong class="text-white">64% de intervenciones</strong> en campo rival y carril interior derecho.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-check text-radarNeon mt-1"></i>
+                      <span>Alta disciplina en repliegue tras pérdida en zona de medios.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-clips" class="tab-panel hidden-panel">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                  <h4 class="font-display-sport font-bold uppercase text-2xl text-white">
+                    Jugadas clave recortadas automáticamente
+                  </h4>
+                  <p class="text-sm text-slate-400">Cada estadística está vinculada al segundo exacto del vídeo para que el ojeador lo compruebe.</p>
+                </div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-radarNeon/10 border border-radarNeon/30 text-radarNeon text-xs font-bold">
+                  <i class="fa-brands fa-instagram"></i> Exportable en Reel Vertical 9:16
+                </span>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                    Teléfono / WhatsApp *
-                  </label>
-                  <input type="tel" id="phone" name="phone" required placeholder="Ej. 612 345 678" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 23 · Robo tras presión y pase filtrado', 'Recuperación en tres cuartos de campo rival y asistencia vertical rompiendo dos líneas defensivas.')">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-radarNeon/15 border border-radarNeon/40 flex items-center justify-center text-radarNeon group-hover:bg-radarNeon group-hover:text-[#050B14] transition-colors flex-shrink-0">
+                      <i class="fa-solid fa-play text-lg"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold text-radarNeon uppercase">Min 23' · Asistencia</span>
+                      <p class="text-sm font-bold text-white mt-0.5">Robo y pase al hueco</p>
+                      <p class="text-xs text-slate-400 mt-0.5">Duración: 0:14s · Alta definición</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-expand text-slate-500 group-hover:text-radarNeon"></i>
                 </div>
 
-                <div>
-                  <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                    Correo Electrónico *
-                  </label>
-                  <input type="email" id="email" name="email" required placeholder="coordinacion@tuclub.es" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 67 · Gol desde la frontal del área', 'Control orientado con pierna derecha, recorte hacia dentro y disparo ajustado al palo largo.')">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 group-hover:bg-amber-400 group-hover:text-[#050B14] transition-colors flex-shrink-0">
+                      <i class="fa-solid fa-futbol text-lg"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold text-amber-400 uppercase">Min 67' · Gol Auditado</span>
+                      <p class="text-sm font-bold text-white mt-0.5">Gol desde la frontal</p>
+                      <p class="text-xs text-slate-400 mt-0.5">Duración: 0:18s · Alta definición</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-expand text-slate-500 group-hover:text-amber-400"></i>
+                </div>
+
+                <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 41 · Salida bajo presión de dos rivales', 'Giro de 180 grados en zona de creación y cambio de orientación de 35 metros.')">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-radarNeon/15 border border-radarNeon/40 flex items-center justify-center text-radarNeon group-hover:bg-radarNeon group-hover:text-[#050B14] transition-colors flex-shrink-0">
+                      <i class="fa-solid fa-play text-lg"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold text-radarNeon uppercase">Min 41' · Pase Progresivo</span>
+                      <p class="text-sm font-bold text-white mt-0.5">Salida limpia bajo presión</p>
+                      <p class="text-xs text-slate-400 mt-0.5">Duración: 0:12s · Alta definición</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-expand text-slate-500 group-hover:text-radarNeon"></i>
+                </div>
+
+                <div class="bg-[#050B14] border border-slate-800 hover:border-radarNeon/50 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all group cursor-pointer" onclick="openClipPreview('Min 82 · Repliegue defensivo y corte en área', 'Carrera de 45 metros en transición defensiva para evitar mano a mano contra el portero.')">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-sky-400/15 border border-sky-400/40 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-[#050B14] transition-colors flex-shrink-0">
+                      <i class="fa-solid fa-shield text-lg"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold text-sky-400 uppercase">Min 82' · Acción Defensiva</span>
+                      <p class="text-sm font-bold text-white mt-0.5">Repliegue y corte clave</p>
+                      <p class="text-xs text-slate-400 mt-0.5">Duración: 0:15s · Alta definición</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-expand text-slate-500 group-hover:text-sky-400"></i>
                 </div>
               </div>
 
-              <!-- Mensaje de Error Validación -->
-              <div id="formError" class="hidden bg-red-500/10 border border-red-500/40 text-red-300 text-xs rounded-xl px-4 py-3">
-                Por favor, completa todos los campos obligatorios correctamente antes de enviar.
-              </div>
-              <!-- Casilla obligatoria RGPD y Protección de Menores -->
-              <div class="flex items-start gap-3 my-4 text-left">
-              <input type="checkbox" id="rgpd" name="rgpd_aceptado" value="Aceptado" required class="mt-1 w-4 h-4 rounded border-slate-700 bg-[#050B14] text-radarNeon focus:ring-radarNeon cursor-pointer">
-              <label for="rgpd" class="text-xs text-slate-400 leading-relaxed cursor-pointer">
-              He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad y Protección de Menores</a>, y confirmo que cuento con autorización del club para coordinar el partido piloto. *
-              </label>
-              </div>
-              <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-base py-4 rounded-xl shadow-neon transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 mt-2">
-                <span>Reservar mi Partido Piloto Gratis</span>
-                <i class="fa-solid fa-paper-plane text-sm"></i>
-              </button>
-
-              <p class="text-[11px] text-slate-500 text-center pt-1">
-                Sin permanencia ni compromisos. Tus datos se tratan conforme al RGPD exclusivamente para coordinar la prueba deportiva.
-              </p>
-            </form>
-
-            <!-- Mensaje de Confirmación Elegante -->
-            <div id="formSuccess" class="hidden text-center py-8 space-y-4">
-              <div class="w-16 h-16 rounded-2xl bg-radarNeon/15 border border-radarNeon text-radarNeon flex items-center justify-center text-3xl mx-auto shadow-neon">
-                <i class="fa-solid fa-check"></i>
-              </div>
-              <h4 class="font-display-sport font-extrabold uppercase text-3xl text-white">
-                ¡Solicitud recibida en el radar!
-              </h4>
-              <p id="successSummary" class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed"></p>
-              <div class="pt-3">
-                <button type="button" id="resetFormBtn" class="text-xs font-bold text-radarNeon hover:underline">
-                  Registrar otro equipo o club
+              <div id="clipPreviewBox" class="hidden mt-5 bg-[#050B14] border border-radarNeon/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-radarNeon text-[#050B14] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-video"></i>
+                  </div>
+                  <div>
+                    <p id="clipPreviewTitle" class="font-bold text-white text-base"></p>
+                    <p id="clipPreviewDesc" class="text-xs text-slate-300 mt-1"></p>
+                  </div>
+                </div>
+                <button type="button" onclick="document.getElementById('clipPreviewBox').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-white self-end sm:self-center">
+                  Cerrar vista previa ✕
                 </button>
               </div>
             </div>
-
           </div>
         </div>
 
+        <!-- EJEMPLOS ADICIONALES INTERACTIVOS: ENEKO LARRAÑAGA (F8) Y LAIA PUIG (EQUIPO/FEMENINO) -->
+        <div class="max-w-5xl mx-auto mt-10 grid lg:grid-cols-2 gap-6">
+
+          <!-- FICHA INTERACTIVA 1: ENEKO LARRAÑAGA -->
+          <div class="bg-radarCard border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+            <div class="bg-gradient-to-r from-[#0A1426] via-[#0F1E36] to-[#0A1426] p-6 border-b border-slate-800 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0">
+                  <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
+                  <span class="font-display-sport font-extrabold text-2xl text-radarNeon leading-none">#10</span>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-radarNeon/15 border border-radarNeon/30 text-radarNeon text-[11px] font-bold uppercase">
+                      Muestra Ficticia · F8
+                    </span>
+                    <span class="text-xs text-slate-400">País Vasco (EFF-FVF)</span>
+                  </div>
+                  <h4 class="font-display-sport font-extrabold uppercase text-xl sm:text-2xl text-white leading-tight">
+                    Eneko Larrañaga
+                  </h4>
+                  <p class="text-xs sm:text-sm text-slate-300">
+                    11 años · <strong class="text-white">Interior / Extremo</strong> · Alevín Fútbol 8
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-[#050B14]/80 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-center flex-shrink-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Índice</span>
+                <span class="font-display-sport font-extrabold text-2xl text-radarNeon">8.2</span>
+              </div>
+            </div>
+
+            <div class="bg-[#070E1A] px-4 border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-bold">
+              <button type="button" data-eneko-tab="stats" class="eneko-tab py-3 px-3 border-b-2 border-radarNeon text-radarNeon whitespace-nowrap">
+                Estadísticas
+              </button>
+              <button type="button" data-eneko-tab="heatmap" class="eneko-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                Mapa de Calor
+              </button>
+              <button type="button" data-eneko-tab="clips" class="eneko-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                Clips (2)
+              </button>
+            </div>
+
+            <div class="p-6 flex-1">
+              <div id="eneko-panel-stats" class="eneko-panel space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="font-semibold text-white">Controles orientados útiles</span>
+                    <span class="font-bold text-radarNeon">79%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
+                    <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 79%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="font-semibold text-white">Apoyos y líneas de pase ofrecidas</span>
+                    <span class="font-bold text-radarNeon">84%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
+                    <div class="h-full bg-gradient-to-r from-emerald-500 to-radarNeon rounded-full" style="width: 84%"></div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 pt-1 text-center">
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                    <p class="font-display-sport font-extrabold text-xl text-radarNeon">36</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Acciones c/balón</p>
+                  </div>
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                    <p class="font-display-sport font-extrabold text-xl text-white">6.1 km</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Distancia F8</p>
+                  </div>
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                    <p class="font-display-sport font-extrabold text-xl text-white">4 G / 5 A</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Goles / asist.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="eneko-panel-heatmap" class="eneko-panel hidden space-y-3">
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                  <svg viewBox="0 0 600 380" class="w-full h-auto rounded-xl">
+                    <defs>
+                      <radialGradient id="enekoHeatHot" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9" />
+                        <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.65" />
+                        <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="enekoHeatCool" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#00E676" stop-opacity="0.65" />
+                        <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="10" y="10" width="580" height="360" rx="10" fill="#0d2e22" stroke="#34d399" stroke-width="2" />
+                    <line x1="300" y1="10" x2="300" y2="370" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <ellipse cx="395" cy="125" rx="95" ry="62" fill="url(#enekoHeatHot)" />
+                    <ellipse cx="330" cy="175" rx="85" ry="58" fill="url(#enekoHeatCool)" />
+                  </svg>
+                </div>
+                <p class="text-xs text-slate-300">
+                  Alta actividad en banda izquierda y zona de tres cuartos ofensivos en Fútbol 8 (muestra ilustrativa).
+                </p>
+              </div>
+
+              <div id="eneko-panel-clips" class="eneko-panel hidden space-y-3">
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                  <span class="text-[11px] font-bold text-radarNeon uppercase">1ª Parte · Control y Pared</span>
+                  <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Recepción orientada y devolución al primer toque</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Clip formativo · 0:11s (muestra ilustrativa)</p>
+                </div>
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                  <span class="text-[11px] font-bold text-amber-400 uppercase">2ª Parte · Desmarque y Asistencia</span>
+                  <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Ruptura por banda y centro raso al segundo palo</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Clip formativo · 0:14s (muestra ilustrativa)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 py-3 bg-[#070E1A] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>Datos ilustrativos · Cantera F8</span>
+              <span class="text-radarNeon font-semibold">EFF-FVF</span>
+            </div>
+          </div>
+
+          <!-- FICHA INTERACTIVA 2: LAIA PUIG -->
+          <div class="bg-radarCard border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+            <div class="bg-gradient-to-r from-[#0A1426] via-[#0F1E36] to-[#0A1426] p-6 border-b border-slate-800 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#050B14] border-2 border-sky-400 flex flex-col items-center justify-center flex-shrink-0">
+                  <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
+                  <span class="font-display-sport font-extrabold text-2xl text-sky-400 leading-none">#6</span>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-sky-400/15 border border-sky-400/30 text-sky-400 text-[11px] font-bold uppercase">
+                      Muestra Ficticia · Equipo
+                    </span>
+                    <span class="text-xs text-slate-400">Cataluña (FCF)</span>
+                  </div>
+                  <h4 class="font-display-sport font-extrabold uppercase text-xl sm:text-2xl text-white leading-tight">
+                    Laia Puig
+                  </h4>
+                  <p class="text-xs sm:text-sm text-slate-300">
+                    17 años · <strong class="text-white">Pivote / Organizadora</strong> · Fútbol Femenino
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-[#050B14]/80 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-center flex-shrink-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Índice</span>
+                <span class="font-display-sport font-extrabold text-2xl text-sky-400">8.5</span>
+              </div>
+            </div>
+
+            <div class="bg-[#070E1A] px-4 border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-bold">
+              <button type="button" data-laia-tab="stats" class="laia-tab py-3 px-3 border-b-2 border-sky-400 text-sky-400 whitespace-nowrap">
+                Estadísticas
+              </button>
+              <button type="button" data-laia-tab="heatmap" class="laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                Mapa de Calor
+              </button>
+              <button type="button" data-laia-tab="clips" class="laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                Clips (2)
+              </button>
+            </div>
+
+            <div class="p-6 flex-1">
+              <div id="laia-panel-stats" class="laia-panel space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="font-semibold text-white">Salida limpia y progresión de balón</span>
+                    <span class="font-bold text-sky-400">76%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
+                    <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width: 76%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="font-semibold text-white">Precisión en pases entre líneas</span>
+                    <span class="font-bold text-sky-400">82%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-[#050B14] rounded-full overflow-hidden border border-slate-800">
+                    <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width: 82%"></div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 pt-1 text-center">
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                    <p class="font-display-sport font-extrabold text-xl text-sky-400">6.4 s</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Repliegue equipo</p>
+                  </div>
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                    <p class="font-display-sport font-extrabold text-xl text-white">13</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Llegadas al área</p>
+                  </div>
+                  <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                    <p class="font-display-sport font-extrabold text-xl text-white">9.8 km</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Distancia est.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="laia-panel-heatmap" class="laia-panel hidden space-y-3">
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3">
+                  <svg viewBox="0 0 600 380" class="w-full h-auto rounded-xl">
+                    <defs>
+                      <radialGradient id="laiaHeatHot" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+                        <stop offset="55%" stop-color="#00E676" stop-opacity="0.55" />
+                        <stop offset="100%" stop-color="#00E676" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="laiaHeatWarm" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.8" />
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="10" y="10" width="580" height="360" rx="10" fill="#0d2e22" stroke="#34d399" stroke-width="2" />
+                    <line x1="300" y1="10" x2="300" y2="370" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <circle cx="300" cy="190" r="52" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <rect x="10" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <rect x="494" y="95" width="96" height="190" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" />
+                    <ellipse cx="275" cy="195" rx="95" ry="68" fill="url(#laiaHeatHot)" />
+                    <ellipse cx="365" cy="175" rx="75" ry="52" fill="url(#laiaHeatWarm)" />
+                  </svg>
+                </div>
+                <p class="text-xs text-slate-300">
+                  Zona de base y organización en campo propio/medio con incorporaciones a carril central (muestra ilustrativa · FCF).
+                </p>
+              </div>
+
+              <div id="laia-panel-clips" class="laia-panel hidden space-y-3">
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                  <span class="text-[11px] font-bold text-sky-400 uppercase">Min 19' · Organización y Pase</span>
+                  <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Orientación del juego y envío a banda opuesta</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Clip táctico · 0:15s (muestra ilustrativa)</p>
+                </div>
+                <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3.5">
+                  <span class="text-[11px] font-bold text-radarNeon uppercase">Min 54' · Basculación y Robo</span>
+                  <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Cierre de línea interior y recuperación rápida</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Clip táctico · 0:13s (muestra ilustrativa)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 py-3 bg-[#070E1A] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>Datos ilustrativos · Equipo y Cuerpo Técnico</span>
+              <span class="text-sky-400 font-semibold">FCF</span>
+            </div>
+          </div>
+
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- 5. SECCIÓN TRIPARTITA: UN ECOSISTEMA DONDE GANAN LOS TRES -->
+    <section id="ecosistema" class="py-20 lg:py-28 bg-radarSurface border-b border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="font-display-sport font-bold text-radarNeon tracking-[0.18em] uppercase text-sm mb-2">
+            MODELO DE VALOR COMPARTIDO
+          </p>
+          <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
+            Un ecosistema donde ganan los tres
+          </h2>
+          <p class="text-slate-300 text-lg mt-3">
+            Conectamos la metodología del club, la ilusión del futbolista y el trabajo de los ojeadores sobre una misma base de datos verificada.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+          
+          <!-- Tarjeta 1: Clubes y Entrenadores -->
+          <div class="bg-radarCard border border-slate-800 rounded-2xl p-8 flex flex-col justify-between hover:border-radarNeon/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl mb-6">
+                <i class="fa-solid fa-clipboard-user"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Para la Entidad</span>
+              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">
+                Clubes y Entrenadores
+              </h3>
+              <ul class="space-y-3.5 text-sm text-slate-300">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Herramientas tácticas sin coste extra:</strong> Informes por jornada, mapas de calor colectivos y cortes de balón parado.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Revalorización de tu cantera:</strong> Posiciona tu escuela como un trampolín real hacia categorías superiores.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Efecto llamada para fichajes:</strong> Atrae al mejor talento joven de tu zona gracias a la visibilidad profesional.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-slate-400">
+              <span>Cero horas de edición manual</span>
+              <button type="button" onclick="selectRoleAndGo('Club / Coordinación / Cuerpo Técnico')" class="text-radarNeon hover:underline">Solicitar como club →</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Jugadores y Familias -->
+          <div class="bg-radarCard border-2 border-radarNeon/50 rounded-2xl p-8 flex flex-col justify-between relative shadow-neon">
+            <div class="absolute -top-3.5 right-6 bg-radarNeon text-[#050B14] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Protagonistas del juego
+            </div>
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-radarNeon/15 border border-radarNeon/40 flex items-center justify-center text-radarNeon text-xl mb-6">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Para el Futbolista</span>
+              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">
+                Jugadores y Familias
+              </h3>
+              <ul class="space-y-3.5 text-sm text-slate-300">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Historial verificado jornada a jornada:</strong> Evolución objetiva de minutos, rendimiento y métricas por puesto.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Reels verticales listos para compartir:</strong> Sus mejores acciones editadas con calidad para redes sociales.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">CV Deportivo descargable en PDF:</strong> Carta de presentación oficial para pruebas, becas o clubes.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-radarNeon">
+              <span>Tu trayectoria siempre contigo</span>
+              <button type="button" onclick="selectRoleAndGo('Familia / Jugador')" class="text-radarNeon hover:underline">Acceso jugador/familia →</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Ojeadores y Agencias -->
+          <div class="bg-radarCard border border-slate-800 rounded-2xl p-8 flex flex-col justify-between hover:border-radarNeon/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl mb-6">
+                <i class="fa-solid fa-binoculars"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Captación Inteligente</span>
+              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">
+                Ojeadores y Agencias
+              </h3>
+              <ul class="space-y-3.5 text-sm text-slate-300">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Radar con filtros reales:</strong> Filtra por edad, demarcación, pierna hábil y métricas auditadas en vídeo.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Ahorro masivo de desplazamientos:</strong> Detecta perfiles destacados en Regional y Juvenil antes de ir al campo.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-radarNeon mt-1"></i>
+                  <span><strong class="text-white">Contacto siempre vía Coordinador:</strong> Respeto total a la estructura y derechos formativos del club.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-slate-400">
+              <span>Privacidad y autorización RGPD</span>
+              <a href="mailto:radar11club@gmail.com?subject=Acceso%20Scouting%20y%20Ojeadores%20-%20Radar11" class="text-radarNeon hover:underline">Contactar scouting →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROGRAMA DE CLUBES FUNDADORES + FORMULARIO DE CONTACTO -->
+    <section id="piloto" class="py-20 lg:py-28 bg-radarBg relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          
+          <div class="lg:col-span-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-5">
+              <i class="fa-solid fa-star"></i>
+              <span>Plazas limitadas · Temporada 2026/27</span>
+            </div>
+
+            <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight mb-5">
+              Programa de Clubes Fundadores (Piloto Gratuito)
+            </h2>
+
+            <p class="text-slate-300 text-lg leading-relaxed mb-8">
+              Estamos seleccionando clubes referentes de fútbol base y regional en España —y también perfiles individuales o mayores de edad interesados— para demostrar el impacto de <strong class="text-white">Radar11</strong> en campo real. <strong class="text-radarNeon">Analizamos vuestro próximo partido sin coste y sin compromiso.</strong>
+            </p>
+
+            <div class="bg-radarCard border border-slate-800 rounded-2xl p-6 space-y-4 mb-8">
+              <h3 class="font-display-sport font-bold uppercase text-xl text-white">
+                ¿Qué incluye esta prueba gratuita?
+              </h3>
+              <div class="space-y-3 text-sm text-slate-300">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-radarNeon/20 text-radarNeon flex items-center justify-center text-xs font-bold">1</span>
+                  <span>Informe táctico colectivo del partido para el cuerpo técnico.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-radarNeon/20 text-radarNeon flex items-center justify-center text-xs font-bold">2</span>
+                  <span>Pasaporte Deportivo Verificado de tus jugadores titulares.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-radarNeon/20 text-radarNeon flex items-center justify-center text-xs font-bold">3</span>
+                  <span>Clips individuales recortados listos para compartir.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <a href="https://wa.me/34609550188?text=Hola%20equipo%20de%20Radar11,%20me%20gustar%C3%ADa%20probar%20el%20partido%20piloto%20gratuito." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-[#050B14] font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>WhatsApp: 609 55 01 88</span>
+              </a>
+              <span class="text-xs text-slate-400">Respuesta en menos de 24h laborables</span>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario Adaptado a Mayor de Edad / Menor / Club -->
+          <div class="lg:col-span-6">
+            <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mb-2">
+                Solicita tu partido piloto gratis
+              </h3>
+              <p class="text-sm text-slate-400 mb-6">
+                Indica quién solicita y si es para un jugador mayor de edad, un menor/familia o un club.
+              </p>
+
+              <form id="pilotForm" action="https://formspree.io/f/xnpdkgjg" method="POST" class="space-y-4">
+                <div>
+                  <label for="coordinatorName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Nombre y Apellidos *
+                  </label>
+                  <input type="text" id="coordinatorName" name="coordinatorName" required placeholder="Ej. Carlos Mendoza" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="clubName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Club o Equipo (si aplica)
+                    </label>
+                    <input type="text" id="clubName" name="clubName" placeholder="Ej. AD Unión Madrid o Particular" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                  </div>
+
+                  <div>
+                    <label for="ageStatus" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Edad del jugador / Tipo de solicitud *
+                    </label>
+                    <select id="ageStatus" name="condicion_edad" required onchange="updateLegalCopy()" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                      <option value="">Selecciona opción...</option>
+                      <option value="Jugador/a mayor de edad (18+)">Jugador/a mayor de edad (18+)</option>
+                      <option value="Menor de edad (solicita padre/madre/tutor)">Menor de edad (solicita padre/madre/tutor)</option>
+                      <option value="Club / Coordinación / Cuerpo Técnico">Club / Coordinación / Cuerpo Técnico</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="requesterProfile" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Perfil *
+                    </label>
+                    <select id="requesterProfile" name="perfil" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                      <option value="">Selecciona perfil...</option>
+                      <option value="Club / Coordinación / Cuerpo Técnico">Club / Coordinación / Cuerpo Técnico</option>
+                      <option value="Jugador/a Mayor de Edad">Jugador/a Mayor de Edad</option>
+                      <option value="Familia / Tutor Legal">Familia / Tutor Legal</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="regionFederation" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Comunidad Autónoma *
+                    </label>
+                    <select id="regionFederation" name="comunidad_federacion" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                      <option value="">Selecciona Comunidad / Federación...</option>
+                      <option value="Comunidad de Madrid (RFFM)">Comunidad de Madrid (RFFM)</option>
+                      <option value="Andalucía (RFAF)">Andalucía (RFAF)</option>
+                      <option value="Cataluña (FCF)">Cataluña (FCF)</option>
+                      <option value="Comunitat Valenciana (FFCV)">Comunitat Valenciana (FFCV)</option>
+                      <option value="Galicia (RFGF)">Galicia (RFGF)</option>
+                      <option value="País Vasco (EFF-FVF)">País Vasco (EFF-FVF)</option>
+                      <option value="Castilla y León (RFCYLF)">Castilla y León (RFCYLF)</option>
+                      <option value="Castilla-La Mancha (FFCM)">Castilla-La Mancha (FFCM)</option>
+                      <option value="Aragón (RFAF Aragón)">Aragón (RFAF Aragón)</option>
+                      <option value="Región de Murcia (FFRM)">Región de Murcia (FFRM)</option>
+                      <option value="Illes Balears (FFIB)">Illes Balears (FFIB)</option>
+                      <option value="Canarias (FIFLP / FTF)">Canarias (FIFLP / FTF)</option>
+                      <option value="Asturias (RFFPA)">Asturias (RFFPA)</option>
+                      <option value="Cantabria (RFCF)">Cantabria (RFCF)</option>
+                      <option value="La Rioja (FRF)">La Rioja (FRF)</option>
+                      <option value="Navarra (FNF)">Navarra (FNF)</option>
+                      <option value="Extremadura (FEX Fútbol)">Extremadura (FEX Fútbol)</option>
+                      <option value="Ceuta / Melilla (RFFCE / RFMF)">Ceuta / Melilla (RFFCE / RFMF)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="category" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Categoría Principal *
+                  </label>
+                  <select id="category" name="categoria" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                    <option value="">Selecciona categoría federativa...</option>
+                    <option value="Prebenjamín (F8)">Prebenjamín (F8)</option>
+                    <option value="Benjamín (F8)">Benjamín (F8)</option>
+                    <option value="Alevín (Autonómica / Preferente / F8)">Alevín (Autonómica / Preferente / F8)</option>
+                    <option value="Alevín (Primera / Segunda / F8)">Alevín (Primera / Segunda / F8)</option>
+                    <option value="Infantil (Autonómica / Preferente / F11)">Infantil (Autonómica / Preferente / F11)</option>
+                    <option value="Infantil (Primera / Segunda / F11)">Infantil (Primera / Segunda / F11)</option>
+                    <option value="Cadete (Autonómica / Preferente / F11)">Cadete (Autonómica / Preferente / F11)</option>
+                    <option value="Cadete (Primera / Segunda / F11)">Cadete (Primera / Segunda / F11)</option>
+                    <option value="Juvenil (Div. Honor / Nacional / Preferente)">Juvenil (Div. Honor / Nacional / Preferente)</option>
+                    <option value="Juvenil (Primera / Segunda / Autonómica)">Juvenil (Primera / Segunda / Autonómica)</option>
+                    <option value="Senior / Aficionado (Preferente / Regional)">Senior / Aficionado (Preferente / Regional)</option>
+                    <option value="Fútbol Femenino (Base / Regional)">Fútbol Femenino (Base / Regional)</option>
+                    <option value="Toda la Escuela / Cantera">Toda la Escuela / Cantera</option>
+                  </select>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Teléfono / WhatsApp *
+                    </label>
+                    <input type="tel" id="phone" name="phone" required placeholder="Ej. 612 345 678" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                  </div>
+
+                  <div>
+                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Correo Electrónico *
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="contacto@radar11.club" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                  </div>
+                </div>
+
+                <div id="formError" class="hidden bg-red-500/10 border border-red-500/40 text-red-300 text-xs rounded-xl px-4 py-3">
+                  Por favor, completa todos los campos obligatorios correctamente antes de enviar.
+                </div>
+
+                <!-- Casilla obligatoria adaptada según edad/perfil -->
+                <div class="flex items-start gap-3 my-4 text-left">
+                  <input type="checkbox" id="rgpd" name="rgpd_aceptado" value="Aceptado" required class="mt-1 w-4 h-4 rounded border-slate-700 bg-[#050B14] text-radarNeon focus:ring-radarNeon cursor-pointer">
+                  <label id="rgpdLabel" for="rgpd" class="text-xs text-slate-400 leading-relaxed cursor-pointer">
+                    He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad</a> y confirmo que cuento con los permisos necesarios para coordinar el partido piloto. *
+                  </label>
+                </div>
+
+                <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-base py-4 rounded-xl shadow-neon transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 mt-2">
+                  <span>Reservar mi Partido Piloto Gratis</span>
+                  <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+
+                <p class="text-[11px] text-slate-500 text-center pt-1">
+                  Sin permanencia ni compromisos. Tus datos se tratan conforme al RGPD exclusivamente para coordinar la prueba deportiva.
+                </p>
+              </form>
+
+              <div id="formSuccess" class="hidden text-center py-8 space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-radarNeon/15 border border-radarNeon text-radarNeon flex items-center justify-center text-3xl mx-auto shadow-neon">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="font-display-sport font-extrabold uppercase text-3xl text-white">
+                  ¡Solicitud recibida en el radar!
+                </h4>
+                <p id="successSummary" class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed"></p>
+                <div class="pt-3">
+                  <button type="button" id="resetFormBtn" class="text-xs font-bold text-radarNeon hover:underline">
+                    Registrar otra solicitud
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /#publicSiteContent -->
 
   <!-- =========================================================
-       7. FOOTER LIMPIO
+       7. FOOTER LIMPIO CON ENLACES FUNCIONALES
        ========================================================= -->
   <footer class="bg-[#03070E] border-t border-slate-800/90 py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-800/80">
         
-        <!-- Logo y Lema -->
         <div>
-          <a href="#" class="flex items-center gap-3 mb-3">
+          <a href="#top" onclick="showPublicSite()" class="flex items-center gap-3 mb-3">
             <div class="w-9 h-9">
               <svg viewBox="0 0 100 100" class="w-full h-full">
                 <circle cx="50" cy="50" r="44" fill="#050B14" stroke="#FFFFFF" stroke-width="5" />
@@ -1332,13 +1446,14 @@
           </p>
         </div>
 
-        <!-- Enlaces de Contacto y Redes -->
         <div class="flex flex-wrap gap-6 text-sm text-slate-400">
-          <a href="#como-funciona" class="hover:text-radarNeon transition-colors">Cómo funciona</a>
-          <a href="#pasaporte" class="hover:text-radarNeon transition-colors">Pasaporte Deportivo</a>
-          <a href="#piloto" class="hover:text-radarNeon transition-colors">Clubes Fundadores</a>
+          <a href="#como-funciona" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Cómo funciona</a>
+          <a href="#pasaporte" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Pasaporte Deportivo</a>
+          <a href="#ecosistema" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Clubes y Scouts</a>
+          <a href="#piloto" onclick="showPublicSite()" class="hover:text-radarNeon transition-colors">Clubes Fundadores</a>
+          <button type="button" onclick="openAuthModal('login')" class="hover:text-radarNeon transition-colors">Iniciar sesión</button>
           <a href="mailto:radar11club@gmail.com?subject=Informaci%C3%B3n%20Partido%20Piloto%20-%20Radar11" class="hover:text-radarNeon transition-colors flex items-center gap-2">
-    <i class="fa-solid fa-envelope text-radarNeon"></i> radar11club@gmail.com
+            <i class="fa-solid fa-envelope text-radarNeon"></i> radar11club@gmail.com
           </a>
           <a href="https://www.instagram.com/radar11.club?gwpx=M203eXNiODdkaGc0&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-radarNeon transition-colors flex items-center gap-1.5">
             <i class="fa-brands fa-instagram text-radarNeon"></i> @radar11.club
@@ -1346,21 +1461,115 @@
         </div>
       </div>
 
-      <!-- Legal y RGPD Fútbol Base -->
       <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
         <p>© 2026 Radar11 · Plataforma de Visibilidad y Análisis en Fútbol Base y Regional.</p>
         <p class="flex items-center gap-2 text-slate-400">
           <i class="fa-solid fa-lock text-radarNeon"></i>
-          <span>Cumplimiento estricto RGPD y protección de imagen de menores bajo autorización del Club.</span>
+          <span>Cumplimiento estricto RGPD y protección de datos según edad y autorización correspondiente.</span>
         </p>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       SCRIPTS INTERACTIVOS (MENÚ, PESTAÑAS PASAPORTE Y FORMULARIO)
+       MODAL DE INICIO DE SESIÓN / REGISTRO DE JUGADOR
+       ========================================================= -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-radarCard border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeAuthModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg">
+        ✕
+      </button>
+
+      <div class="flex gap-2 bg-[#050B14] p-1 rounded-xl border border-slate-800 mb-6">
+        <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]">
+          Iniciar sesión
+        </button>
+        <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white">
+          Regístrate
+        </button>
+      </div>
+
+      <!-- Formulario Iniciar Sesión -->
+      <form id="loginForm" class="space-y-4">
+        <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+          Acceso a tu perfil
+        </h3>
+        <p class="text-xs text-slate-400">
+          Entra con tu cuenta para ir directo a tus partidos, estadísticas y clips.
+        </p>
+        <div>
+          <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Correo electrónico
+          </label>
+          <input type="email" id="loginEmail" required placeholder="jugador@radar11.club" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Contraseña
+          </label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
+          Entrar a mi perfil
+        </button>
+      </form>
+
+      <!-- Formulario Registro -->
+      <form id="registerForm" class="hidden space-y-4">
+        <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+          Crea tu cuenta en Radar11
+        </h3>
+        <p class="text-xs text-slate-400">
+          Al registrarte como jugador accederás automáticamente a tu espacio personal.
+        </p>
+        <div>
+          <label for="regName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Nombre completo
+          </label>
+          <input type="text" id="regName" required placeholder="Ej. Mateo Ruiz" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="regAgeGroup" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Condición de edad
+            </label>
+            <select id="regAgeGroup" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+              <option value="Mayor de edad (18+)">Mayor de edad (18+)</option>
+              <option value="Menor de edad (tutor/club)">Menor de edad (tutor/club)</option>
+            </select>
+          </div>
+          <div>
+            <label for="regPosition" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Demarcación
+            </label>
+            <input type="text" id="regPosition" value="Mediocentro" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label for="regEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Correo electrónico
+          </label>
+          <input type="email" id="regEmail" required placeholder="tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label for="regPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Contraseña
+          </label>
+          <input type="password" id="regPassword" required placeholder="Mínimo 6 caracteres" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
+          Crear cuenta y ver mi perfil
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS INTERACTIVOS
        ========================================================= -->
   <script>
+    const SESSION_KEY = 'radar11_player_session';
+
     // 1. Menú móvil
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -1369,14 +1578,13 @@
       mobileMenu.classList.toggle('hidden');
     });
 
-    // Cerrar menú móvil al hacer clic en un enlace
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
       });
     });
 
-    // 2. Selector de pestañas del Pasaporte Deportivo
+    // 2. Selector de pestañas del Pasaporte Deportivo principal
     const tabButtons = document.querySelectorAll('.passport-tab');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -1384,7 +1592,6 @@
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-tab');
 
-        // Actualizar estilos de botones
         tabButtons.forEach(b => {
           b.classList.remove('border-radarNeon', 'text-radarNeon', 'font-bold');
           b.classList.add('border-transparent', 'text-slate-400', 'font-semibold');
@@ -1392,7 +1599,6 @@
         btn.classList.remove('border-transparent', 'text-slate-400', 'font-semibold');
         btn.classList.add('border-radarNeon', 'text-radarNeon', 'font-bold');
 
-        // Mostrar panel correspondiente
         tabPanels.forEach(panel => {
           if (panel.id === `panel-${target}`) {
             panel.classList.remove('hidden-panel');
@@ -1411,7 +1617,158 @@
       box.classList.remove('hidden');
     }
 
-    // 4. Validación y envío del formulario de Clubes Fundadores
+    // 4. Adaptar texto legal del formulario según mayoría de edad o club
+    function updateLegalCopy() {
+      const ageStatus = document.getElementById('ageStatus').value;
+      const rgpdLabel = document.getElementById('rgpdLabel');
+
+      if (ageStatus === 'Jugador/a mayor de edad (18+)') {
+        rgpdLabel.innerHTML = 'He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad</a> y doy mi consentimiento como mayor de edad para tratar mis datos y coordinar el partido piloto. *';
+      } else if (ageStatus === 'Menor de edad (solicita padre/madre/tutor)') {
+        rgpdLabel.innerHTML = 'He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad y Protección de Menores</a> y confirmo que actúo como padre, madre o tutor legal con autorización del club. *';
+      } else if (ageStatus === 'Club / Coordinación / Cuerpo Técnico') {
+        rgpdLabel.innerHTML = 'He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad y Protección de Menores</a> y confirmo que cuento con autorización del club para coordinar el partido piloto. *';
+      } else {
+        rgpdLabel.innerHTML = 'He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad</a> y confirmo que cuento con los permisos necesarios para coordinar el partido piloto. *';
+      }
+    }
+
+    function selectRoleAndGo(profileValue) {
+      showPublicSite();
+      const profileSelect = document.getElementById('requesterProfile');
+      if (profileSelect) {
+        profileSelect.value = profileValue;
+      }
+      document.getElementById('piloto').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 5. Sistema de sesión y redirección al perfil del jugador
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function showPlayerDashboard() {
+      const session = getSession();
+      if (!session) return;
+
+      document.getElementById('publicSiteContent').classList.add('hidden');
+      document.getElementById('playerDashboardView').classList.remove('hidden');
+      document.getElementById('dashPlayerName').textContent = session.name || 'Alejandro Martín';
+      document.getElementById('dashPlayerMeta').textContent = `${session.position || 'Mediocentro'} · ${session.email} · Temporada 2026/27`;
+      document.getElementById('dashAgeBadge').textContent = session.ageGroup || 'Mayor de edad (18+)';
+      document.getElementById('navPlayerName').textContent = session.name ? session.name.split(' ')[0] : 'Mi Perfil';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showPublicSite() {
+      document.getElementById('playerDashboardView').classList.add('hidden');
+      document.getElementById('publicSiteContent').classList.remove('hidden');
+    }
+
+    function updateAuthUI() {
+      const session = getSession();
+      const guestBtns = document.getElementById('authGuestButtons');
+      const userBtns = document.getElementById('authUserButtons');
+
+      if (session) {
+        guestBtns.classList.add('hidden');
+        userBtns.classList.remove('hidden');
+        userBtns.classList.add('flex');
+      } else {
+        guestBtns.classList.remove('hidden');
+        userBtns.classList.add('hidden');
+        userBtns.classList.remove('flex');
+      }
+    }
+
+    function openAuthModal(mode) {
+      switchAuthTab(mode || 'login');
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthTab(mode) {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const tabLoginBtn = document.getElementById('tabLoginBtn');
+      const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+
+      if (mode === 'register') {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        tabRegisterBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]';
+        tabLoginBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      } else {
+        registerForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        tabLoginBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]';
+        tabRegisterBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(SESSION_KEY);
+      updateAuthUI();
+      showPublicSite();
+    }
+
+    function openMatchDetail(title, summary) {
+      const box = document.getElementById('matchDetailBox');
+      document.getElementById('matchDetailTitle').textContent = title;
+      document.getElementById('matchDetailSummary').textContent = summary;
+      box.classList.remove('hidden');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const derivedName = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) || 'Jugador Radar11';
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        name: derivedName,
+        email,
+        position: 'Mediocentro',
+        ageGroup: 'Mayor de edad (18+)'
+      }));
+
+      closeAuthModal();
+      updateAuthUI();
+      showPlayerDashboard();
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const position = document.getElementById('regPosition').value.trim() || 'Jugador';
+      const ageGroup = document.getElementById('regAgeGroup').value;
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        name,
+        email,
+        position,
+        ageGroup
+      }));
+
+      closeAuthModal();
+      updateAuthUI();
+      showPlayerDashboard();
+    });
+
+    // Al cargar la página, si hay sesión de jugador activa, redirige directo a su perfil
+    if (getSession()) {
+      updateAuthUI();
+      showPlayerDashboard();
+    }
+
+    // 6. Validación y envío del formulario
     const pilotForm = document.getElementById('pilotForm');
     const formError = document.getElementById('formError');
     const formSuccess = document.getElementById('formSuccess');
@@ -1422,16 +1779,16 @@
       e.preventDefault();
 
       const name = document.getElementById('coordinatorName').value.trim();
-      const club = document.getElementById('clubName').value.trim();
+      const club = document.getElementById('clubName').value.trim() || 'Solicitud individual';
+      const ageStatus = document.getElementById('ageStatus').value.trim();
       const category = document.getElementById('category').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const email = document.getElementById('email').value.trim();
 
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const rgpdChecked = document.getElementById('rgpd') ? document.getElementById('rgpd').checked : true;
 
-    const rgpdChecked = document.getElementById('rgpd') ? document.getElementById('rgpd').checked : true;
-
-      if (!name || !club || !category || !phone || !emailValid || !rgpdChecked) {
+      if (!name || !ageStatus || !category || !phone || !emailValid || !rgpdChecked) {
         formError.classList.remove('hidden');
         return;
       }
@@ -1451,7 +1808,7 @@
         if (response.ok) {
           pilotForm.classList.add('hidden');
           formSuccess.classList.remove('hidden');
-          successSummary.innerHTML = `Gracias, <strong class="text-white">${name}</strong>. Hemos registrado la solicitud para <strong class="text-radarNeon">${club}</strong> (${category}). Te contactaremos en el <strong class="text-white">${phone}</strong> en menos de 24h.`;
+          successSummary.innerHTML = `Gracias, <strong class="text-white">${name}</strong>. Hemos registrado tu solicitud (<strong class="text-radarNeon">${club}</strong> · ${ageStatus} · ${category}). Te contactaremos en el <strong class="text-white">${phone}</strong> en menos de 24h.`;
         } else {
           formError.textContent = 'Hubo un problema al enviar la solicitud. Escríbenos directamente por WhatsApp.';
           formError.classList.remove('hidden');
@@ -1469,43 +1826,46 @@
 
     resetFormBtn.addEventListener('click', () => {
       pilotForm.reset();
+      updateLegalCopy();
       formSuccess.classList.add('hidden');
       pilotForm.classList.remove('hidden');
     });
+
+    // 7. Pestañas adicionales de Eneko y Laia
     (function () {
-          function bindMiniTabs(tabSelector, attrName, panelPrefix, activeClasses, inactiveClasses) {
-            const tabs = document.querySelectorAll(tabSelector);
-            const panels = document.querySelectorAll('[id^="' + panelPrefix + '"]');
-            tabs.forEach((tab) => {
-              tab.addEventListener('click', () => {
-                const target = tab.getAttribute(attrName);
-                tabs.forEach((t) => {
-                  t.className = inactiveClasses;
-                });
-                tab.className = activeClasses;
-                panels.forEach((p) => {
-                  p.classList.toggle('hidden', p.id !== panelPrefix + target);
-                });
-              });
+      function bindMiniTabs(tabSelector, attrName, panelPrefix, activeClasses, inactiveClasses) {
+        const tabs = document.querySelectorAll(tabSelector);
+        const panels = document.querySelectorAll('[id^="' + panelPrefix + '"]');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute(attrName);
+            tabs.forEach((t) => {
+              t.className = inactiveClasses;
             });
-          }
+            tab.className = activeClasses;
+            panels.forEach((p) => {
+              p.classList.toggle('hidden', p.id !== panelPrefix + target);
+            });
+          });
+        });
+      }
 
-          bindMiniTabs(
-            '.eneko-tab',
-            'data-eneko-tab',
-            'eneko-panel-',
-            'eneko-tab py-3 px-3 border-b-2 border-radarNeon text-radarNeon whitespace-nowrap',
-            'eneko-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap'
-          );
+      bindMiniTabs(
+        '.eneko-tab',
+        'data-eneko-tab',
+        'eneko-panel-',
+        'eneko-tab py-3 px-3 border-b-2 border-radarNeon text-radarNeon whitespace-nowrap',
+        'eneko-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap'
+      );
 
-          bindMiniTabs(
-            '.laia-tab',
-            'data-laia-tab',
-            'laia-panel-',
-            'laia-tab py-3 px-3 border-b-2 border-sky-400 text-sky-400 whitespace-nowrap',
-            'laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap'
-          );
-        })();
+      bindMiniTabs(
+        '.laia-tab',
+        'data-laia-tab',
+        'laia-panel-',
+        'laia-tab py-3 px-3 border-b-2 border-sky-400 text-sky-400 whitespace-nowrap',
+        'laia-tab py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap'
+      );
+    })();
   </script>
 </body>
 </html>
