@@ -191,7 +191,7 @@
         <div class="flex items-center gap-4 sm:gap-5">
           <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0 shadow-neon">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
-            <span id="dashDorsal" class="font-display-sport font-extrabold text-3xl text-radarNeon leading-none">#8</span>
+            <span id="dashDorsal" class="font-display-sport font-extrabold text-3xl text-radarNeon leading-none">#—</span>
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -204,7 +204,7 @@
               Jugador Radar11
             </h1>
             <p id="dashPlayerMeta" class="text-sm text-slate-300">
-              Mediocentro · Temporada 2026/27
+              Posición por completar · Temporada 2026/27
             </p>
           </div>
         </div>
@@ -241,6 +241,66 @@
           <p id="statClips" class="font-display-sport font-extrabold text-3xl text-white mt-1">0 jugadas</p>
           <p class="text-xs text-sky-400 mt-1">Recortados tras análisis</p>
         </div>
+      </div>
+
+      <!-- Datos editables de la ficha del jugador -->
+      <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+              Datos de mi perfil
+            </h2>
+            <p class="text-sm text-slate-400">
+              Completa o actualiza tu información deportiva. Las estadísticas y valoraciones de partidos siguen gestionándose desde Radar11.
+            </p>
+          </div>
+          <span id="profileSavedMsg" class="hidden text-xs font-bold text-radarNeon">
+            ✓ Datos guardados en tu perfil
+          </span>
+        </div>
+
+        <form id="playerProfileForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="profPosition" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Posición
+            </label>
+            <input type="text" id="profPosition" placeholder="Ej. Mediocentro / Extremo" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label for="profClub" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Club
+            </label>
+            <input type="text" id="profClub" placeholder="Ej. CD Unión" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label for="profFederation" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Federación
+            </label>
+            <input type="text" id="profFederation" placeholder="Ej. RFFM / FCF / RFAF" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label for="profCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Categoría
+            </label>
+            <input type="text" id="profCategory" placeholder="Ej. Juvenil Preferente / Senior" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label for="profDorsal" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Dorsal
+            </label>
+            <input type="text" id="profDorsal" maxlength="3" placeholder="Ej. 8" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div class="flex items-end">
+            <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3 rounded-xl transition-all">
+              Guardar datos del perfil
+            </button>
+          </div>
+        </form>
       </div>
 
       <!-- Historial de partidos procesados por Radar11 -->
@@ -1489,7 +1549,7 @@
           Crea tu cuenta en Radar11
         </h3>
         <p class="text-xs text-slate-400">
-          Al registrarte como jugador accederás automáticamente a tu espacio personal.
+          Crea tu cuenta y completa posición, club, categoría, federación y dorsal dentro de tu perfil.
         </p>
         <div>
           <label for="regName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
@@ -1497,22 +1557,14 @@
           </label>
           <input type="text" id="regName" required placeholder="Ej. Mateo Ruiz" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="regAgeGroup" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Condición de edad
-            </label>
-            <select id="regAgeGroup" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <option value="Mayor de edad (18+)">Mayor de edad (18+)</option>
-              <option value="Menor de edad (tutor/club)">Menor de edad (tutor/club)</option>
-            </select>
-          </div>
-          <div>
-            <label for="regPosition" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Demarcación
-            </label>
-            <input type="text" id="regPosition" value="Mediocentro" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none" />
-          </div>
+        <div>
+          <label for="regAgeGroup" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Condición de edad
+          </label>
+          <select id="regAgeGroup" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+            <option value="Mayor de edad (18+)">Mayor de edad (18+)</option>
+            <option value="Menor de edad (tutor/club)">Menor de edad (tutor/club)</option>
+          </select>
         </div>
         <div>
           <label for="regEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
@@ -1524,7 +1576,7 @@
           <label for="regPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
             Contraseña
           </label>
-          <input type="password" id="regPassword" required placeholder="Mínimo 6 caracteres" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
         </div>
         <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
           Crear cuenta y ver mi perfil
@@ -1612,7 +1664,7 @@
       document.getElementById('piloto').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 5. Perfil del usuario y lectura de métricas auditadas por Radar11
+    // 5. Perfil del usuario, datos deportivos editables y lectura de métricas auditadas
     function loadUsers() {
       try {
         return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
@@ -1670,6 +1722,14 @@
       box.classList.remove('hidden');
     }
 
+    function fillProfileInputs(user) {
+      document.getElementById('profPosition').value = user.position || '';
+      document.getElementById('profClub').value = user.club || '';
+      document.getElementById('profFederation').value = user.federation || '';
+      document.getElementById('profCategory').value = user.category || '';
+      document.getElementById('profDorsal').value = user.dorsal || '';
+    }
+
     function renderUserProfile(user = getCurrentUser()) {
       if (!user) return;
       const matches = Array.isArray(user.matches) ? user.matches : [];
@@ -1678,10 +1738,19 @@
       document.getElementById('publicSiteContent').classList.add('hidden');
       document.getElementById('playerDashboardView').classList.remove('hidden');
 
+      document.getElementById('dashDorsal').textContent = user.dorsal ? `#${user.dorsal}` : '#—';
       document.getElementById('dashPlayerName').textContent = user.name;
-      document.getElementById('dashPlayerMeta').textContent = `${user.position} · ${user.email} · Temporada 2026/27`;
       document.getElementById('dashAgeBadge').textContent = user.ageGroup || 'Mayor de edad (18+)';
       document.getElementById('navPlayerName').textContent = user.name.split(' ')[0];
+
+      const metaParts = [
+        user.position || 'Posición por completar',
+        user.club || 'Club por completar',
+        user.category || 'Categoría por completar',
+        user.federation || 'Federación por completar'
+      ];
+      document.getElementById('dashPlayerMeta').textContent = `${metaParts.join(' · ')} · ${user.email}`;
+      fillProfileInputs(user);
 
       document.getElementById('statAvgRating').textContent = stats.avgRating;
       document.getElementById('statMatches').textContent = `${stats.matchCount} ${stats.matchCount === 1 ? 'partido analizado' : 'partidos analizados'}`;
@@ -1700,7 +1769,7 @@
         listEl.innerHTML = matches
           .slice()
           .reverse()
-          .map((m, idx) => {
+          .map((m) => {
             const safeTitle = `${m.date} · ${m.opponent} (Rating ${Number(m.rating).toFixed(1)})`.replace(/'/g, "\\'");
             const safeSummary = `${m.minutes}' jugados · ${m.progressivePasses} pases progresivos · ${m.recoveries} recuperaciones · ${m.clips} clips auditados por Radar11.`.replace(/'/g, "\\'");
             return `
@@ -1794,7 +1863,11 @@
         users[email] = {
           name: derivedName,
           email,
-          position: 'Mediocentro',
+          position: '',
+          club: '',
+          federation: '',
+          category: '',
+          dorsal: '',
           ageGroup: 'Mayor de edad (18+)',
           matches: []
         };
@@ -1811,14 +1884,17 @@
       e.preventDefault();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const name = document.getElementById('regName').value.trim();
-      const position = document.getElementById('regPosition').value.trim() || 'Jugador';
       const ageGroup = document.getElementById('regAgeGroup').value;
 
       const users = loadUsers();
       users[email] = {
         name,
         email,
-        position,
+        position: users[email]?.position || '',
+        club: users[email]?.club || '',
+        federation: users[email]?.federation || '',
+        category: users[email]?.category || '',
+        dorsal: users[email]?.dorsal || '',
         ageGroup,
         matches: users[email]?.matches || []
       };
@@ -1828,6 +1904,29 @@
       closeAuthModal();
       updateAuthUI();
       renderUserProfile(users[email]);
+    });
+
+    document.getElementById('playerProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const currentUser = getCurrentUser();
+      if (!currentUser) return;
+
+      const users = loadUsers();
+      users[currentUser.email] = {
+        ...currentUser,
+        position: document.getElementById('profPosition').value.trim(),
+        club: document.getElementById('profClub').value.trim(),
+        federation: document.getElementById('profFederation').value.trim(),
+        category: document.getElementById('profCategory').value.trim(),
+        dorsal: document.getElementById('profDorsal').value.trim().replace(/^#/, '')
+      };
+
+      saveUsers(users);
+      renderUserProfile(users[currentUser.email]);
+
+      const msg = document.getElementById('profileSavedMsg');
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 2500);
     });
 
     updateAuthUI();
