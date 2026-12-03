@@ -174,7 +174,6 @@
   <section id="workspaceView" class="hidden pt-28 pb-24 min-h-screen radar-grid-bg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       
-      <!-- Cabecera común del espacio privado -->
       <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-2xl">
         <div class="flex items-center gap-4 sm:gap-5">
           <div id="wsBadgeIcon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0 shadow-neon">
@@ -207,11 +206,8 @@
         </div>
       </div>
 
-      <!-- -------------------------------------------------------
-           SUBVISTA A: PERFIL JUGADOR (PASAPORTE DEPORTIVO)
-           ------------------------------------------------------- -->
+      <!-- SUBVISTA A: PERFIL JUGADOR -->
       <div id="playerRolePanel" class="hidden space-y-8">
-        <!-- Contadores iniciales a cero hasta que se cargue un partido -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Partidos analizados</p>
@@ -235,7 +231,6 @@
           </div>
         </div>
 
-        <!-- Arquetipo y lectura en frases (aparece cuando hay partido analizado) -->
         <div id="playerArchetypeBox" class="hidden bg-radarCard border border-radarNeon/40 rounded-3xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">
@@ -246,7 +241,6 @@
           <ul id="playerArchetypePhrases" class="space-y-2 text-sm text-slate-200"></ul>
         </div>
 
-        <!-- Selector principal: Por Jornada vs. Temporada 26/27 -->
         <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
             <div>
@@ -271,7 +265,6 @@
             </div>
           </div>
 
-          <!-- Subpestañas internas: Valoración | Estadísticas | Mapa de calor | Destacados del partido -->
           <div class="flex overflow-x-auto gap-2 border-b border-slate-800 pb-3">
             <button type="button" data-psub="valoracion" onclick="setPlayerSubtab('valoracion')" class="psub-btn px-4 py-2 rounded-xl text-xs font-bold bg-radarNeon/15 border border-radarNeon/40 text-radarNeon whitespace-nowrap">
               Valoración
@@ -287,11 +280,9 @@
             </button>
           </div>
 
-          <!-- Contenido dinámico de la subpestaña activa (empieza a cero si no hay partidos) -->
           <div id="playerSubtabContent" class="min-h-[180px]"></div>
         </div>
 
-        <!-- Datos personales editables del jugador (separados de las métricas) -->
         <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
@@ -337,9 +328,7 @@
         </div>
       </div>
 
-      <!-- -------------------------------------------------------
-           SUBVISTA B: PERFIL ENTRENADOR (EQUIPO Y PARTIDOS)
-           ------------------------------------------------------- -->
+      <!-- SUBVISTA B: PERFIL ENTRENADOR -->
       <div id="coachRolePanel" class="hidden space-y-8">
         <div class="grid sm:grid-cols-3 gap-4">
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
@@ -404,9 +393,7 @@
         </div>
       </div>
 
-      <!-- -------------------------------------------------------
-           SUBVISTA C: PERFIL FAMILIAR (SEGUIMIENTO DEL JUGADOR)
-           ------------------------------------------------------- -->
+      <!-- SUBVISTA C: PERFIL FAMILIAR -->
       <div id="familyRolePanel" class="hidden space-y-8">
         <div class="grid sm:grid-cols-3 gap-4">
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
@@ -471,9 +458,7 @@
         </div>
       </div>
 
-      <!-- -------------------------------------------------------
-           BLOQUE COMÚN: AÑADIR / ENVIAR ENLACE DE PARTIDO PARA ANALIZAR
-           ------------------------------------------------------- -->
+      <!-- BLOQUE COMÚN: AÑADIR ENLACE DE PARTIDO -->
       <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
         <div class="mb-5">
           <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
@@ -517,7 +502,7 @@
        ========================================================= -->
   <div id="publicSiteContent" class="min-h-screen">
 
-    <!-- PESTAÑA 1: INICIO (PORTADA LIMPIA + QUÉ ES EL PRODUCTO) -->
+    <!-- PESTAÑA 1: INICIO -->
     <section id="section-inicio" class="page-section relative pt-32 pb-20 lg:pt-40 lg:pb-24 radar-grid-bg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -604,7 +589,6 @@
 
         </div>
 
-        <!-- En qué consiste el producto -->
         <div class="grid md:grid-cols-3 gap-6 pt-4 border-t border-slate-800/80">
           <div class="bg-radarCard/80 border border-slate-800 rounded-2xl p-6">
             <div class="w-10 h-10 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon mb-4">
@@ -936,7 +920,6 @@
         ✕
       </button>
 
-      <!-- Pestañas separadas: Iniciar sesión vs. Regístrate -->
       <div class="flex gap-2 bg-[#050B14] p-1 rounded-xl border border-slate-800 mb-6">
         <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]">
           Iniciar sesión
@@ -946,7 +929,7 @@
         </button>
       </div>
 
-      <!-- PESTAÑA 1: INICIAR SESIÓN (SOLO SI YA ESTÁ REGISTRADO) -->
+      <!-- PESTAÑA 1: INICIAR SESIÓN -->
       <div id="loginTabPanel">
         <form id="loginForm" class="space-y-4">
           <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
@@ -1051,7 +1034,6 @@
           </button>
         </form>
 
-        <!-- Paso de verificación para completar el registro -->
         <div id="verifyStepBox" class="hidden space-y-4">
           <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
             Verifica tu correo
@@ -1086,6 +1068,8 @@
   <script>
     const USERS_KEY = 'radar11_users_db_v2';
     const ACTIVE_EMAIL_KEY = 'radar11_active_user_v2';
+    // Endpoint para recibir aviso de cada nuevo registro verificado
+    const REGISTRATION_NOTIFY_URL = 'https://formspree.io/f/xnpdkgjg';
 
     let pendingRegistration = null;
     let currentPlayerScope = 'match';
@@ -1114,7 +1098,26 @@
       localStorage.setItem(ACTIVE_EMAIL_KEY, email.toLowerCase());
     }
 
-    // Navegación por pestañas públicas
+    function notifyNewRegistration(userRecord) {
+      if (!REGISTRATION_NOTIFY_URL) return;
+      const payload = {
+        evento: 'Nuevo registro verificado en Radar11',
+        nombre: userRecord.name,
+        correo: userRecord.email,
+        perfil: userRecord.role,
+        condicion_edad: userRecord.ageGroup,
+        fecha_registro: new Date().toISOString()
+      };
+      fetch(REGISTRATION_NOTIFY_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
     function navigateToSection(sectionName) {
       document.getElementById('workspaceView').classList.add('hidden');
       document.getElementById('publicSiteContent').classList.remove('hidden');
@@ -1134,12 +1137,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Menú móvil
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
-    // Modal de Login / Registro por pestañas separadas
     function openAuthModal(mode) {
       document.getElementById('loginAlertBox').classList.add('hidden');
       switchAuthTab(mode || 'login');
@@ -1169,7 +1170,6 @@
       }
     }
 
-    // Inicio de sesión: cancela y envía a registro si el correo no está registrado
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
@@ -1192,7 +1192,6 @@
       renderActiveRoleWorkspace(users[email]);
     });
 
-    // Registro: pasa a verificación antes de guardar usuario asociado al correo
     document.getElementById('registerForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const role = document.getElementById('regRole').value;
@@ -1230,7 +1229,7 @@
 
       const users = loadUsers();
       const existing = users[pendingRegistration.email] || {};
-      users[pendingRegistration.email] = {
+      const newRecord = {
         email: pendingRegistration.email,
         name: pendingRegistration.name,
         role: pendingRegistration.role,
@@ -1246,13 +1245,16 @@
         links: existing.links || []
       };
 
+      users[pendingRegistration.email] = newRecord;
       saveUsers(users);
       setActiveUser(pendingRegistration.email);
+      notifyNewRegistration(newRecord);
+
       pendingRegistration = null;
       cancelVerificationStep();
       closeAuthModal();
       updateAuthUI();
-      renderActiveRoleWorkspace(users[users[Object.keys(users).find(k => k === users[Object.keys(users).find(x => users[x].email === getCurrentUser()?.email)])]?.email || getCurrentUser().email]);
+      renderActiveRoleWorkspace(newRecord);
     }
 
     function logoutUser() {
@@ -1279,7 +1281,6 @@
       }
     }
 
-    // Cálculo de arquetipo y frases para jugador cuando existan partidos cargados
     function buildArchetype(position, matches) {
       if (!matches || !matches.length) return null;
       const posLower = (position || '').toLowerCase();
@@ -1579,7 +1580,6 @@
         renderPlayerAnalysisContent();
       }
 
-      // Renderizar enlaces añadidos por el usuario
       const linksList = document.getElementById('submittedLinksList');
       if (!links.length) {
         linksList.innerHTML = '<p class="text-xs text-slate-500">Todavía no has añadido ningún enlace de partido.</p>';
@@ -1604,7 +1604,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Guardar datos editables según perfil
     document.getElementById('playerEditForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const user = getCurrentUser();
@@ -1661,7 +1660,6 @@
       setTimeout(() => msg.classList.add('hidden'), 2500);
     });
 
-    // Añadir enlace de partido
     document.getElementById('matchLinkForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const user = getCurrentUser();
@@ -1681,7 +1679,6 @@
       renderActiveRoleWorkspace(users[user.email]);
     });
 
-    // Formulario de piloto público
     function updateLegalCopy() {
       const ageStatus = document.getElementById('ageStatus').value;
       const rgpdLabel = document.getElementById('rgpdLabel');
@@ -1725,7 +1722,6 @@
       pilotForm.classList.remove('hidden');
     });
 
-    // Arranque
     updateAuthUI();
     if (getCurrentUser()) {
       renderActiveRoleWorkspace();
