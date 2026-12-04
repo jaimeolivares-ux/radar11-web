@@ -157,12 +157,22 @@
       <button type="button" onclick="navigateToSection('pasaporte'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Pasaporte Deportivo</button>
       <button type="button" onclick="navigateToSection('ecosistema'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Clubes y Scouts</button>
       <button type="button" onclick="navigateToSection('piloto'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Clubes Fundadores</button>
-      <div class="pt-3 border-t border-slate-800 flex gap-3">
+
+      <div id="mobileAuthGuestBox" class="pt-3 border-t border-slate-800 flex gap-3">
         <button type="button" onclick="openAuthModal('login'); mobileMenu.classList.add('hidden')" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-white">
           Iniciar sesión
         </button>
         <button type="button" onclick="openAuthModal('register'); mobileMenu.classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-radarNeon text-[#050B14] text-sm font-extrabold">
           Regístrate
+        </button>
+      </div>
+
+      <div id="mobileAuthUserBox" class="hidden pt-3 border-t border-slate-800 flex gap-3">
+        <button type="button" onclick="renderActiveRoleWorkspace(); mobileMenu.classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-radarNeon/15 border border-radarNeon/50 text-radarNeon text-sm font-bold">
+          <span id="mobileNavUserName">Mi Espacio</span>
+        </button>
+        <button type="button" onclick="logoutUser(); mobileMenu.classList.add('hidden')" class="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300">
+          Salir
         </button>
       </div>
     </div>
@@ -460,13 +470,16 @@
 
       <!-- BLOQUE COMÚN: AÑADIR ENLACE DE PARTIDO -->
       <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
-        <div class="mb-5">
-          <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
-            Añadir enlace de partido para analizar
-          </h2>
-          <p class="text-sm text-slate-400">
-            Pega aquí el enlace de la grabación del partido (YouTube, Veo, Drive, etc.) para que podamos revisarlo y cargar sus datos.
-          </p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+              Añadir enlace de partido para analizar
+            </h2>
+            <p class="text-sm text-slate-400">
+              Pega aquí el enlace de la grabación del partido (YouTube, Veo, Drive, etc.) para que podamos revisarlo y cargar sus datos.
+            </p>
+          </div>
+          <span id="linkSentMsg" class="hidden text-xs font-bold text-radarNeon">✓ Enlace enviado y formulario reiniciado</span>
         </div>
 
         <form id="matchLinkForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -1068,7 +1081,6 @@
   <script>
     const USERS_KEY = 'radar11_users_db_v2';
     const ACTIVE_EMAIL_KEY = 'radar11_active_user_v2';
-    // Endpoint para recibir aviso de cada nuevo registro verificado
     const REGISTRATION_NOTIFY_URL = 'https://formspree.io/f/xnpdkgjg';
 
     let pendingRegistration = null;
@@ -1098,24 +1110,39 @@
       localStorage.setItem(ACTIVE_EMAIL_KEY, email.toLowerCase());
     }
 
-    function notifyNewRegistration(userRecord) {
+    function sendEventNotification(payloadObj) {
       if (!REGISTRATION_NOTIFY_URL) return;
-      const payload = {
+      return fetch(REGISTRATION_NOTIFY_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payloadObj)
+      }).catch(() => {});
+    }
+
+    function notifyNewRegistration(userRecord) {
+      return sendEventNotification({
         evento: 'Nuevo registro verificado en Radar11',
         nombre: userRecord.name,
         correo: userRecord.email,
         perfil: userRecord.role,
         condicion_edad: userRecord.ageGroup,
         fecha_registro: new Date().toISOString()
-      };
-      fetch(REGISTRATION_NOTIFY_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      }).catch(() => {});
+      });
+    }
+
+    function notifyMatchLinkSubmitted(userRecord, linkItem) {
+      return sendEventNotification({
+        evento: 'Nuevo enlace de partido enviado para analizar',
+        nombre: userRecord.name,
+        correo: userRecord.email,
+        perfil: userRecord.role,
+        etiqueta_partido: linkItem.label,
+        enlace_partido: linkItem.url,
+        fecha_envio: new Date().toISOString()
+      });
     }
 
     function navigateToSection(sectionName) {
@@ -1267,17 +1294,31 @@
       const user = getCurrentUser();
       const guestBtns = document.getElementById('authGuestButtons');
       const userBtns = document.getElementById('authUserButtons');
+      const mobileGuestBox = document.getElementById('mobileAuthGuestBox');
+      const mobileUserBox = document.getElementById('mobileAuthUserBox');
 
       if (user) {
         guestBtns.classList.add('hidden');
         userBtns.classList.remove('hidden');
         userBtns.classList.add('flex');
+
+        mobileGuestBox.classList.add('hidden');
+        mobileUserBox.classList.remove('hidden');
+        mobileUserBox.classList.add('flex');
+
         const label = user.role === 'coach' ? 'Equipo' : user.role === 'family' ? 'Seguimiento' : 'Mi Pasaporte';
-        document.getElementById('navUserName').textContent = `${user.name.split(' ')[0]} · ${label}`;
+        const shortLabel = `${user.name.split(' ')[0]} · ${label}`;
+        document.getElementById('navUserName').textContent = shortLabel;
+        document.getElementById('mobileNavUserName').textContent = shortLabel;
       } else {
         guestBtns.classList.remove('hidden');
         userBtns.classList.add('hidden');
         userBtns.classList.remove('flex');
+
+        mobileGuestBox.classList.remove('hidden');
+        mobileGuestBox.classList.add('flex');
+        mobileUserBox.classList.add('hidden');
+        mobileUserBox.classList.remove('flex');
       }
     }
 
@@ -1664,19 +1705,27 @@
       e.preventDefault();
       const user = getCurrentUser();
       if (!user) return;
-      const url = document.getElementById('matchUrlInput').value.trim();
-      const label = document.getElementById('matchLabelInput').value.trim() || 'Partido sin etiqueta';
+      const urlInput = document.getElementById('matchUrlInput');
+      const labelInput = document.getElementById('matchLabelInput');
+      const url = urlInput.value.trim();
+      const label = labelInput.value.trim() || 'Partido sin etiqueta';
       if (!url) return;
 
+      const linkItem = { url, label, status: 'Pendiente de análisis' };
       const users = loadUsers();
       const currentLinks = Array.isArray(users[user.email].links) ? users[user.email].links : [];
-      currentLinks.push({ url, label, status: 'Pendiente de análisis' });
+      currentLinks.push(linkItem);
       users[user.email].links = currentLinks;
 
       saveUsers(users);
-      document.getElementById('matchUrlInput').value = '';
-      document.getElementById('matchLabelInput').value = '';
+      notifyMatchLinkSubmitted(users[user.email], linkItem);
+
+      document.getElementById('matchLinkForm').reset();
       renderActiveRoleWorkspace(users[user.email]);
+
+      const msg = document.getElementById('linkSentMsg');
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 2500);
     });
 
     function updateLegalCopy() {
