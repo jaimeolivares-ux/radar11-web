@@ -17,6 +17,9 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     tailwind.config = {
       theme: {
@@ -121,8 +124,8 @@
         <button type="button" data-nav="inicio" onclick="navigateToSection('inicio')" class="nav-tab py-1.5 border-b-2 border-radarNeon text-radarNeon font-semibold transition-colors">Inicio</button>
         <button type="button" data-nav="como-funciona" onclick="navigateToSection('como-funciona')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Cómo funciona</button>
         <button type="button" data-nav="pasaporte" onclick="navigateToSection('pasaporte')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Pasaporte Deportivo</button>
-        <button type="button" data-nav="ecosistema" onclick="navigateToSection('ecosistema')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Clubes y Scouts</button>
-        <button type="button" data-nav="piloto" onclick="navigateToSection('piloto')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Clubes Fundadores</button>
+        <button type="button" data-nav="ecosistema" onclick="navigateToSection('ecosistema')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Clubes y Perfiles</button>
+        <button type="button" data-nav="piloto" onclick="navigateToSection('piloto')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Partido Piloto</button>
       </nav>
 
       <div class="flex items-center gap-2.5 sm:gap-3">
@@ -155,8 +158,8 @@
       <button type="button" onclick="navigateToSection('inicio'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Inicio</button>
       <button type="button" onclick="navigateToSection('como-funciona'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Cómo funciona</button>
       <button type="button" onclick="navigateToSection('pasaporte'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Pasaporte Deportivo</button>
-      <button type="button" onclick="navigateToSection('ecosistema'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Clubes y Scouts</button>
-      <button type="button" onclick="navigateToSection('piloto'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Clubes Fundadores</button>
+      <button type="button" onclick="navigateToSection('ecosistema'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Clubes y Perfiles</button>
+      <button type="button" onclick="navigateToSection('piloto'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Partido Piloto</button>
 
       <div id="mobileAuthGuestBox" class="pt-3 border-t border-slate-800 flex gap-3">
         <button type="button" onclick="openAuthModal('login'); mobileMenu.classList.add('hidden')" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-white">
@@ -183,12 +186,45 @@
        ========================================================= -->
   <section id="workspaceView" class="hidden pt-28 pb-24 min-h-screen radar-grid-bg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+      <!-- AVISO DE BIENVENIDA / ANÁLISIS LISTO -->
+      <div id="welcomeClientBanner" class="hidden bg-radarCard border border-slate-800 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-200">
+          <i class="fa-solid fa-circle-info text-radarNeon text-base flex-shrink-0"></i>
+          <span id="welcomeClientText"></span>
+        </div>
+        <button type="button" onclick="document.getElementById('welcomeClientBanner').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white self-end sm:self-auto">
+          Ocultar
+        </button>
+      </div>
+
+      <div id="analysisReadyBanner" class="hidden bg-emerald-500/10 border border-radarNeon/60 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-neon">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-radarNeon text-[#050B14] flex items-center justify-center flex-shrink-0 font-extrabold">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-radarNeon">
+              Análisis y estadísticas listos
+            </p>
+            <p id="analysisReadyText" class="text-xs sm:text-sm text-white mt-0.5">
+              Ya tienes estadísticas y datos de partido cargados y listos para ver.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="scrollToPlayerAnalysis()" class="px-4 py-2 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] text-xs font-extrabold whitespace-nowrap self-start sm:self-auto">
+          Ver estadísticas ahora
+        </button>
+      </div>
       
       <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-2xl">
         <div class="flex items-center gap-4 sm:gap-5">
-          <div id="wsBadgeIcon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0 shadow-neon">
-            <span id="wsBadgeLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
-            <span id="wsBadgeValue" class="font-display-sport font-extrabold text-3xl text-radarNeon leading-none">#—</span>
+          <div id="wsBadgeIcon" class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#050B14] border-2 border-radarNeon flex flex-col items-center justify-center flex-shrink-0 shadow-neon overflow-hidden">
+            <img id="wsAvatarImg" src="" alt="Foto de perfil" class="hidden w-full h-full object-cover" />
+            <div id="wsBadgeFallback" class="flex flex-col items-center justify-center">
+              <span id="wsBadgeLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">DORSAL</span>
+              <span id="wsBadgeValue" class="font-display-sport font-extrabold text-3xl text-radarNeon leading-none">#—</span>
+            </div>
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -251,7 +287,7 @@
           <ul id="playerArchetypePhrases" class="space-y-2 text-sm text-slate-200"></ul>
         </div>
 
-        <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+        <div id="playerAnalysisSection" class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
             <div>
               <h2 class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white">
@@ -297,15 +333,41 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
               <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
-                Datos personales editables
+                Foto y datos personales editables
               </h2>
               <p class="text-sm text-slate-400">
-                Solo puedes editar tus datos básicos de ficha. Las estadísticas, valoraciones, mapas y destacados los gestiona Radar11.
+                Añade o cambia tu foto de perfil y edita tus datos básicos de ficha cuando quieras. Las estadísticas, valoraciones, mapas y destacados los gestiona Radar11.
               </p>
             </div>
             <span id="playerSavedMsg" class="hidden text-xs font-bold text-radarNeon">
               ✓ Datos de perfil guardados
             </span>
+          </div>
+
+          <!-- FOTO DE PERFIL DEL JUGADOR -->
+          <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-radarCard border border-radarNeon/40 overflow-hidden flex items-center justify-center flex-shrink-0">
+                <img id="pAvatarPreview" src="" alt="Vista previa foto de perfil" class="hidden w-full h-full object-cover" />
+                <i id="pAvatarPlaceholderIcon" class="fa-solid fa-camera text-slate-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">Foto de perfil del jugador</p>
+                <p id="pAvatarStatusText" class="text-xs text-slate-400 mt-0.5">
+                  Aún no has subido ninguna foto. Selecciona una imagen (JPG, PNG o WebP).
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input type="file" id="pAvatarFileInput" accept="image/*" class="hidden" />
+              <button type="button" onclick="document.getElementById('pAvatarFileInput').click()" class="px-4 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs transition-all">
+                <i class="fa-solid fa-upload mr-1.5"></i> <span id="pAvatarBtnLabel">Subir foto</span>
+              </button>
+              <button type="button" id="pRemoveAvatarBtn" onclick="removePlayerAvatar()" class="hidden px-3.5 py-2.5 rounded-xl border border-slate-700 hover:border-red-400/50 text-slate-300 hover:text-red-300 text-xs font-semibold transition-colors">
+                Quitar foto
+              </button>
+            </div>
           </div>
 
           <form id="playerEditForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -344,7 +406,7 @@
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Partidos del equipo analizados</p>
             <p id="cStatMatches" class="font-display-sport font-extrabold text-3xl text-radarNeon mt-1">0</p>
-            <p class="text-xs text-slate-400 mt-1">Sin métricas personales de jugador</p>
+            <p class="text-xs text-slate-400 mt-1">Centrado en el equipo y grabaciones</p>
           </div>
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Enlaces enviados</p>
@@ -368,7 +430,7 @@
                 Configura los datos de tu equipo para ubicar las grabaciones y análisis del club.
               </p>
             </div>
-            <span id="coachSavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos de equipo guardados</span>
+            <span id="coachSavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos de equipo guardados en Supabase</span>
           </div>
 
           <form id="coachEditForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -433,7 +495,7 @@
                 Información básica del futbolista vinculada a tu seguimiento familiar.
               </p>
             </div>
-            <span id="familySavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos guardados</span>
+            <span id="familySavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos guardados en Supabase</span>
           </div>
 
           <form id="familyEditForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -468,7 +530,7 @@
         </div>
       </div>
 
-      <!-- BLOQUE COMÚN: AÑADIR ENLACE DE PARTIDO -->
+      <!-- BLOQUE COMÚN: AÑADIR ENLACE DE PARTIDO (PEDIDO DE ANÁLISIS) -->
       <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
@@ -476,10 +538,10 @@
               Añadir enlace de partido para analizar
             </h2>
             <p class="text-sm text-slate-400">
-              Pega aquí el enlace de la grabación del partido (YouTube, Veo, Drive, etc.) para que podamos revisarlo y cargar sus datos.
+              Pega aquí el enlace de la grabación del partido (YouTube, Veo, Drive, etc.) para solicitar su análisis y cargar sus datos.
             </p>
           </div>
-          <span id="linkSentMsg" class="hidden text-xs font-bold text-radarNeon">✓ Enlace enviado y formulario reiniciado</span>
+          <span id="linkSentMsg" class="hidden text-xs font-bold text-radarNeon">✓ Pedido de análisis enviado y formulario reiniciado</span>
         </div>
 
         <form id="matchLinkForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -497,13 +559,71 @@
           </div>
           <div class="flex items-end">
             <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3 rounded-xl transition-all">
-              Guardar enlace
+              Solicitar análisis
             </button>
           </div>
         </form>
 
         <div id="submittedLinksList" class="space-y-2.5">
           <p class="text-xs text-slate-500">Todavía no has añadido ningún enlace de partido.</p>
+        </div>
+      </div>
+
+      <!-- GRUPOS DE AMIGOS / COMPAÑEROS Y MURO PÚBLICO -->
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
+          <div>
+            <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+              Grupos de amigos y compañeros
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Crea un grupo privado para compartir estadísticas o destacados con compañeros de tu equipo o de otros clubes.
+            </p>
+          </div>
+
+          <form id="createGroupForm" class="flex gap-2.5">
+            <input type="text" id="groupNameInput" required placeholder="Ej. Colegas Juvenil o Torneo Norte" class="flex-1 bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs sm:text-sm whitespace-nowrap">
+              Crear grupo
+            </button>
+          </form>
+
+          <div id="groupsListBox" class="space-y-2.5">
+            <p class="text-xs text-slate-500">Cargando grupos...</p>
+          </div>
+
+          <form id="shareToGroupForm" class="hidden pt-3 border-t border-slate-800 space-y-3">
+            <label for="groupShareTextInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400">
+              Compartir resumen o destacado en <span id="activeGroupLabel" class="text-radarNeon">el grupo</span>
+            </label>
+            <div class="flex gap-2.5">
+              <input type="text" id="groupShareTextInput" required placeholder="Ej. Jornada 4: 1 asistencia y 6 recuperaciones" class="flex-1 bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-radarCard hover:bg-slate-800 border border-radarNeon/40 text-radarNeon font-bold text-xs whitespace-nowrap">
+                Compartir
+              </button>
+            </div>
+            <div id="groupSharesList" class="space-y-2"></div>
+          </form>
+        </div>
+
+        <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+                Foro / Muro público de partidos
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Solo aparecen aquí los partidos que cada usuario marca voluntariamente como públicos.
+              </p>
+            </div>
+            <button type="button" onclick="loadPublicFeed()" class="px-3 py-1.5 rounded-lg bg-[#050B14] border border-slate-700 text-xs text-slate-300 hover:text-white">
+              Actualizar
+            </button>
+          </div>
+
+          <div id="publicFeedBox" class="space-y-3">
+            <p class="text-xs text-slate-500">Cargando publicaciones públicas...</p>
+          </div>
         </div>
       </div>
 
@@ -534,7 +654,7 @@
             </h1>
 
             <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-9">
-              Subes o compartes las grabaciones de tus partidos y las convertimos en <strong class="text-white font-semibold">valoraciones por partido, jugadas clave (highlights) y vídeo recopilación</strong> para llevar el talento regional al radar de ojeadores y canteras.
+              Compartes las grabaciones de tus partidos y las convertimos en <strong class="text-white font-semibold">valoraciones por jornada, estadísticas, mapa de calor y jugadas destacadas</strong> dentro de un Pasaporte Deportivo privado o compartido a elección del usuario.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4">
@@ -594,7 +714,7 @@
                 <div class="bg-[#050B14] border border-slate-800 rounded-xl p-4">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-radarNeon">Flujo del producto</span>
                   <p class="text-base font-bold text-white mt-0.5">Grabación → Análisis → Valoración y Highlights</p>
-                  <p class="text-xs text-slate-400 mt-0.5">Puntajes por partido, jugadas clave y vídeo recopilación</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Espacio privado, grupos con amigos y publicación opcional</p>
                 </div>
               </div>
             </div>
@@ -632,10 +752,10 @@
               <i class="fa-solid fa-clapperboard"></i>
             </div>
             <h2 class="font-display-sport font-bold uppercase text-2xl text-white mb-2">
-              3. Highlights y recopilación
+              3. Highlights y visibilidad a tu elección
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Se reúnen las jugadas destacadas de cada partido y el vídeo recopilación dentro de tu Pasaporte Deportivo.
+              Mantén tus datos en privado, compártelos en grupos con compañeros o publícalos en el muro si tú lo decides.
             </p>
           </div>
         </div>
@@ -693,7 +813,7 @@
             </div>
             <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">Jornada y Temporada en tu Pasaporte</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Consultas los resultados por jornada y el acumulado de temporada en solo lectura, junto con el arquetipo y las frases de lectura del perfil.
+              Consultas los resultados por jornada y el acumulado de temporada en solo lectura, junto con el arquetipo y tus grupos o publicaciones voluntarias.
             </p>
           </div>
         </div>
@@ -725,7 +845,7 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 4: CLUBES Y SCOUTS -->
+    <!-- PESTAÑA 4: CLUBES Y PERFILES -->
     <section id="section-ecosistema" class="page-section hidden pt-32 pb-24 lg:pt-40 bg-radarSurface min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
@@ -733,10 +853,10 @@
             PERFILES DE USO
           </p>
           <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
-            Clubes, jugadores, familias y scouts
+            Jugadores, familias y clubes/entrenadores
           </h2>
           <p class="text-slate-300 text-lg mt-3">
-            Cada rol cuenta con su espacio adaptado: el jugador con su Pasaporte Deportivo, el entrenador con su equipo y la familia con su seguimiento.
+            Cada rol cuenta con su espacio adaptado y respetando la privacidad de los datos individuales.
           </p>
         </div>
 
@@ -749,11 +869,11 @@
               <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Perfil Entrenador</span>
               <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Clubes y Entrenadores</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Gestiona los datos de tu equipo, envía enlaces de partidos y consulta los análisis de tus encuentros sin mezclar métricas individuales de jugador.
+                Gestiona los datos de tu equipo, envía enlaces de partidos y consulta los informes y análisis del equipo con ahorro de tiempo en revisión.
               </p>
             </div>
             <div class="mt-8 pt-5 border-t border-slate-800">
-              <button type="button" onclick="navigateToSection('piloto')" class="text-xs font-bold text-radarNeon hover:underline">Solicitar prueba para club →</button>
+              <button type="button" onclick="navigateToSection('piloto')" class="text-xs font-bold text-radarNeon hover:underline">Solicitar partido piloto →</button>
             </div>
           </div>
 
@@ -762,10 +882,10 @@
               <div class="w-12 h-12 rounded-xl bg-radarNeon/15 border border-radarNeon/40 flex items-center justify-center text-radarNeon text-xl mb-6">
                 <i class="fa-solid fa-user-astronaut"></i>
               </div>
-              <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Perfil Jugador y Familiar</span>
-              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Jugadores y Familias</h3>
+              <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Perfil Jugador</span>
+              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Pasaporte del Jugador</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Envía grabaciones, completa los datos básicos del perfil y revisa valoraciones, estadísticas, mapa de calor, arquetipo y destacados de cada partido y temporada.
+                Revisa tus valoraciones, estadísticas, mapa de calor, arquetipo y destacados por jornada y temporada, y decide si compartir en grupos o en el muro público.
               </p>
             </div>
             <div class="mt-8 pt-5 border-t border-slate-800">
@@ -776,23 +896,23 @@
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-8 flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-xl bg-radarNeon/10 border border-radarNeon/30 flex items-center justify-center text-radarNeon text-xl mb-6">
-                <i class="fa-solid fa-binoculars"></i>
+                <i class="fa-solid fa-people-roof"></i>
               </div>
-              <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Seguimiento Deportivo</span>
-              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Ojeadores y Agencias</h3>
+              <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Perfil Familiar</span>
+              <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Familias y Seguimiento</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Acceso ordenado a información verificada y jugadas clave a medida que se van incorporando perfiles y análisis en la plataforma.
+                Sigue los partidos analizados y clips destacados del jugador con control de privacidad sobre los datos individuales.
               </p>
             </div>
             <div class="mt-8 pt-5 border-t border-slate-800">
-              <a href="mailto:radar11club@gmail.com?subject=Consulta%20Radar11" class="text-xs font-bold text-radarNeon hover:underline">Contactar por correo →</a>
+              <button type="button" onclick="openAuthModal('register')" class="text-xs font-bold text-radarNeon hover:underline">Empezar seguimiento →</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 5: CLUBES FUNDADORES / PILOTO -->
+    <!-- PESTAÑA 5: PARTIDO PILOTO -->
     <section id="section-piloto" class="page-section hidden pt-32 pb-24 lg:pt-40 bg-radarBg min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-12 items-start">
@@ -911,8 +1031,8 @@
           <button type="button" onclick="navigateToSection('inicio')" class="hover:text-radarNeon transition-colors">Inicio</button>
           <button type="button" onclick="navigateToSection('como-funciona')" class="hover:text-radarNeon transition-colors">Cómo funciona</button>
           <button type="button" onclick="navigateToSection('pasaporte')" class="hover:text-radarNeon transition-colors">Pasaporte Deportivo</button>
-          <button type="button" onclick="navigateToSection('ecosistema')" class="hover:text-radarNeon transition-colors">Clubes y Scouts</button>
-          <button type="button" onclick="navigateToSection('piloto')" class="hover:text-radarNeon transition-colors">Clubes Fundadores</button>
+          <button type="button" onclick="navigateToSection('ecosistema')" class="hover:text-radarNeon transition-colors">Clubes y Perfiles</button>
+          <button type="button" onclick="navigateToSection('piloto')" class="hover:text-radarNeon transition-colors">Partido Piloto</button>
           <a href="mailto:radar11club@gmail.com" class="hover:text-radarNeon transition-colors">radar11club@gmail.com</a>
         </div>
       </div>
@@ -942,7 +1062,7 @@
         </button>
       </div>
 
-      <!-- PESTAÑA 1: INICIAR SESIÓN (POR NOMBRE DE USUARIO O CORREO) -->
+      <!-- PESTAÑA 1: INICIAR SESIÓN -->
       <div id="loginTabPanel">
         <form id="loginForm" class="space-y-4">
           <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
@@ -967,7 +1087,7 @@
             <label for="loginIdentifier" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
               Nombre de usuario o correo electrónico
             </label>
-            <input type="text" id="loginIdentifier" required placeholder="Ej. alejandro8 o tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="text" id="loginIdentifier" required placeholder="Ej. mateo_10 o tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
           </div>
 
           <div>
@@ -984,13 +1104,13 @@
             </button>
           </div>
 
-          <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
+          <button type="submit" id="loginSubmitBtn" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
             Entrar
           </button>
         </form>
       </div>
 
-      <!-- PESTAÑA 2: REGÍSTRATE + NOMBRE DE USUARIO + VERIFICACIÓN -->
+      <!-- PESTAÑA 2: REGÍSTRATE + NOMBRE DE USUARIO -->
       <div id="registerTabPanel" class="hidden">
         <form id="registerForm" class="space-y-4">
           <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
@@ -1052,111 +1172,190 @@
           </div>
 
           <p id="regErrorMsg" class="hidden text-xs text-red-300"></p>
+          <p id="regInfoMsg" class="hidden text-xs text-emerald-300"></p>
 
-          <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
-            Continuar y verificar
+          <button type="submit" id="registerSubmitBtn" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
+            Crear cuenta
           </button>
         </form>
-
-        <div id="verifyStepBox" class="hidden space-y-4">
-          <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
-            Verifica tu correo
-          </h3>
-          <p id="verifyInfoText" class="text-xs text-slate-300 leading-relaxed"></p>
-          <div class="bg-[#050B14] border border-slate-800 rounded-xl p-3 text-xs text-slate-400">
-            Código de verificación generado: <strong id="generatedVerifyCode" class="text-radarNeon tracking-widest"></strong>
-          </div>
-          <div>
-            <label for="verifyCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Introduce el código de verificación
-            </label>
-            <input type="text" id="verifyCodeInput" maxlength="6" placeholder="000000" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none tracking-widest" />
-          </div>
-          <p id="verifyErrorMsg" class="hidden text-xs text-red-300"></p>
-          <div class="flex gap-2.5">
-            <button type="button" onclick="confirmRegistrationVerification()" class="flex-1 bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3 rounded-xl transition-all">
-              Verificar y entrar
-            </button>
-            <button type="button" onclick="cancelVerificationStep()" class="px-4 py-3 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">
-              Atrás
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       SCRIPTS
+       SCRIPTS CONECTADOS A SUPABASE + MAKE WEBHOOK + FOTO DE PERFIL
        ========================================================= -->
   <script>
-    const USERS_KEY = 'radar11_users_db_v3';
-    const ACTIVE_EMAIL_KEY = 'radar11_active_user_v3';
+    const SUPABASE_URL = 'https://iuvrzrjolygkaadpmqda.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_FXsD5mCAuFhLWDYPCAXP8w_-Sstg56X';
     const REGISTRATION_NOTIFY_URL = 'https://formspree.io/f/xnpdkgjg';
+    const CLIENT_AUTOMATION_WEBHOOK_URL = 'https://hook.eu1.make.com/js8rh904wvi1t7dj2bxn1xrr6i6jgbvt';
 
-    let pendingRegistration = null;
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let activeState = {
+      session: null,
+      profile: null,
+      matches: [],
+      links: [],
+      groups: [],
+      selectedGroupId: null,
+      groupShares: [],
+      publicFeed: [],
+      justRegistered: false
+    };
+
     let currentPlayerScope = 'match';
     let currentPlayerSubtab = 'valoracion';
 
-    function loadUsers() {
+    function avatarStorageKey(userId) {
+      return `radar11_player_avatar_${userId || 'guest'}`;
+    }
+
+    function getStoredAvatar(userId) {
       try {
-        return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+        return localStorage.getItem(avatarStorageKey(userId)) || '';
       } catch {
-        return {};
+        return '';
       }
     }
 
-    function saveUsers(users) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    function setStoredAvatar(userId, dataUrl) {
+      try {
+        if (dataUrl) {
+          localStorage.setItem(avatarStorageKey(userId), dataUrl);
+        } else {
+          localStorage.removeItem(avatarStorageKey(userId));
+        }
+      } catch {
+        // Ignorar errores de cuota si la imagen es muy grande
+      }
     }
 
-    function findUserByIdentifier(identifier) {
-      const clean = (identifier || '').trim().toLowerCase();
-      if (!clean) return null;
-      const users = loadUsers();
-      if (users[clean]) return users[clean];
-      return Object.values(users).find((u) => (u.username || '').toLowerCase() === clean) || null;
+    function renderAvatarUI(user) {
+      const topImg = document.getElementById('wsAvatarImg');
+      const topFallback = document.getElementById('wsBadgeFallback');
+      const previewImg = document.getElementById('pAvatarPreview');
+      const placeholderIcon = document.getElementById('pAvatarPlaceholderIcon');
+      const statusText = document.getElementById('pAvatarStatusText');
+      const btnLabel = document.getElementById('pAvatarBtnLabel');
+      const removeBtn = document.getElementById('pRemoveAvatarBtn');
+
+      const avatarUrl = (user && user.role === 'player') ? getStoredAvatar(user.id) : '';
+
+      if (avatarUrl) {
+        topImg.src = avatarUrl;
+        topImg.classList.remove('hidden');
+        topFallback.classList.add('hidden');
+
+        if (previewImg) {
+          previewImg.src = avatarUrl;
+          previewImg.classList.remove('hidden');
+          placeholderIcon.classList.add('hidden');
+          statusText.textContent = 'Foto de perfil guardada. Puedes cambiarla o quitarla cuando quieras.';
+          btnLabel.textContent = 'Cambiar foto';
+          removeBtn.classList.remove('hidden');
+        }
+      } else {
+        topImg.src = '';
+        topImg.classList.add('hidden');
+        topFallback.classList.remove('hidden');
+
+        if (previewImg) {
+          previewImg.src = '';
+          previewImg.classList.add('hidden');
+          placeholderIcon.classList.remove('hidden');
+          statusText.textContent = 'Aún no has subido ninguna foto. Selecciona una imagen (JPG, PNG o WebP).';
+          btnLabel.textContent = 'Subir foto';
+          removeBtn.classList.add('hidden');
+        }
+      }
     }
 
-    function getCurrentUser() {
-      const email = localStorage.getItem(ACTIVE_EMAIL_KEY);
-      if (!email) return null;
-      const users = loadUsers();
-      return users[email.toLowerCase()] || null;
+    function readImageAsResizedDataUrl(file, maxSize = 320) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+            const width = Math.max(1, Math.round(img.width * scale));
+            const height = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
-    function setActiveUser(email) {
-      localStorage.setItem(ACTIVE_EMAIL_KEY, email.toLowerCase());
+    document.getElementById('pAvatarFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      const user = activeState.profile;
+      if (!file || !user) return;
+      try {
+        const dataUrl = await readImageAsResizedDataUrl(file);
+        setStoredAvatar(user.id, dataUrl);
+        renderAvatarUI(user);
+        const msg = document.getElementById('playerSavedMsg');
+        if (msg) {
+          msg.textContent = '✓ Foto de perfil guardada';
+          msg.classList.remove('hidden');
+          setTimeout(() => msg.classList.add('hidden'), 2500);
+        }
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    function removePlayerAvatar() {
+      const user = activeState.profile;
+      if (!user) return;
+      setStoredAvatar(user.id, '');
+      renderAvatarUI(user);
     }
 
     function sendEventNotification(payloadObj) {
-      if (!REGISTRATION_NOTIFY_URL) return;
-      return fetch(REGISTRATION_NOTIFY_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payloadObj)
-      }).catch(() => {});
+      const targets = [REGISTRATION_NOTIFY_URL, CLIENT_AUTOMATION_WEBHOOK_URL].filter(Boolean);
+      if (!targets.length) return Promise.resolve();
+      return Promise.all(
+        targets.map((url) =>
+          fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payloadObj)
+          }).catch(() => {})
+        )
+      );
     }
 
     function notifyNewRegistration(userRecord) {
       return sendEventNotification({
-        evento: 'Nuevo registro verificado en Radar11',
-        nombre: userRecord.name,
+        evento: 'Nuevo registro en Radar11',
+        nombre: userRecord.full_name,
         usuario: userRecord.username,
         correo: userRecord.email,
         perfil: userRecord.role,
-        condicion_edad: userRecord.ageGroup,
+        condicion_edad: userRecord.age_group,
         fecha_registro: new Date().toISOString()
       });
     }
 
     function notifyMatchLinkSubmitted(userRecord, linkItem) {
       return sendEventNotification({
-        evento: 'Nuevo enlace de partido enviado para analizar',
-        nombre: userRecord.name,
+        evento: 'PEDIDO / SOLICITUD DE ANÁLISIS DE PARTIDO',
+        estado_pedido: 'Nueva solicitud pendiente de analizar',
+        nombre: userRecord.full_name,
         usuario: userRecord.username,
         correo: userRecord.email,
         perfil: userRecord.role,
@@ -1192,6 +1391,7 @@
     function openAuthModal(mode) {
       document.getElementById('loginAlertBox').classList.add('hidden');
       document.getElementById('regErrorMsg').classList.add('hidden');
+      document.getElementById('regInfoMsg').classList.add('hidden');
       switchAuthTab(mode || 'login');
       document.getElementById('authModal').classList.remove('hidden');
     }
@@ -1219,117 +1419,164 @@
       }
     }
 
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
+    async function resolveEmailFromIdentifier(identifier) {
+      const clean = (identifier || '').trim().toLowerCase();
+      if (!clean) return null;
+      if (clean.includes('@')) return clean;
+
+      const { data, error } = await sb
+        .from('profiles')
+        .select('email')
+        .ilike('username', clean)
+        .maybeSingle();
+
+      if (error || !data) return null;
+      return data.email;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value;
       const selectedRole = document.getElementById('loginRole').value;
-      const matchedUser = findUserByIdentifier(identifier);
       const alertBox = document.getElementById('loginAlertBox');
       const alertText = document.getElementById('loginAlertText');
+      const btn = document.getElementById('loginSubmitBtn');
 
-      if (!matchedUser || !matchedUser.verified) {
-        alertText.textContent = `No encontramos ninguna cuenta registrada con "${identifier}" en este navegador. Debes registrarte primero.`;
-        alertBox.classList.remove('hidden');
-        return;
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
+      alertBox.classList.add('hidden');
+
+      try {
+        const email = await resolveEmailFromIdentifier(identifier);
+        if (!email) {
+          alertText.textContent = `No encontramos ninguna cuenta con "${identifier}". Si aún no tienes cuenta, regístrate primero.`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          alertText.textContent = error.message.includes('Invalid login credentials')
+            ? 'Usuario/correo o contraseña incorrectos.'
+            : error.message;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+
+        if (data.user) {
+          await sb.from('profiles').update({ role: selectedRole }).eq('id', data.user.id);
+        }
+
+        activeState.justRegistered = false;
+        closeAuthModal();
+        await syncSessionAndData();
+        renderActiveRoleWorkspace();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar';
       }
-
-      const users = loadUsers();
-      users[matchedUser.email].role = selectedRole;
-      saveUsers(users);
-      setActiveUser(matchedUser.email);
-      closeAuthModal();
-      updateAuthUI();
-      renderActiveRoleWorkspace(users[matchedUser.email]);
     });
 
-    document.getElementById('registerForm').addEventListener('submit', (e) => {
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const role = document.getElementById('regRole').value;
-      const name = document.getElementById('regName').value.trim();
+      const fullName = document.getElementById('regName').value.trim();
       const username = document.getElementById('regUsername').value.trim().toLowerCase();
       const ageGroup = document.getElementById('regAgeGroup').value;
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const regErrorMsg = document.getElementById('regErrorMsg');
+      const password = document.getElementById('regPassword').value;
+      const errEl = document.getElementById('regErrorMsg');
+      const infoEl = document.getElementById('regInfoMsg');
+      const btn = document.getElementById('registerSubmitBtn');
 
-      const users = loadUsers();
-      const usernameTakenByOther = Object.values(users).some(
-        (u) => (u.username || '').toLowerCase() === username && (u.email || '').toLowerCase() !== email
-      );
+      errEl.classList.add('hidden');
+      infoEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Creando cuenta...';
 
-      if (usernameTakenByOther) {
-        regErrorMsg.textContent = `El nombre de usuario "${username}" ya está en uso en este navegador. Elige otro.`;
-        regErrorMsg.classList.remove('hidden');
-        return;
+      try {
+        const { data: existingUser } = await sb
+          .from('profiles')
+          .select('id')
+          .ilike('username', username)
+          .maybeSingle();
+
+        if (existingUser) {
+          errEl.textContent = `El nombre de usuario "${username}" ya está en uso. Prueba con otro.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName,
+              username,
+              role,
+              age_group: ageGroup
+            }
+          }
+        });
+
+        if (error) {
+          errEl.textContent = error.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const newProfile = {
+          id: data.user.id,
+          email,
+          username,
+          full_name: fullName,
+          role,
+          age_group: ageGroup
+        };
+
+        if (data.session) {
+          await sb.from('profiles').upsert(newProfile, { onConflict: 'id' });
+        }
+
+        await notifyNewRegistration(newProfile);
+
+        if (!data.session) {
+          infoEl.textContent = `Cuenta creada para ${email} (@${username}). Revisa tu bandeja o spam si Supabase solicita confirmar correo, y luego inicia sesión.`;
+          infoEl.classList.remove('hidden');
+          return;
+        }
+
+        activeState.justRegistered = true;
+        closeAuthModal();
+        await syncSessionAndData();
+        renderActiveRoleWorkspace();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Crear cuenta';
       }
-
-      regErrorMsg.classList.add('hidden');
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      pendingRegistration = { role, name, username, ageGroup, email, code };
-
-      document.getElementById('registerForm').classList.add('hidden');
-      document.getElementById('verifyStepBox').classList.remove('hidden');
-      document.getElementById('verifyInfoText').textContent = `Hemos preparado la verificación para ${email} (usuario: @${username}). Introduce el código para confirmar y crear tu cuenta.`;
-      document.getElementById('generatedVerifyCode').textContent = code;
-      document.getElementById('verifyCodeInput').value = code;
-      document.getElementById('verifyErrorMsg').classList.add('hidden');
     });
 
-    function cancelVerificationStep() {
-      pendingRegistration = null;
-      document.getElementById('verifyStepBox').classList.add('hidden');
-      document.getElementById('registerForm').classList.remove('hidden');
-    }
-
-    function confirmRegistrationVerification() {
-      if (!pendingRegistration) return;
-      const typedCode = document.getElementById('verifyCodeInput').value.trim();
-      const errEl = document.getElementById('verifyErrorMsg');
-
-      if (typedCode !== pendingRegistration.code) {
-        errEl.textContent = 'El código introducido no coincide. Revisa e inténtalo de nuevo.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const users = loadUsers();
-      const existing = users[pendingRegistration.email] || {};
-      const newRecord = {
-        email: pendingRegistration.email,
-        username: pendingRegistration.username,
-        name: pendingRegistration.name,
-        role: pendingRegistration.role,
-        ageGroup: pendingRegistration.ageGroup,
-        verified: true,
-        position: existing.position || '',
-        club: existing.club || '',
-        federation: existing.federation || '',
-        category: existing.category || '',
-        dorsal: existing.dorsal || '',
-        followedPlayer: existing.followedPlayer || '',
-        matches: existing.matches || [],
-        links: existing.links || []
+    async function logoutUser() {
+      await sb.auth.signOut();
+      activeState = {
+        session: null,
+        profile: null,
+        matches: [],
+        links: [],
+        groups: [],
+        selectedGroupId: null,
+        groupShares: [],
+        publicFeed: activeState.publicFeed,
+        justRegistered: false
       };
-
-      users[pendingRegistration.email] = newRecord;
-      saveUsers(users);
-      setActiveUser(pendingRegistration.email);
-      notifyNewRegistration(newRecord);
-
-      pendingRegistration = null;
-      cancelVerificationStep();
-      closeAuthModal();
-      updateAuthUI();
-      renderActiveRoleWorkspace(newRecord);
-    }
-
-    function logoutUser() {
-      localStorage.removeItem(ACTIVE_EMAIL_KEY);
       updateAuthUI();
       navigateToSection('inicio');
     }
 
     function updateAuthUI() {
-      const user = getCurrentUser();
+      const user = activeState.profile;
       const guestBtns = document.getElementById('authGuestButtons');
       const userBtns = document.getElementById('authUserButtons');
       const mobileGuestBox = document.getElementById('mobileAuthGuestBox');
@@ -1345,7 +1592,7 @@
         mobileUserBox.classList.add('flex');
 
         const label = user.role === 'coach' ? 'Equipo' : user.role === 'family' ? 'Seguimiento' : 'Mi Pasaporte';
-        const shortLabel = `@${user.username || user.name.split(' ')[0]} · ${label}`;
+        const shortLabel = `@${user.username || user.full_name.split(' ')[0]} · ${label}`;
         document.getElementById('navUserName').textContent = shortLabel;
         document.getElementById('mobileNavUserName').textContent = shortLabel;
       } else {
@@ -1360,6 +1607,116 @@
       }
     }
 
+    async function syncSessionAndData() {
+      const { data: { session } } = await sb.auth.getSession();
+      activeState.session = session;
+
+      if (!session || !session.user) {
+        activeState.profile = null;
+        activeState.matches = [];
+        activeState.links = [];
+        activeState.groups = [];
+        activeState.groupShares = [];
+        updateAuthUI();
+        return;
+      }
+
+      const uid = session.user.id;
+      let { data: profile } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('id', uid)
+        .maybeSingle();
+
+      if (!profile) {
+        const meta = session.user.user_metadata || {};
+        const fallbackProfile = {
+          id: uid,
+          email: session.user.email,
+          username: (meta.username || session.user.email.split('@')[0]).toLowerCase(),
+          full_name: meta.full_name || session.user.email.split('@')[0],
+          role: meta.role || 'player',
+          age_group: meta.age_group || 'Mayor de edad (18+)'
+        };
+        const { data: inserted } = await sb
+          .from('profiles')
+          .upsert(fallbackProfile, { onConflict: 'id' })
+          .select()
+          .maybeSingle();
+        profile = inserted || fallbackProfile;
+      }
+
+      activeState.profile = profile;
+
+      const [{ data: links }, { data: matches }, { data: groups }] = await Promise.all([
+        sb.from('match_links').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
+        sb.from('matches').select('*').eq('player_id', uid).order('created_at', { ascending: true }),
+        sb.from('groups').select('*').order('created_at', { ascending: false })
+      ]);
+
+      activeState.links = links || [];
+      activeState.matches = matches || [];
+      activeState.groups = groups || [];
+
+      if (activeState.groups.length && !activeState.selectedGroupId) {
+        activeState.selectedGroupId = activeState.groups[0].id;
+      }
+
+      if (activeState.selectedGroupId) {
+        await loadGroupShares(activeState.selectedGroupId);
+      }
+
+      await loadPublicFeed();
+      updateAuthUI();
+    }
+
+    async function loadGroupShares(groupId) {
+      if (!groupId) {
+        activeState.groupShares = [];
+        return;
+      }
+      const { data } = await sb
+        .from('group_shares')
+        .select('*')
+        .eq('group_id', groupId)
+        .order('created_at', { ascending: false });
+      activeState.groupShares = data || [];
+    }
+
+    async function loadPublicFeed() {
+      const { data } = await sb
+        .from('matches')
+        .select('id, label, season, rating, note, goals, assists, highlights, created_at')
+        .eq('is_public', true)
+        .order('created_at', { ascending: false })
+        .limit(12);
+
+      activeState.publicFeed = data || [];
+      const box = document.getElementById('publicFeedBox');
+      if (!box) return;
+
+      if (!activeState.publicFeed.length) {
+        box.innerHTML = '<p class="text-xs text-slate-500">Todavía no hay partidos marcados como públicos en el muro.</p>';
+        return;
+      }
+
+      box.innerHTML = activeState.publicFeed.map((m) => `
+        <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-radarNeon">${m.label || 'Partido'} · ${m.season || '26/27'}</span>
+            <span class="px-2 py-0.5 rounded bg-radarNeon/15 text-radarNeon text-xs font-extrabold">Nota ${Number(m.rating || 0).toFixed(1)}</span>
+          </div>
+          <p class="text-xs text-slate-300">${m.note || `Goles: ${m.goals || 0} · Asistencias: ${m.assists || 0}`}</p>
+        </div>
+      `).join('');
+    }
+
+    function scrollToPlayerAnalysis() {
+      setPlayerSubtab('estadisticas');
+      const sec = document.getElementById('playerAnalysisSection');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function buildArchetype(position, matches) {
       if (!matches || !matches.length) return null;
       const posLower = (position || '').toLowerCase();
@@ -1369,7 +1726,7 @@
         acc.assists += Number(m.assists || 0);
         acc.passes += Number(m.passes || 0);
         acc.dribbles += Number(m.dribbles || 0);
-        acc.duelsWon += Number(m.duelsWon || 0);
+        acc.duelsWon += Number(m.duels_won || 0);
         acc.headers += Number(m.headers || 0);
         acc.recoveries += Number(m.recoveries || 0);
         acc.losses += Number(m.losses || 0);
@@ -1427,11 +1784,8 @@
     }
 
     function renderPlayerAnalysisContent() {
-      const user = getCurrentUser();
       const container = document.getElementById('playerSubtabContent');
-      if (!user) return;
-
-      const matches = Array.isArray(user.matches) ? user.matches : [];
+      const matches = activeState.matches || [];
       if (!matches.length) {
         container.innerHTML = `
           <div class="bg-[#050B14] border border-dashed border-slate-700 rounded-2xl p-8 text-center space-y-2">
@@ -1454,7 +1808,7 @@
         acc.assists += Number(m.assists || 0);
         acc.passes += Number(m.passes || 0);
         acc.dribbles += Number(m.dribbles || 0);
-        acc.duelsWon += Number(m.duelsWon || 0);
+        acc.duelsWon += Number(m.duels_won || 0);
         acc.headers += Number(m.headers || 0);
         acc.recoveries += Number(m.recoveries || 0);
         acc.losses += Number(m.losses || 0);
@@ -1494,7 +1848,7 @@
           assists: Number(targetMatch.assists || 0),
           passes: Number(targetMatch.passes || 0),
           dribbles: Number(targetMatch.dribbles || 0),
-          duelsWon: Number(targetMatch.duelsWon || 0),
+          duelsWon: Number(targetMatch.duels_won || 0),
           headers: Number(targetMatch.headers || 0),
           recoveries: Number(targetMatch.recoveries || 0),
           losses: Number(targetMatch.losses || 0)
@@ -1525,7 +1879,7 @@
       } else if (currentPlayerSubtab === 'mapa') {
         const heatDesc = isSeason
           ? 'Resumen de zonas de influencia acumuladas durante la Temporada 26/27.'
-          : (targetMatch.heatmapSummary || 'Mapa de calor correspondiente al partido analizado.');
+          : (targetMatch.heatmap_summary || 'Mapa de calor correspondiente al partido analizado.');
         container.innerHTML = `
           <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-6 space-y-3">
             <span class="text-xs font-bold uppercase text-radarNeon">Mapa de calor (${isSeason ? 'Temporada 26/27' : (targetMatch.label || 'Jornada')})</span>
@@ -1558,17 +1912,86 @@
       }
     }
 
-    function renderActiveRoleWorkspace(user = getCurrentUser()) {
+    function renderGroupsAndSharesUI() {
+      const groupsBox = document.getElementById('groupsListBox');
+      const shareForm = document.getElementById('shareToGroupForm');
+      const sharesList = document.getElementById('groupSharesList');
+      const activeGroupLabel = document.getElementById('activeGroupLabel');
+
+      if (!activeState.groups.length) {
+        groupsBox.innerHTML = '<p class="text-xs text-slate-500">Aún no has creado ningún grupo. Crea uno arriba para empezar.</p>';
+        shareForm.classList.add('hidden');
+        return;
+      }
+
+      groupsBox.innerHTML = activeState.groups.map((g) => {
+        const selected = g.id === activeState.selectedGroupId;
+        return `
+          <button type="button" onclick="selectGroup('${g.id}')" class="w-full text-left px-4 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
+            selected
+              ? 'bg-radarNeon/15 border-radarNeon/50 text-radarNeon'
+              : 'bg-[#050B14] border-slate-800 text-slate-300 hover:border-slate-700'
+          }">
+            <i class="fa-solid fa-users mr-2"></i>${g.name}
+          </button>
+        `;
+      }).join('');
+
+      const activeGroup = activeState.groups.find((g) => g.id === activeState.selectedGroupId) || activeState.groups[0];
+      if (activeGroup) {
+        shareForm.classList.remove('hidden');
+        activeGroupLabel.textContent = activeGroup.name;
+      }
+
+      if (!activeState.groupShares.length) {
+        sharesList.innerHTML = '<p class="text-xs text-slate-500">Sin mensajes o estadísticas compartidas aún en este grupo.</p>';
+      } else {
+        sharesList.innerHTML = activeState.groupShares.map((s) => `
+          <div class="bg-[#050B14] border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200">
+            ${s.summary_text}
+          </div>
+        `).join('');
+      }
+    }
+
+    async function selectGroup(groupId) {
+      activeState.selectedGroupId = groupId;
+      await loadGroupShares(groupId);
+      renderGroupsAndSharesUI();
+    }
+
+    function renderActiveRoleWorkspace() {
+      const user = activeState.profile;
       if (!user) return;
 
       document.getElementById('publicSiteContent').classList.add('hidden');
       document.getElementById('workspaceView').classList.remove('hidden');
 
-      document.getElementById('wsTitleName').textContent = user.name;
-      document.getElementById('wsAgeBadge').textContent = user.ageGroup || 'Mayor de edad (18+)';
+      const welcomeBanner = document.getElementById('welcomeClientBanner');
+      const welcomeText = document.getElementById('welcomeClientText');
+      if (activeState.justRegistered) {
+        welcomeText.innerHTML = `¡Bienvenido a Radar11, <strong class="text-white">${user.full_name}</strong>! Tu cuenta <strong class="text-radarNeon">@${user.username}</strong> (${user.email}) está lista. Ya puedes enviar enlaces de partidos para analizar.`;
+        welcomeBanner.classList.remove('hidden');
+      } else {
+        welcomeBanner.classList.add('hidden');
+      }
 
-      const matches = Array.isArray(user.matches) ? user.matches : [];
-      const links = Array.isArray(user.links) ? user.links : [];
+      const matches = activeState.matches || [];
+      const links = activeState.links || [];
+      const readyBanner = document.getElementById('analysisReadyBanner');
+      const readyText = document.getElementById('analysisReadyText');
+
+      if (matches.length > 0 && user.role === 'player') {
+        const lastM = matches[matches.length - 1];
+        readyText.textContent = `Tienes ${matches.length} partido(s) analizado(s) (último: ${lastM.label || 'Jornada'}). Ya puedes revisar estadísticas, valoración, mapa de calor y destacados.`;
+        readyBanner.classList.remove('hidden');
+      } else {
+        readyBanner.classList.add('hidden');
+      }
+
+      document.getElementById('wsTitleName').textContent = user.full_name;
+      document.getElementById('wsAgeBadge').textContent = user.age_group || 'Mayor de edad (18+)';
+
       const handleTag = user.username ? `@${user.username}` : user.email;
 
       const playerPanel = document.getElementById('playerRolePanel');
@@ -1598,9 +2021,9 @@
         document.getElementById('wsRoleTag').textContent = 'Perfil Familiar';
         document.getElementById('wsBadgeLabel').textContent = 'FAMILIA';
         document.getElementById('wsBadgeValue').textContent = 'SEGUIR';
-        document.getElementById('wsSubtitleMeta').textContent = `${handleTag} · Jugador: ${user.followedPlayer || 'Por completar'} · ${user.club || 'Club por completar'} · ${user.category || 'Categoría por completar'} · ${user.email}`;
+        document.getElementById('wsSubtitleMeta').textContent = `${handleTag} · Jugador: ${user.followed_player || 'Por completar'} · ${user.club || 'Club por completar'} · ${user.category || 'Categoría por completar'} · ${user.email}`;
 
-        document.getElementById('fEditPlayerName').value = user.followedPlayer || '';
+        document.getElementById('fEditPlayerName').value = user.followed_player || '';
         document.getElementById('fEditClub').value = user.club || '';
         document.getElementById('fEditCategory').value = user.category || '';
 
@@ -1661,111 +2084,158 @@
         renderPlayerAnalysisContent();
       }
 
+      renderAvatarUI(user);
+
       const linksList = document.getElementById('submittedLinksList');
       if (!links.length) {
         linksList.innerHTML = '<p class="text-xs text-slate-500">Todavía no has añadido ningún enlace de partido.</p>';
       } else {
-        linksList.innerHTML = links
-          .slice()
-          .reverse()
-          .map((item) => `
-            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <div>
-                <span class="font-bold text-white">${item.label || 'Partido'}</span>
-                <span class="text-slate-400 ml-2 break-all">${item.url}</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-md bg-amber-400/15 text-amber-300 font-bold self-start sm:self-auto">
-                ${item.status || 'Pendiente de análisis'}
-              </span>
+        linksList.innerHTML = links.map((item) => `
+          <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="font-bold text-white">${item.label || 'Partido'}</span>
+              <span class="text-slate-400 ml-2 break-all">${item.url}</span>
             </div>
-          `)
-          .join('');
+            <span class="px-2.5 py-1 rounded-md bg-amber-400/15 text-amber-300 font-bold self-start sm:self-auto">
+              ${item.status || 'Pendiente de análisis'}
+            </span>
+          </div>
+        `).join('');
       }
 
+      renderGroupsAndSharesUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.getElementById('playerEditForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const user = getCurrentUser();
+    async function updateProfileFields(partialObj, msgId) {
+      const user = activeState.profile;
       if (!user) return;
-      const users = loadUsers();
-      users[user.email] = {
-        ...user,
+      const { data, error } = await sb
+        .from('profiles')
+        .update(partialObj)
+        .eq('id', user.id)
+        .select()
+        .maybeSingle();
+
+      if (!error && data) {
+        activeState.profile = data;
+        renderActiveRoleWorkspace();
+        const msg = document.getElementById(msgId);
+        if (msg) {
+          msg.textContent = '✓ Datos de perfil guardados';
+          msg.classList.remove('hidden');
+          setTimeout(() => msg.classList.add('hidden'), 2500);
+        }
+      }
+    }
+
+    document.getElementById('playerEditForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await updateProfileFields({
         position: document.getElementById('pEditPosition').value.trim(),
         club: document.getElementById('pEditClub').value.trim(),
         federation: document.getElementById('pEditFederation').value.trim(),
         category: document.getElementById('pEditCategory').value.trim(),
         dorsal: document.getElementById('pEditDorsal').value.trim().replace(/^#/, '')
-      };
-      saveUsers(users);
-      renderActiveRoleWorkspace(users[user.email]);
-      const msg = document.getElementById('playerSavedMsg');
-      msg.classList.remove('hidden');
-      setTimeout(() => msg.classList.add('hidden'), 2500);
+      }, 'playerSavedMsg');
     });
 
-    document.getElementById('coachEditForm').addEventListener('submit', (e) => {
+    document.getElementById('coachEditForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const user = getCurrentUser();
-      if (!user) return;
-      const users = loadUsers();
-      users[user.email] = {
-        ...user,
+      await updateProfileFields({
         club: document.getElementById('cEditClub').value.trim(),
         category: document.getElementById('cEditCategory').value.trim(),
         federation: document.getElementById('cEditFederation').value.trim()
-      };
-      saveUsers(users);
-      renderActiveRoleWorkspace(users[user.email]);
-      const msg = document.getElementById('coachSavedMsg');
-      msg.classList.remove('hidden');
-      setTimeout(() => msg.classList.add('hidden'), 2500);
+      }, 'coachSavedMsg');
     });
 
-    document.getElementById('familyEditForm').addEventListener('submit', (e) => {
+    document.getElementById('familyEditForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const user = getCurrentUser();
-      if (!user) return;
-      const users = loadUsers();
-      users[user.email] = {
-        ...user,
-        followedPlayer: document.getElementById('fEditPlayerName').value.trim(),
+      await updateProfileFields({
+        followed_player: document.getElementById('fEditPlayerName').value.trim(),
         club: document.getElementById('fEditClub').value.trim(),
         category: document.getElementById('fEditCategory').value.trim()
-      };
-      saveUsers(users);
-      renderActiveRoleWorkspace(users[user.email]);
-      const msg = document.getElementById('familySavedMsg');
-      msg.classList.remove('hidden');
-      setTimeout(() => msg.classList.add('hidden'), 2500);
+      }, 'familySavedMsg');
     });
 
-    document.getElementById('matchLinkForm').addEventListener('submit', (e) => {
+    document.getElementById('matchLinkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const user = getCurrentUser();
+      const user = activeState.profile;
       if (!user) return;
-      const urlInput = document.getElementById('matchUrlInput');
-      const labelInput = document.getElementById('matchLabelInput');
-      const url = urlInput.value.trim();
-      const label = labelInput.value.trim() || 'Partido sin etiqueta';
+      const url = document.getElementById('matchUrlInput').value.trim();
+      const label = document.getElementById('matchLabelInput').value.trim() || 'Partido sin etiqueta';
       if (!url) return;
 
-      const linkItem = { url, label, status: 'Pendiente de análisis' };
-      const users = loadUsers();
-      const currentLinks = Array.isArray(users[user.email].links) ? users[user.email].links : [];
-      currentLinks.push(linkItem);
-      users[user.email].links = currentLinks;
+      const { data, error } = await sb
+        .from('match_links')
+        .insert({
+          user_id: user.id,
+          url,
+          label,
+          status: 'Pendiente de análisis'
+        })
+        .select()
+        .maybeSingle();
 
-      saveUsers(users);
-      notifyMatchLinkSubmitted(users[user.email], linkItem);
+      if (!error && data) {
+        activeState.links.unshift(data);
+        notifyMatchLinkSubmitted(user, data);
+        document.getElementById('matchLinkForm').reset();
+        renderActiveRoleWorkspace();
+        const msg = document.getElementById('linkSentMsg');
+        msg.textContent = `✓ Pedido de análisis enviado (confirmación asociada a ${user.email}) y formulario reiniciado`;
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 3500);
+      }
+    });
 
-      document.getElementById('matchLinkForm').reset();
-      renderActiveRoleWorkspace(users[user.email]);
+    document.getElementById('createGroupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = activeState.profile;
+      if (!user) return;
+      const name = document.getElementById('groupNameInput').value.trim();
+      if (!name) return;
 
-      const msg = document.getElementById('linkSentMsg');
-      msg.classList.remove('hidden');
-      setTimeout(() => msg.classList.add('hidden'), 2500);
+      const { data, error } = await sb
+        .from('groups')
+        .insert({ name, created_by: user.id })
+        .select()
+        .maybeSingle();
+
+      if (!error && data) {
+        await sb.from('group_members').upsert({ group_id: data.id, user_id: user.id }, { onConflict: 'group_id,user_id' });
+        activeState.groups.unshift(data);
+        activeState.selectedGroupId = data.id;
+        activeState.groupShares = [];
+        document.getElementById('groupNameInput').value = '';
+        renderGroupsAndSharesUI();
+      }
+    });
+
+    document.getElementById('shareToGroupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = activeState.profile;
+      const groupId = activeState.selectedGroupId;
+      if (!user || !groupId) return;
+      const rawText = document.getElementById('groupShareTextInput').value.trim();
+      if (!rawText) return;
+
+      const summaryText = `@${user.username || user.full_name}: ${rawText}`;
+      const { data, error } = await sb
+        .from('group_shares')
+        .insert({
+          group_id: groupId,
+          user_id: user.id,
+          summary_text: summaryText
+        })
+        .select()
+        .maybeSingle();
+
+      if (!error && data) {
+        activeState.groupShares.unshift(data);
+        document.getElementById('groupShareTextInput').value = '';
+        renderGroupsAndSharesUI();
+      }
     });
 
     function updateLegalCopy() {
@@ -1794,7 +2264,7 @@
       }
       formError.classList.add('hidden');
 
-      fetch('https://formspree.io/f/xnpdkgjg', {
+      fetch(REGISTRATION_NOTIFY_URL, {
         method: 'POST',
         body: new FormData(pilotForm),
         headers: { 'Accept': 'application/json' }
@@ -1811,10 +2281,12 @@
       pilotForm.classList.remove('hidden');
     });
 
-    updateAuthUI();
-    if (getCurrentUser()) {
-      renderActiveRoleWorkspace();
-    }
+    (async () => {
+      await syncSessionAndData();
+      if (activeState.profile) {
+        renderActiveRoleWorkspace();
+      }
+    })();
   </script>
 </body>
 </html>
