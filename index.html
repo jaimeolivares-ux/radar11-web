@@ -942,14 +942,14 @@
         </button>
       </div>
 
-      <!-- PESTAÑA 1: INICIAR SESIÓN -->
+      <!-- PESTAÑA 1: INICIAR SESIÓN (POR NOMBRE DE USUARIO O CORREO) -->
       <div id="loginTabPanel">
         <form id="loginForm" class="space-y-4">
           <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
             Iniciar sesión
           </h3>
           <p class="text-xs text-slate-400">
-            Accede con el correo y el perfil con el que te registraste previamente.
+            Entra con tu nombre de usuario o tu correo electrónico registrado.
           </p>
 
           <div>
@@ -964,10 +964,10 @@
           </div>
 
           <div>
-            <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Correo electrónico
+            <label for="loginIdentifier" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Nombre de usuario o correo electrónico
             </label>
-            <input type="email" id="loginEmail" required placeholder="tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="text" id="loginIdentifier" required placeholder="Ej. alejandro8 o tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
           </div>
 
           <div>
@@ -990,14 +990,14 @@
         </form>
       </div>
 
-      <!-- PESTAÑA 2: REGÍSTRATE + VERIFICACIÓN -->
+      <!-- PESTAÑA 2: REGÍSTRATE + NOMBRE DE USUARIO + VERIFICACIÓN -->
       <div id="registerTabPanel" class="hidden">
         <form id="registerForm" class="space-y-4">
           <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">
             Crea tu cuenta
           </h3>
           <p class="text-xs text-slate-400">
-            Elige tu perfil, indica tu condición de edad y verifica tu cuenta para asociar tu correo.
+            Elige tu perfil y tu nombre de usuario para iniciar sesión fácilmente después.
           </p>
 
           <div>
@@ -1011,11 +1011,20 @@
             </select>
           </div>
 
-          <div>
-            <label for="regName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Nombre completo
-            </label>
-            <input type="text" id="regName" required placeholder="Ej. Mateo Ruiz" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="regName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                Nombre completo
+              </label>
+              <input type="text" id="regName" required placeholder="Ej. Mateo Ruiz" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            </div>
+
+            <div>
+              <label for="regUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                Nombre de usuario
+              </label>
+              <input type="text" id="regUsername" required pattern="[A-Za-z0-9._-]{3,24}" title="Entre 3 y 24 caracteres (letras, números, punto, guion o guion bajo)" placeholder="Ej. mateo_10" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            </div>
           </div>
 
           <div>
@@ -1041,6 +1050,8 @@
             </label>
             <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
           </div>
+
+          <p id="regErrorMsg" class="hidden text-xs text-red-300"></p>
 
           <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
             Continuar y verificar
@@ -1079,8 +1090,8 @@
        SCRIPTS
        ========================================================= -->
   <script>
-    const USERS_KEY = 'radar11_users_db_v2';
-    const ACTIVE_EMAIL_KEY = 'radar11_active_user_v2';
+    const USERS_KEY = 'radar11_users_db_v3';
+    const ACTIVE_EMAIL_KEY = 'radar11_active_user_v3';
     const REGISTRATION_NOTIFY_URL = 'https://formspree.io/f/xnpdkgjg';
 
     let pendingRegistration = null;
@@ -1097,6 +1108,14 @@
 
     function saveUsers(users) {
       localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function findUserByIdentifier(identifier) {
+      const clean = (identifier || '').trim().toLowerCase();
+      if (!clean) return null;
+      const users = loadUsers();
+      if (users[clean]) return users[clean];
+      return Object.values(users).find((u) => (u.username || '').toLowerCase() === clean) || null;
     }
 
     function getCurrentUser() {
@@ -1126,6 +1145,7 @@
       return sendEventNotification({
         evento: 'Nuevo registro verificado en Radar11',
         nombre: userRecord.name,
+        usuario: userRecord.username,
         correo: userRecord.email,
         perfil: userRecord.role,
         condicion_edad: userRecord.ageGroup,
@@ -1137,6 +1157,7 @@
       return sendEventNotification({
         evento: 'Nuevo enlace de partido enviado para analizar',
         nombre: userRecord.name,
+        usuario: userRecord.username,
         correo: userRecord.email,
         perfil: userRecord.role,
         etiqueta_partido: linkItem.label,
@@ -1170,6 +1191,7 @@
 
     function openAuthModal(mode) {
       document.getElementById('loginAlertBox').classList.add('hidden');
+      document.getElementById('regErrorMsg').classList.add('hidden');
       switchAuthTab(mode || 'login');
       document.getElementById('authModal').classList.remove('hidden');
     }
@@ -1199,39 +1221,54 @@
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const identifier = document.getElementById('loginIdentifier').value.trim();
       const selectedRole = document.getElementById('loginRole').value;
-      const users = loadUsers();
+      const matchedUser = findUserByIdentifier(identifier);
       const alertBox = document.getElementById('loginAlertBox');
       const alertText = document.getElementById('loginAlertText');
 
-      if (!users[email] || !users[email].verified) {
-        alertText.textContent = `El correo ${email} no figura registrado en Radar11. Debes registrarte primero para asociar tu cuenta.`;
+      if (!matchedUser || !matchedUser.verified) {
+        alertText.textContent = `No encontramos ninguna cuenta registrada con "${identifier}" en este navegador. Debes registrarte primero.`;
         alertBox.classList.remove('hidden');
         return;
       }
 
-      users[email].role = selectedRole;
+      const users = loadUsers();
+      users[matchedUser.email].role = selectedRole;
       saveUsers(users);
-      setActiveUser(email);
+      setActiveUser(matchedUser.email);
       closeAuthModal();
       updateAuthUI();
-      renderActiveRoleWorkspace(users[email]);
+      renderActiveRoleWorkspace(users[matchedUser.email]);
     });
 
     document.getElementById('registerForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const role = document.getElementById('regRole').value;
       const name = document.getElementById('regName').value.trim();
+      const username = document.getElementById('regUsername').value.trim().toLowerCase();
       const ageGroup = document.getElementById('regAgeGroup').value;
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const code = String(Math.floor(100000 + Math.random() * 900000));
+      const regErrorMsg = document.getElementById('regErrorMsg');
 
-      pendingRegistration = { role, name, ageGroup, email, code };
+      const users = loadUsers();
+      const usernameTakenByOther = Object.values(users).some(
+        (u) => (u.username || '').toLowerCase() === username && (u.email || '').toLowerCase() !== email
+      );
+
+      if (usernameTakenByOther) {
+        regErrorMsg.textContent = `El nombre de usuario "${username}" ya está en uso en este navegador. Elige otro.`;
+        regErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      regErrorMsg.classList.add('hidden');
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pendingRegistration = { role, name, username, ageGroup, email, code };
 
       document.getElementById('registerForm').classList.add('hidden');
       document.getElementById('verifyStepBox').classList.remove('hidden');
-      document.getElementById('verifyInfoText').textContent = `Hemos preparado la verificación para ${email}. Introduce el código para confirmar que eres tú y crear tu cuenta.`;
+      document.getElementById('verifyInfoText').textContent = `Hemos preparado la verificación para ${email} (usuario: @${username}). Introduce el código para confirmar y crear tu cuenta.`;
       document.getElementById('generatedVerifyCode').textContent = code;
       document.getElementById('verifyCodeInput').value = code;
       document.getElementById('verifyErrorMsg').classList.add('hidden');
@@ -1258,6 +1295,7 @@
       const existing = users[pendingRegistration.email] || {};
       const newRecord = {
         email: pendingRegistration.email,
+        username: pendingRegistration.username,
         name: pendingRegistration.name,
         role: pendingRegistration.role,
         ageGroup: pendingRegistration.ageGroup,
@@ -1307,7 +1345,7 @@
         mobileUserBox.classList.add('flex');
 
         const label = user.role === 'coach' ? 'Equipo' : user.role === 'family' ? 'Seguimiento' : 'Mi Pasaporte';
-        const shortLabel = `${user.name.split(' ')[0]} · ${label}`;
+        const shortLabel = `@${user.username || user.name.split(' ')[0]} · ${label}`;
         document.getElementById('navUserName').textContent = shortLabel;
         document.getElementById('mobileNavUserName').textContent = shortLabel;
       } else {
@@ -1531,6 +1569,7 @@
 
       const matches = Array.isArray(user.matches) ? user.matches : [];
       const links = Array.isArray(user.links) ? user.links : [];
+      const handleTag = user.username ? `@${user.username}` : user.email;
 
       const playerPanel = document.getElementById('playerRolePanel');
       const coachPanel = document.getElementById('coachRolePanel');
@@ -1545,7 +1584,7 @@
         document.getElementById('wsRoleTag').textContent = 'Perfil Entrenador';
         document.getElementById('wsBadgeLabel').textContent = 'EQUIPO';
         document.getElementById('wsBadgeValue').textContent = user.club ? user.club.slice(0, 3).toUpperCase() : 'DT';
-        document.getElementById('wsSubtitleMeta').textContent = `${user.club || 'Club por completar'} · ${user.category || 'Categoría por completar'} · ${user.federation || 'Federación por completar'} · ${user.email}`;
+        document.getElementById('wsSubtitleMeta').textContent = `${handleTag} · ${user.club || 'Club por completar'} · ${user.category || 'Categoría por completar'} · ${user.federation || 'Federación por completar'} · ${user.email}`;
 
         document.getElementById('cEditClub').value = user.club || '';
         document.getElementById('cEditCategory').value = user.category || '';
@@ -1559,7 +1598,7 @@
         document.getElementById('wsRoleTag').textContent = 'Perfil Familiar';
         document.getElementById('wsBadgeLabel').textContent = 'FAMILIA';
         document.getElementById('wsBadgeValue').textContent = 'SEGUIR';
-        document.getElementById('wsSubtitleMeta').textContent = `Jugador: ${user.followedPlayer || 'Por completar'} · ${user.club || 'Club por completar'} · ${user.category || 'Categoría por completar'} · ${user.email}`;
+        document.getElementById('wsSubtitleMeta').textContent = `${handleTag} · Jugador: ${user.followedPlayer || 'Por completar'} · ${user.club || 'Club por completar'} · ${user.category || 'Categoría por completar'} · ${user.email}`;
 
         document.getElementById('fEditPlayerName').value = user.followedPlayer || '';
         document.getElementById('fEditClub').value = user.club || '';
@@ -1576,6 +1615,7 @@
         document.getElementById('wsBadgeValue').textContent = user.dorsal ? `#${user.dorsal}` : '#0';
 
         const meta = [
+          handleTag,
           user.position || 'Posición por completar',
           user.club || 'Club por completar',
           user.category || 'Categoría por completar',
