@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar11 — El Talento Merece Ser Visto | Fútbol Base y Regional</title>
   <meta name="description" content="Convertimos las grabaciones de tu club en valoraciones por partido, jugadas clave y vídeos recopilación para llevar el talento regional al radar de ojeadores." />
+  <meta property="og:title" content="Radar11 — El talento merece ser visto" />
+  <meta property="og:description" content="Análisis de partidos y Pasaporte Deportivo para el fútbol base y regional en España." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://radar11.club/" />
+  <meta name="theme-color" content="#050B14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050B14'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%2300E676'%3E11%3C/text%3E%3C/svg%3E" />
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -329,6 +335,26 @@
           <div id="playerSubtabContent" class="min-h-[180px]"></div>
         </div>
 
+        <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+                Comparte tu Pasaporte con tu familia o entrenador
+              </h2>
+              <p class="text-sm text-slate-400">
+                Dales este código. Con él podrán ver tus análisis desde su cuenta (solo lectura). Puedes quitarles el acceso cuando quieras.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="playerShareCode" class="font-display-sport font-extrabold text-3xl tracking-widest text-radarNeon bg-[#050B14] border border-radarNeon/40 rounded-xl px-4 py-2">--------</span>
+              <button type="button" onclick="copyText(document.getElementById('playerShareCode').textContent)" class="px-3 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white">
+                <i class="fa-regular fa-copy mr-1"></i>Copiar
+              </button>
+            </div>
+          </div>
+          <div id="playerFollowersList" class="space-y-2"></div>
+        </div>
+
         <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
@@ -454,12 +480,30 @@
           </form>
         </div>
 
+        <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+          <div>
+            <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+              Jugadores que sigues
+            </h2>
+            <p class="text-sm text-slate-400">
+              Pide al jugador el código de su Pasaporte (lo ve en su cuenta) y escríbelo aquí para ver sus análisis.
+            </p>
+          </div>
+          <form class="followPlayerForm flex gap-2.5">
+            <input type="text" required maxlength="12" placeholder="Código del jugador (ej. 4F7A21C9)" class="followCodeInput flex-1 uppercase w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs sm:text-sm whitespace-nowrap">
+              Vincular
+            </button>
+          </form>
+          <div id="coachFollowedList" class="space-y-2"></div>
+        </div>
+
         <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
           <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white mb-2">
             Informes y análisis del equipo
           </h2>
           <p class="text-sm text-slate-400 mb-4">Aquí aparecerán los análisis de partido que Radar11 cargue para tu equipo.</p>
-          <div id="coachReportsList" class="bg-[#050B14] border border-dashed border-slate-700 rounded-2xl p-6 text-center text-sm text-slate-400">
+          <div id="coachReportsList" class="space-y-3">
             0 análisis cargados por el momento. Añade el enlace del partido abajo para empezar.
           </div>
         </div>
@@ -519,12 +563,30 @@
           </form>
         </div>
 
+        <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+          <div>
+            <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
+              Jugadores que sigues
+            </h2>
+            <p class="text-sm text-slate-400">
+              Pide al jugador el código de su Pasaporte (lo ve en su cuenta) y escríbelo aquí para ver sus análisis.
+            </p>
+          </div>
+          <form class="followPlayerForm flex gap-2.5">
+            <input type="text" required maxlength="12" placeholder="Código del jugador (ej. 4F7A21C9)" class="followCodeInput flex-1 uppercase w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs sm:text-sm whitespace-nowrap">
+              Vincular
+            </button>
+          </form>
+          <div id="familyFollowedList" class="space-y-2"></div>
+        </div>
+
         <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
           <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white mb-2">
             Resumen de partidos del jugador
           </h2>
           <p class="text-sm text-slate-400 mb-4">Solo lectura. Todo empieza a cero hasta que Radar11 cargue un partido analizado.</p>
-          <div id="familyMatchesList" class="bg-[#050B14] border border-dashed border-slate-700 rounded-2xl p-6 text-center text-sm text-slate-400">
+          <div id="familyMatchesList" class="space-y-3">
             0 partidos analizados por el momento.
           </div>
         </div>
@@ -545,6 +607,12 @@
         </div>
 
         <form id="matchLinkForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div id="matchPlayerBox" class="hidden sm:col-span-2 lg:col-span-4">
+            <label for="matchPlayerSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              ¿De qué jugador es el análisis?
+            </label>
+            <select id="matchPlayerSelect" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none"></select>
+          </div>
           <div class="sm:col-span-2">
             <label for="matchUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
               Enlace del partido *
@@ -588,11 +656,22 @@
             </button>
           </form>
 
+          <form id="joinGroupForm" class="flex gap-2.5">
+            <input type="text" id="joinGroupCodeInput" required maxlength="12" placeholder="¿Te han invitado? Código del grupo" class="flex-1 uppercase w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarCard hover:bg-slate-800 border border-radarNeon/40 text-radarNeon font-bold text-xs sm:text-sm whitespace-nowrap">
+              Unirme
+            </button>
+          </form>
+
           <div id="groupsListBox" class="space-y-2.5">
             <p class="text-xs text-slate-500">Cargando grupos...</p>
           </div>
 
           <form id="shareToGroupForm" class="hidden pt-3 border-t border-slate-800 space-y-3">
+            <p class="text-xs text-slate-400">
+              Código para invitar a este grupo: <span id="activeGroupCode" class="font-bold tracking-widest text-radarNeon"></span>
+              <button type="button" onclick="copyText(document.getElementById('activeGroupCode').textContent)" class="ml-1 underline hover:text-white">copiar</button>
+            </p>
             <label for="groupShareTextInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400">
               Compartir resumen o destacado en <span id="activeGroupLabel" class="text-radarNeon">el grupo</span>
             </label>
@@ -624,6 +703,20 @@
           <div id="publicFeedBox" class="space-y-3">
             <p class="text-xs text-slate-500">Cargando publicaciones públicas...</p>
           </div>
+        </div>
+      </div>
+
+      <!-- MI CUENTA Y PRIVACIDAD -->
+      <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display-sport font-extrabold uppercase text-xl text-white">Mi cuenta y privacidad</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Puedes borrar tu cuenta y todos tus datos en cualquier momento. Esta acción no se puede deshacer.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/privacidad.html" target="_blank" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white">Política de privacidad</a>
+          <button type="button" onclick="deleteMyAccount()" class="px-4 py-2.5 rounded-xl border border-red-500/40 text-xs font-semibold text-red-300 hover:bg-red-500/10">Borrar mi cuenta</button>
         </div>
       </div>
 
@@ -1034,6 +1127,7 @@
           <button type="button" onclick="navigateToSection('ecosistema')" class="hover:text-radarNeon transition-colors">Clubes y Perfiles</button>
           <button type="button" onclick="navigateToSection('piloto')" class="hover:text-radarNeon transition-colors">Partido Piloto</button>
           <a href="mailto:radar11club@gmail.com" class="hover:text-radarNeon transition-colors">radar11club@gmail.com</a>
+          <a href="/privacidad.html" class="hover:text-radarNeon transition-colors">Privacidad y aviso legal</a>
         </div>
       </div>
 
@@ -1043,6 +1137,8 @@
       </div>
     </div>
   </footer>
+
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[calc(100%-2rem)] rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl" role="status" aria-live="polite"></div>
 
   <!-- =========================================================
        MODAL DE INICIO DE SESIÓN / REGISTRO POR PESTAÑAS SEPARADAS
@@ -1069,33 +1165,27 @@
             Iniciar sesión
           </h3>
           <p class="text-xs text-slate-400">
-            Entra con tu nombre de usuario o tu correo electrónico registrado.
+            Entra con el correo electrónico con el que te registraste. Tu perfil (jugador, entrenador o familiar) se recuerda solo.
           </p>
 
           <div>
-            <label for="loginRole" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Tipo de perfil
-            </label>
-            <select id="loginRole" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-              <option value="player">Jugador</option>
-              <option value="coach">Entrenador</option>
-              <option value="family">Familiar</option>
-            </select>
-          </div>
-
-          <div>
             <label for="loginIdentifier" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Nombre de usuario o correo electrónico
+              Correo electrónico
             </label>
-            <input type="text" id="loginIdentifier" required placeholder="Ej. mateo_10 o tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="email" id="loginIdentifier" required autocomplete="email" placeholder="tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
           </div>
 
           <div>
             <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
               Contraseña
             </label>
-            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <button type="button" onclick="sendPasswordReset()" class="mt-2 text-xs font-semibold text-slate-400 hover:text-radarNeon underline">
+              ¿Has olvidado tu contraseña?
+            </button>
           </div>
+
+          <p id="loginInfoMsg" class="hidden text-xs text-emerald-300"></p>
 
           <div id="loginAlertBox" class="hidden bg-amber-500/10 border border-amber-400/40 rounded-xl p-3.5 text-xs text-amber-200 space-y-2">
             <p id="loginAlertText"></p>
@@ -1107,6 +1197,36 @@
           <button type="submit" id="loginSubmitBtn" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">
             Entrar
           </button>
+        </form>
+      </div>
+
+      <!-- PESTAÑA 4: CÓDIGO DE CONFIRMACIÓN DEL CORREO -->
+      <div id="verifyTabPanel" class="hidden">
+        <form id="verifyCodeForm" class="space-y-4">
+          <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">Confirma tu correo</h3>
+          <p class="text-xs text-slate-400">
+            Te hemos enviado un correo a <strong id="verifyEmailLabel" class="text-white"></strong> (mira también en spam o promociones).
+            <br><br>· Si trae un <strong class="text-white">código</strong>, escríbelo aquí.
+            <br>· Si trae un <strong class="text-white">enlace</strong>, púlsalo: volverás a Radar11 con tu cuenta ya activada.
+          </p>
+          <input type="text" id="verifyCodeInput" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" placeholder="Código de 6 cifras" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none text-center text-2xl tracking-[0.5em] font-bold" />
+          <p id="verifyMsg" class="hidden text-xs text-red-300"></p>
+          <button type="submit" id="verifySubmitBtn" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">Confirmar y entrar</button>
+          <div class="flex items-center justify-between text-xs">
+            <button type="button" id="resendCodeBtn" onclick="resendSignupCode()" class="font-semibold text-slate-400 hover:text-radarNeon underline">Reenviar correo</button>
+            <button type="button" onclick="switchAuthTab('register')" class="font-semibold text-slate-400 hover:text-white underline">Cambiar correo</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- PESTAÑA 3: NUEVA CONTRASEÑA (al volver del correo de recuperación) -->
+      <div id="resetTabPanel" class="hidden">
+        <form id="newPasswordForm" class="space-y-4">
+          <h3 class="font-display-sport font-extrabold uppercase text-2xl text-white">Nueva contraseña</h3>
+          <p class="text-xs text-slate-400">Escribe tu nueva contraseña para volver a entrar en Radar11.</p>
+          <input type="password" id="newPasswordInput" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <p id="newPasswordMsg" class="hidden text-xs text-red-300"></p>
+          <button type="submit" class="w-full bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm py-3.5 rounded-xl transition-all">Guardar contraseña</button>
         </form>
       </div>
 
@@ -1151,24 +1271,44 @@
             <label for="regAgeGroup" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
               Condición de edad
             </label>
-            <select id="regAgeGroup" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+            <select id="regAgeGroup" onchange="updateRegisterAgeFields()" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none">
               <option value="Mayor de edad (18+)">Mayor de edad (18+)</option>
-              <option value="Menor de edad (tutor/club)">Menor de edad (tutor/club)</option>
+              <option value="Entre 14 y 17 años">Entre 14 y 17 años</option>
+              <option value="Menor de 14 años">Menor de 14 años (registra el padre, madre o tutor)</option>
             </select>
+          </div>
+
+          <div id="regGuardianBox" class="hidden grid sm:grid-cols-2 gap-3 bg-[#050B14] border border-slate-800 rounded-xl p-3">
+            <p id="regGuardianHint" class="sm:col-span-2 text-xs text-slate-400"></p>
+            <div>
+              <label for="regGuardianName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Nombre del tutor</label>
+              <input type="text" id="regGuardianName" placeholder="Ej. Ana Ruiz" class="w-full bg-radarCard border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label for="regGuardianEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Correo del tutor</label>
+              <input type="email" id="regGuardianEmail" placeholder="tutor@correo.com" class="w-full bg-radarCard border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            </div>
           </div>
 
           <div>
             <label for="regEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
               Correo electrónico
             </label>
-            <input type="email" id="regEmail" required placeholder="tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="email" id="regEmail" required autocomplete="email" placeholder="tu@correo.com" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
           </div>
 
           <div>
             <label for="regPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
               Contraseña
             </label>
-            <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="password" id="regPassword" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div class="flex items-start gap-3">
+            <input type="checkbox" id="regConsent" required class="mt-1 w-4 h-4 rounded border-slate-700 bg-[#050B14] text-radarNeon focus:ring-radarNeon cursor-pointer" />
+            <label id="regConsentLabel" for="regConsent" class="text-xs text-slate-400 leading-relaxed cursor-pointer">
+              He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad</a>. *
+            </label>
           </div>
 
           <p id="regErrorMsg" class="hidden text-xs text-red-300"></p>
@@ -1183,17 +1323,22 @@
   </div>
 
   <!-- =========================================================
-       SCRIPTS CONECTADOS A SUPABASE + MAKE WEBHOOK + FOTO DE PERFIL
+       SCRIPTS: SUPABASE + AVISOS (FORMSPREE / MAKE)
        ========================================================= -->
   <script>
+    // =====================================================================
+    // Radar11 · lógica de la web (Supabase + avisos por Formspree/Make)
+    // Antes de publicar, ejecuta supabase/schema.sql en tu proyecto Supabase.
+    // =====================================================================
     const SUPABASE_URL = 'https://iuvrzrjolygkaadpmqda.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_FXsD5mCAuFhLWDYPCAXP8w_-Sstg56X';
     const REGISTRATION_NOTIFY_URL = 'https://formspree.io/f/xnpdkgjg';
     const CLIENT_AUTOMATION_WEBHOOK_URL = 'https://hook.eu1.make.com/js8rh904wvi1t7dj2bxn1xrr6i6jgbvt';
+    const AVATAR_BUCKET = 'avatars';
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let activeState = {
+    const emptyState = () => ({
       session: null,
       profile: null,
       matches: [],
@@ -1202,35 +1347,86 @@
       selectedGroupId: null,
       groupShares: [],
       publicFeed: [],
+      followed: [],
+      followers: [],
+      avatarUrl: '',
       justRegistered: false
-    };
+    });
+    let activeState = emptyState();
 
     let currentPlayerScope = 'match';
     let currentPlayerSubtab = 'valoracion';
 
-    function avatarStorageKey(userId) {
-      return `radar11_player_avatar_${userId || 'guest'}`;
+    // ---------- utilidades ----------
+
+    // Escapa texto antes de meterlo en HTML (evita que alguien inyecte código)
+    function esc(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function getStoredAvatar(userId) {
+    function safeUrl(value) {
       try {
-        return localStorage.getItem(avatarStorageKey(userId)) || '';
+        const u = new URL(String(value || ''));
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
       } catch {
         return '';
       }
     }
 
-    function setStoredAvatar(userId, dataUrl) {
+    let toastTimer = null;
+    function toast(message, type = 'ok') {
+      const box = document.getElementById('toastBox');
+      box.textContent = message;
+      box.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[calc(100%-2rem)] rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl ' +
+        (type === 'error'
+          ? 'bg-red-500/95 text-white'
+          : 'bg-radarNeon text-[#050B14]');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 4500);
+    }
+
+    function friendlyError(error) {
+      const msg = (error && (error.message || error.error_description)) || String(error || '');
+      if (/Invalid login credentials/i.test(msg)) return 'Correo o contraseña incorrectos.';
+      if (/Email not confirmed/i.test(msg)) return 'Aún no has confirmado tu correo. Revisa tu bandeja de entrada (y spam).';
+      if (/User already registered/i.test(msg)) return 'Ya existe una cuenta con ese correo. Inicia sesión o recupera tu contraseña.';
+      if (/Password should be at least/i.test(msg)) return 'La contraseña es demasiado corta (mínimo 8 caracteres).';
+      if (/rate limit/i.test(msg)) return 'Demasiados intentos seguidos. Espera un minuto y vuelve a probar.';
+      if (/Failed to fetch|NetworkError/i.test(msg)) return 'No hay conexión. Comprueba tu internet y vuelve a intentarlo.';
+      return msg || 'Algo ha fallado. Inténtalo de nuevo.';
+    }
+
+    async function copyText(text) {
       try {
-        if (dataUrl) {
-          localStorage.setItem(avatarStorageKey(userId), dataUrl);
-        } else {
-          localStorage.removeItem(avatarStorageKey(userId));
-        }
+        await navigator.clipboard.writeText(String(text || '').trim());
+        toast('Copiado');
       } catch {
-        // Ignorar errores de cuota si la imagen es muy grande
+        toast('No se pudo copiar. Selecciónalo y cópialo a mano.', 'error');
       }
     }
+
+    function setBusy(btn, busy, busyText) {
+      if (!btn) return;
+      if (busy) {
+        btn.dataset.label = btn.textContent;
+        btn.textContent = busyText;
+        btn.disabled = true;
+      } else {
+        btn.textContent = btn.dataset.label || btn.textContent;
+        btn.disabled = false;
+      }
+    }
+
+    function siteUrl() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    // ---------- foto de perfil (Supabase Storage, privada) ----------
 
     function renderAvatarUI(user) {
       const topImg = document.getElementById('wsAvatarImg');
@@ -1241,58 +1437,46 @@
       const btnLabel = document.getElementById('pAvatarBtnLabel');
       const removeBtn = document.getElementById('pRemoveAvatarBtn');
 
-      const avatarUrl = (user && user.role === 'player') ? getStoredAvatar(user.id) : '';
+      const avatarUrl = (user && user.role === 'player') ? activeState.avatarUrl : '';
 
-      if (avatarUrl) {
-        topImg.src = avatarUrl;
-        topImg.classList.remove('hidden');
-        topFallback.classList.add('hidden');
+      topImg.src = avatarUrl || '';
+      topImg.classList.toggle('hidden', !avatarUrl);
+      topFallback.classList.toggle('hidden', !!avatarUrl);
 
-        if (previewImg) {
-          previewImg.src = avatarUrl;
-          previewImg.classList.remove('hidden');
-          placeholderIcon.classList.add('hidden');
-          statusText.textContent = 'Foto de perfil guardada. Puedes cambiarla o quitarla cuando quieras.';
-          btnLabel.textContent = 'Cambiar foto';
-          removeBtn.classList.remove('hidden');
-        }
-      } else {
-        topImg.src = '';
-        topImg.classList.add('hidden');
-        topFallback.classList.remove('hidden');
-
-        if (previewImg) {
-          previewImg.src = '';
-          previewImg.classList.add('hidden');
-          placeholderIcon.classList.remove('hidden');
-          statusText.textContent = 'Aún no has subido ninguna foto. Selecciona una imagen (JPG, PNG o WebP).';
-          btnLabel.textContent = 'Subir foto';
-          removeBtn.classList.add('hidden');
-        }
+      if (previewImg) {
+        previewImg.src = avatarUrl || '';
+        previewImg.classList.toggle('hidden', !avatarUrl);
+        placeholderIcon.classList.toggle('hidden', !!avatarUrl);
+        statusText.textContent = avatarUrl
+          ? 'Foto de perfil guardada. Puedes cambiarla o quitarla cuando quieras.'
+          : 'Aún no has subido ninguna foto. Selecciona una imagen (JPG, PNG o WebP).';
+        btnLabel.textContent = avatarUrl ? 'Cambiar foto' : 'Subir foto';
+        removeBtn.classList.toggle('hidden', !avatarUrl);
       }
     }
 
-    function readImageAsResizedDataUrl(file, maxSize = 320) {
+    async function loadAvatarUrl(profile) {
+      activeState.avatarUrl = '';
+      if (!profile || !profile.avatar_path) return;
+      const { data } = await sb.storage.from(AVATAR_BUCKET).createSignedUrl(profile.avatar_path, 60 * 60 * 6);
+      activeState.avatarUrl = (data && data.signedUrl) || '';
+    }
+
+    function resizeImageToBlob(file, maxSize = 480) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
-            const width = Math.max(1, Math.round(img.width * scale));
-            const height = Math.max(1, Math.round(img.height * scale));
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.85));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('No se pudo procesar la imagen')), 'image/jpeg', 0.85);
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Ese archivo no es una imagen válida')); };
+        img.src = url;
       });
     }
 
@@ -1301,40 +1485,47 @@
       const user = activeState.profile;
       if (!file || !user) return;
       try {
-        const dataUrl = await readImageAsResizedDataUrl(file);
-        setStoredAvatar(user.id, dataUrl);
-        renderAvatarUI(user);
-        const msg = document.getElementById('playerSavedMsg');
-        if (msg) {
-          msg.textContent = '✓ Foto de perfil guardada';
-          msg.classList.remove('hidden');
-          setTimeout(() => msg.classList.add('hidden'), 2500);
-        }
+        if (file.size > 10 * 1024 * 1024) throw new Error('La imagen pesa demasiado (máximo 10 MB).');
+        const blob = await resizeImageToBlob(file);
+        const path = `${user.id}/avatar.jpg`;
+        const { error: upErr } = await sb.storage.from(AVATAR_BUCKET).upload(path, blob, { upsert: true, contentType: 'image/jpeg' });
+        if (upErr) throw upErr;
+        const { data, error } = await sb.from('profiles').update({ avatar_path: path }).eq('id', user.id).select().maybeSingle();
+        if (error) throw error;
+        activeState.profile = data || { ...user, avatar_path: path };
+        await loadAvatarUrl(activeState.profile);
+        renderAvatarUI(activeState.profile);
+        toast('Foto de perfil guardada');
+      } catch (err) {
+        toast(friendlyError(err), 'error');
       } finally {
         e.target.value = '';
       }
     });
 
-    function removePlayerAvatar() {
+    async function removePlayerAvatar() {
       const user = activeState.profile;
-      if (!user) return;
-      setStoredAvatar(user.id, '');
-      renderAvatarUI(user);
+      if (!user || !user.avatar_path) return;
+      await sb.storage.from(AVATAR_BUCKET).remove([user.avatar_path]);
+      const { data, error } = await sb.from('profiles').update({ avatar_path: null }).eq('id', user.id).select().maybeSingle();
+      if (error) return toast(friendlyError(error), 'error');
+      activeState.profile = data || { ...user, avatar_path: null };
+      activeState.avatarUrl = '';
+      renderAvatarUI(activeState.profile);
+      toast('Foto eliminada');
     }
+
+    // ---------- avisos para el equipo de Radar11 ----------
 
     function sendEventNotification(payloadObj) {
       const targets = [REGISTRATION_NOTIFY_URL, CLIENT_AUTOMATION_WEBHOOK_URL].filter(Boolean);
-      if (!targets.length) return Promise.resolve();
       return Promise.all(
         targets.map((url) =>
           fetch(url, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(payloadObj)
-          }).catch(() => {})
+          }).then((r) => r.ok).catch(() => false)
         )
       );
     }
@@ -1347,11 +1538,13 @@
         correo: userRecord.email,
         perfil: userRecord.role,
         condicion_edad: userRecord.age_group,
+        tutor: userRecord.guardian_name || '',
+        correo_tutor: userRecord.guardian_email || '',
         fecha_registro: new Date().toISOString()
       });
     }
 
-    function notifyMatchLinkSubmitted(userRecord, linkItem) {
+    function notifyMatchLinkSubmitted(userRecord, linkItem, playerName) {
       return sendEventNotification({
         evento: 'PEDIDO / SOLICITUD DE ANÁLISIS DE PARTIDO',
         estado_pedido: 'Nueva solicitud pendiente de analizar',
@@ -1359,11 +1552,14 @@
         usuario: userRecord.username,
         correo: userRecord.email,
         perfil: userRecord.role,
+        jugador: playerName || userRecord.full_name,
         etiqueta_partido: linkItem.label,
         enlace_partido: linkItem.url,
         fecha_envio: new Date().toISOString()
       });
     }
+
+    // ---------- navegación ----------
 
     function navigateToSection(sectionName) {
       document.getElementById('workspaceView').classList.add('hidden');
@@ -1388,10 +1584,13 @@
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
+    // ---------- acceso: login, registro, contraseña ----------
+
     function openAuthModal(mode) {
-      document.getElementById('loginAlertBox').classList.add('hidden');
-      document.getElementById('regErrorMsg').classList.add('hidden');
-      document.getElementById('regInfoMsg').classList.add('hidden');
+      ['loginAlertBox', 'loginInfoMsg', 'regErrorMsg', 'regInfoMsg', 'newPasswordMsg', 'verifyMsg'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
       switchAuthTab(mode || 'login');
       document.getElementById('authModal').classList.remove('hidden');
     }
@@ -1400,82 +1599,121 @@
       document.getElementById('authModal').classList.add('hidden');
     }
 
-    function switchAuthTab(mode) {
-      const loginTabPanel = document.getElementById('loginTabPanel');
-      const registerTabPanel = document.getElementById('registerTabPanel');
-      const tabLoginBtn = document.getElementById('tabLoginBtn');
-      const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAuthModal();
+    });
 
-      if (mode === 'register') {
-        loginTabPanel.classList.add('hidden');
-        registerTabPanel.classList.remove('hidden');
-        tabRegisterBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]';
-        tabLoginBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
-      } else {
-        registerTabPanel.classList.add('hidden');
-        loginTabPanel.classList.remove('hidden');
-        tabLoginBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]';
-        tabRegisterBtn.className = 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
-      }
+    function switchAuthTab(mode) {
+      const panels = {
+        login: document.getElementById('loginTabPanel'),
+        register: document.getElementById('registerTabPanel'),
+        reset: document.getElementById('resetTabPanel'),
+        verify: document.getElementById('verifyTabPanel')
+      };
+      Object.entries(panels).forEach(([key, el]) => el.classList.toggle('hidden', key !== mode));
+      const on = 'flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]';
+      const off = 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      document.getElementById('tabLoginBtn').className = mode === 'login' ? on : off;
+      document.getElementById('tabRegisterBtn').className = mode === 'register' ? on : off;
     }
 
-    async function resolveEmailFromIdentifier(identifier) {
-      const clean = (identifier || '').trim().toLowerCase();
-      if (!clean) return null;
-      if (clean.includes('@')) return clean;
+    function updateRegisterAgeFields() {
+      const age = document.getElementById('regAgeGroup').value;
+      const box = document.getElementById('regGuardianBox');
+      const hint = document.getElementById('regGuardianHint');
+      const gName = document.getElementById('regGuardianName');
+      const gEmail = document.getElementById('regGuardianEmail');
+      const label = document.getElementById('regConsentLabel');
+      const privacy = '<a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad</a>';
 
-      const { data, error } = await sb
-        .from('profiles')
-        .select('email')
-        .ilike('username', clean)
-        .maybeSingle();
+      const isUnder14 = age === 'Menor de 14 años';
+      const isMinor = age !== 'Mayor de edad (18+)';
+      box.classList.toggle('hidden', !isMinor);
+      gName.required = isUnder14;
+      gEmail.required = isUnder14;
 
-      if (error || !data) return null;
-      return data.email;
+      if (isUnder14) {
+        hint.textContent = 'Por ser menor de 14 años, la cuenta la crea y gestiona su padre, madre o tutor legal. Usa el correo del tutor también arriba.';
+        label.innerHTML = `Soy padre, madre o tutor legal del jugador, doy mi consentimiento al tratamiento de sus datos e imagen deportiva y acepto la ${privacy}. *`;
+      } else if (isMinor) {
+        hint.textContent = 'Recomendado: indica los datos de tu padre, madre o tutor para que pueda seguir tu Pasaporte.';
+        label.innerHTML = `Tengo entre 14 y 17 años, acepto la ${privacy} y mi familia está informada de que uso Radar11. *`;
+      } else {
+        label.innerHTML = `He leído y acepto la ${privacy}. *`;
+      }
     }
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const email = document.getElementById('loginIdentifier').value.trim().toLowerCase();
       const password = document.getElementById('loginPassword').value;
-      const selectedRole = document.getElementById('loginRole').value;
       const alertBox = document.getElementById('loginAlertBox');
       const alertText = document.getElementById('loginAlertText');
       const btn = document.getElementById('loginSubmitBtn');
 
-      btn.disabled = true;
-      btn.textContent = 'Entrando...';
+      setBusy(btn, true, 'Entrando...');
       alertBox.classList.add('hidden');
 
       try {
-        const email = await resolveEmailFromIdentifier(identifier);
-        if (!email) {
-          alertText.textContent = `No encontramos ninguna cuenta con "${identifier}". Si aún no tienes cuenta, regístrate primero.`;
-          alertBox.classList.remove('hidden');
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error && /Email not confirmed/i.test(error.message || '')) {
+          await sb.auth.resend({ type: 'signup', email });
+          showVerifyCode(email);
           return;
         }
-
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) {
-          alertText.textContent = error.message.includes('Invalid login credentials')
-            ? 'Usuario/correo o contraseña incorrectos.'
-            : error.message;
+          alertText.textContent = friendlyError(error);
           alertBox.classList.remove('hidden');
           return;
         }
-
-        if (data.user) {
-          await sb.from('profiles').update({ role: selectedRole }).eq('id', data.user.id);
-        }
-
         activeState.justRegistered = false;
         closeAuthModal();
         await syncSessionAndData();
         renderActiveRoleWorkspace();
+      } catch (err) {
+        alertText.textContent = friendlyError(err);
+        alertBox.classList.remove('hidden');
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Entrar';
+        setBusy(btn, false);
       }
+    });
+
+    async function sendPasswordReset() {
+      const email = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+      const info = document.getElementById('loginInfoMsg');
+      const alertBox = document.getElementById('loginAlertBox');
+      const alertText = document.getElementById('loginAlertText');
+      alertBox.classList.add('hidden');
+      if (!email || !email.includes('@')) {
+        alertText.textContent = 'Escribe primero tu correo arriba y vuelve a pulsar "¿Has olvidado tu contraseña?".';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: siteUrl() });
+      if (error) {
+        alertText.textContent = friendlyError(error);
+        alertBox.classList.remove('hidden');
+        return;
+      }
+      info.textContent = `Si existe una cuenta con ${email}, te hemos enviado un correo para crear una nueva contraseña.`;
+      info.classList.remove('hidden');
+    }
+
+    document.getElementById('newPasswordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('newPasswordInput').value;
+      const msg = document.getElementById('newPasswordMsg');
+      msg.classList.add('hidden');
+      const { error } = await sb.auth.updateUser({ password: pwd });
+      if (error) {
+        msg.textContent = friendlyError(error);
+        msg.classList.remove('hidden');
+        return;
+      }
+      closeAuthModal();
+      toast('Contraseña actualizada');
+      await syncSessionAndData();
+      renderActiveRoleWorkspace();
     });
 
     document.getElementById('registerForm').addEventListener('submit', async (e) => {
@@ -1486,65 +1724,54 @@
       const ageGroup = document.getElementById('regAgeGroup').value;
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const password = document.getElementById('regPassword').value;
+      const guardianName = document.getElementById('regGuardianName').value.trim();
+      const guardianEmail = document.getElementById('regGuardianEmail').value.trim().toLowerCase();
+      const consent = document.getElementById('regConsent').checked;
       const errEl = document.getElementById('regErrorMsg');
       const infoEl = document.getElementById('regInfoMsg');
       const btn = document.getElementById('registerSubmitBtn');
 
       errEl.classList.add('hidden');
       infoEl.classList.add('hidden');
-      btn.disabled = true;
-      btn.textContent = 'Creando cuenta...';
 
+      const showErr = (text) => { errEl.textContent = text; errEl.classList.remove('hidden'); };
+      if (!consent) return showErr('Para crear la cuenta tienes que aceptar la Política de Privacidad.');
+
+      setBusy(btn, true, 'Creando cuenta...');
       try {
-        const { data: existingUser } = await sb
-          .from('profiles')
-          .select('id')
-          .ilike('username', username)
-          .maybeSingle();
-
-        if (existingUser) {
-          errEl.textContent = `El nombre de usuario "${username}" ya está en uso. Prueba con otro.`;
-          errEl.classList.remove('hidden');
-          return;
+        const { data: available, error: availErr } = await sb.rpc('username_available', { uname: username });
+        if (!availErr && available === false) {
+          return showErr(`El nombre de usuario "${username}" ya está en uso. Prueba con otro.`);
         }
+
+        const meta = {
+          full_name: fullName,
+          username,
+          role,
+          age_group: ageGroup,
+          guardian_name: guardianName,
+          guardian_email: guardianEmail,
+          consent: 'true'
+        };
 
         const { data, error } = await sb.auth.signUp({
           email,
           password,
-          options: {
-            data: {
-              full_name: fullName,
-              username,
-              role,
-              age_group: ageGroup
-            }
-          }
+          options: { data: meta, emailRedirectTo: siteUrl() }
         });
+        if (error) return showErr(friendlyError(error));
 
-        if (error) {
-          errEl.textContent = error.message;
-          errEl.classList.remove('hidden');
-          return;
+        // Supabase devuelve un usuario sin identidades si el correo ya existía
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          return showErr('Ya existe una cuenta con ese correo. Inicia sesión o recupera tu contraseña.');
         }
 
-        const newProfile = {
-          id: data.user.id,
-          email,
-          username,
-          full_name: fullName,
-          role,
-          age_group: ageGroup
-        };
-
-        if (data.session) {
-          await sb.from('profiles').upsert(newProfile, { onConflict: 'id' });
-        }
-
-        await notifyNewRegistration(newProfile);
+        notifyNewRegistration({ ...meta, email });
 
         if (!data.session) {
-          infoEl.textContent = `Cuenta creada para ${email} (@${username}). Revisa tu bandeja o spam si Supabase solicita confirmar correo, y luego inicia sesión.`;
-          infoEl.classList.remove('hidden');
+          document.getElementById('registerForm').reset();
+          updateRegisterAgeFields();
+          showVerifyCode(email);
           return;
         }
 
@@ -1552,27 +1779,76 @@
         closeAuthModal();
         await syncSessionAndData();
         renderActiveRoleWorkspace();
+      } catch (err) {
+        showErr(friendlyError(err));
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Crear cuenta';
+        setBusy(btn, false);
+      }
+    });
+
+    let pendingVerifyEmail = '';
+
+    function showVerifyCode(email) {
+      pendingVerifyEmail = email;
+      document.getElementById('verifyEmailLabel').textContent = email;
+      document.getElementById('verifyCodeInput').value = '';
+      document.getElementById('verifyMsg').classList.add('hidden');
+      switchAuthTab('verify');
+      setTimeout(() => document.getElementById('verifyCodeInput').focus(), 50);
+    }
+
+    async function resendSignupCode() {
+      if (!pendingVerifyEmail) return;
+      const { error } = await sb.auth.resend({ type: 'signup', email: pendingVerifyEmail });
+      if (error) return toast(friendlyError(error), 'error');
+      toast(`Correo reenviado a ${pendingVerifyEmail}`);
+    }
+
+    document.getElementById('verifyCodeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = document.getElementById('verifyCodeInput').value.replace(/\D/g, '');
+      const msg = document.getElementById('verifyMsg');
+      const btn = document.getElementById('verifySubmitBtn');
+      msg.classList.add('hidden');
+      setBusy(btn, true, 'Comprobando...');
+      try {
+        const { error } = await sb.auth.verifyOtp({ email: pendingVerifyEmail, token, type: 'signup' });
+        if (error) {
+          msg.textContent = /expired|invalid/i.test(error.message || '')
+            ? 'El código no es correcto o ha caducado. Revísalo o pulsa "Reenviar correo".'
+            : friendlyError(error);
+          msg.classList.remove('hidden');
+          return;
+        }
+        activeState.justRegistered = true;
+        closeAuthModal();
+        await syncSessionAndData();
+        renderActiveRoleWorkspace();
+        toast('¡Correo confirmado! Bienvenido a Radar11');
+      } finally {
+        setBusy(btn, false);
       }
     });
 
     async function logoutUser() {
       await sb.auth.signOut();
-      activeState = {
-        session: null,
-        profile: null,
-        matches: [],
-        links: [],
-        groups: [],
-        selectedGroupId: null,
-        groupShares: [],
-        publicFeed: activeState.publicFeed,
-        justRegistered: false
-      };
+      const feed = activeState.publicFeed;
+      activeState = emptyState();
+      activeState.publicFeed = feed;
       updateAuthUI();
       navigateToSection('inicio');
+    }
+
+    async function deleteMyAccount() {
+      const user = activeState.profile;
+      if (!user) return;
+      const typed = window.prompt(`Vas a borrar tu cuenta y todos tus datos de Radar11 (análisis, grupos, foto). No se puede deshacer.\n\nEscribe BORRAR para confirmar:`);
+      if ((typed || '').trim().toUpperCase() !== 'BORRAR') return;
+      if (user.avatar_path) await sb.storage.from(AVATAR_BUCKET).remove([user.avatar_path]);
+      const { error } = await sb.rpc('delete_my_account');
+      if (error) return toast(friendlyError(error), 'error');
+      await logoutUser();
+      toast('Tu cuenta y tus datos se han borrado');
     }
 
     function updateAuthUI() {
@@ -1582,52 +1858,41 @@
       const mobileGuestBox = document.getElementById('mobileAuthGuestBox');
       const mobileUserBox = document.getElementById('mobileAuthUserBox');
 
+      guestBtns.classList.toggle('hidden', !!user);
+      userBtns.classList.toggle('hidden', !user);
+      userBtns.classList.toggle('flex', !!user);
+      mobileGuestBox.classList.toggle('hidden', !!user);
+      mobileGuestBox.classList.toggle('flex', !user);
+      mobileUserBox.classList.toggle('hidden', !user);
+      mobileUserBox.classList.toggle('flex', !!user);
+
       if (user) {
-        guestBtns.classList.add('hidden');
-        userBtns.classList.remove('hidden');
-        userBtns.classList.add('flex');
-
-        mobileGuestBox.classList.add('hidden');
-        mobileUserBox.classList.remove('hidden');
-        mobileUserBox.classList.add('flex');
-
         const label = user.role === 'coach' ? 'Equipo' : user.role === 'family' ? 'Seguimiento' : 'Mi Pasaporte';
-        const shortLabel = `@${user.username || user.full_name.split(' ')[0]} · ${label}`;
+        const shortLabel = `@${user.username || (user.full_name || '').split(' ')[0]} · ${label}`;
         document.getElementById('navUserName').textContent = shortLabel;
         document.getElementById('mobileNavUserName').textContent = shortLabel;
-      } else {
-        guestBtns.classList.remove('hidden');
-        userBtns.classList.add('hidden');
-        userBtns.classList.remove('flex');
-
-        mobileGuestBox.classList.remove('hidden');
-        mobileGuestBox.classList.add('flex');
-        mobileUserBox.classList.add('hidden');
-        mobileUserBox.classList.remove('flex');
       }
     }
+
+    // ---------- carga de datos ----------
 
     async function syncSessionAndData() {
       const { data: { session } } = await sb.auth.getSession();
       activeState.session = session;
 
       if (!session || !session.user) {
-        activeState.profile = null;
-        activeState.matches = [];
-        activeState.links = [];
-        activeState.groups = [];
-        activeState.groupShares = [];
+        const feed = activeState.publicFeed;
+        activeState = emptyState();
+        activeState.publicFeed = feed;
         updateAuthUI();
+        await loadPublicFeed();
         return;
       }
 
       const uid = session.user.id;
-      let { data: profile } = await sb
-        .from('profiles')
-        .select('*')
-        .eq('id', uid)
-        .maybeSingle();
+      let { data: profile } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
 
+      // Red de seguridad por si el perfil no se creó al registrarse
       if (!profile) {
         const meta = session.user.user_metadata || {};
         const fallbackProfile = {
@@ -1635,37 +1900,51 @@
           email: session.user.email,
           username: (meta.username || session.user.email.split('@')[0]).toLowerCase(),
           full_name: meta.full_name || session.user.email.split('@')[0],
-          role: meta.role || 'player',
-          age_group: meta.age_group || 'Mayor de edad (18+)'
+          role: ['player', 'coach', 'family'].includes(meta.role) ? meta.role : 'player',
+          age_group: meta.age_group || null
         };
-        const { data: inserted } = await sb
-          .from('profiles')
-          .upsert(fallbackProfile, { onConflict: 'id' })
-          .select()
-          .maybeSingle();
+        const { data: inserted } = await sb.from('profiles').upsert(fallbackProfile, { onConflict: 'id' }).select().maybeSingle();
         profile = inserted || fallbackProfile;
       }
 
       activeState.profile = profile;
 
-      const [{ data: links }, { data: matches }, { data: groups }] = await Promise.all([
+      const isPlayer = (profile.role || 'player') === 'player';
+
+      // Jugadores que sigue (familias y entrenadores)
+      activeState.followed = [];
+      if (!isPlayer) {
+        const { data: links } = await sb.from('player_links').select('player_id').eq('viewer_id', uid);
+        const ids = (links || []).map((l) => l.player_id);
+        if (ids.length) {
+          const { data: players } = await sb.from('profiles')
+            .select('id, full_name, username, position, club, category, dorsal')
+            .in('id', ids);
+          activeState.followed = players || [];
+        }
+      }
+
+      const playerIds = isPlayer ? [uid] : activeState.followed.map((p) => p.id);
+
+      const [linksRes, matchesRes, groupsRes, followersRes] = await Promise.all([
         sb.from('match_links').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
-        sb.from('matches').select('*').eq('player_id', uid).order('created_at', { ascending: true }),
-        sb.from('groups').select('*').order('created_at', { ascending: false })
+        playerIds.length
+          ? sb.from('matches').select('*').in('player_id', playerIds).order('match_date', { ascending: true, nullsFirst: true }).order('created_at', { ascending: true })
+          : Promise.resolve({ data: [] }),
+        sb.from('groups').select('*').order('created_at', { ascending: false }),
+        isPlayer ? sb.rpc('my_followers') : Promise.resolve({ data: [] })
       ]);
 
-      activeState.links = links || [];
-      activeState.matches = matches || [];
-      activeState.groups = groups || [];
+      activeState.links = linksRes.data || [];
+      activeState.matches = matchesRes.data || [];
+      activeState.groups = groupsRes.data || [];
+      activeState.followers = followersRes.data || [];
 
-      if (activeState.groups.length && !activeState.selectedGroupId) {
-        activeState.selectedGroupId = activeState.groups[0].id;
+      if (!activeState.groups.find((g) => g.id === activeState.selectedGroupId)) {
+        activeState.selectedGroupId = activeState.groups.length ? activeState.groups[0].id : null;
       }
-
-      if (activeState.selectedGroupId) {
-        await loadGroupShares(activeState.selectedGroupId);
-      }
-
+      await loadGroupShares(activeState.selectedGroupId);
+      await loadAvatarUrl(profile);
       await loadPublicFeed();
       updateAuthUI();
     }
@@ -1675,18 +1954,14 @@
         activeState.groupShares = [];
         return;
       }
-      const { data } = await sb
-        .from('group_shares')
-        .select('*')
-        .eq('group_id', groupId)
-        .order('created_at', { ascending: false });
+      const { data } = await sb.from('group_shares').select('*').eq('group_id', groupId).order('created_at', { ascending: false }).limit(50);
       activeState.groupShares = data || [];
     }
 
     async function loadPublicFeed() {
       const { data } = await sb
         .from('matches')
-        .select('id, label, season, rating, note, goals, assists, highlights, created_at')
+        .select('id, label, season, rating, note, goals, assists, created_at')
         .eq('is_public', true)
         .order('created_at', { ascending: false })
         .limit(12);
@@ -1703,13 +1978,15 @@
       box.innerHTML = activeState.publicFeed.map((m) => `
         <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 space-y-1">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-radarNeon">${m.label || 'Partido'} · ${m.season || '26/27'}</span>
+            <span class="text-xs font-bold text-radarNeon">${esc(m.label || 'Partido')} · ${esc(m.season || '26/27')}</span>
             <span class="px-2 py-0.5 rounded bg-radarNeon/15 text-radarNeon text-xs font-extrabold">Nota ${Number(m.rating || 0).toFixed(1)}</span>
           </div>
-          <p class="text-xs text-slate-300">${m.note || `Goles: ${m.goals || 0} · Asistencias: ${m.assists || 0}`}</p>
+          <p class="text-xs text-slate-300">${esc(m.note || `Goles: ${m.goals || 0} · Asistencias: ${m.assists || 0}`)}</p>
         </div>
       `).join('');
     }
+
+    // ---------- Pasaporte del jugador ----------
 
     function scrollToPlayerAnalysis() {
       setPlayerSubtab('estadisticas');
@@ -1717,10 +1994,8 @@
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function buildArchetype(position, matches) {
-      if (!matches || !matches.length) return null;
-      const posLower = (position || '').toLowerCase();
-      const totals = matches.reduce((acc, m) => {
+    function sumStats(matches) {
+      return matches.reduce((acc, m) => {
         acc.minutes += Number(m.minutes || 0);
         acc.goals += Number(m.goals || 0);
         acc.assists += Number(m.assists || 0);
@@ -1730,25 +2005,35 @@
         acc.headers += Number(m.headers || 0);
         acc.recoveries += Number(m.recoveries || 0);
         acc.losses += Number(m.losses || 0);
+        acc.ratingSum += Number(m.rating || 0);
+        acc.highlights = acc.highlights.concat(Array.isArray(m.highlights) ? m.highlights : []);
         return acc;
-      }, { minutes: 0, goals: 0, assists: 0, passes: 0, dribbles: 0, duelsWon: 0, headers: 0, recoveries: 0, losses: 0 });
+      }, { minutes: 0, goals: 0, assists: 0, passes: 0, dribbles: 0, duelsWon: 0, headers: 0, recoveries: 0, losses: 0, ratingSum: 0, highlights: [] });
+    }
 
-      let archetype = 'Perfil en evaluación';
+    function buildArchetype(position, matches) {
+      if (!matches || !matches.length) return null;
+      const posLower = (position || '').toLowerCase();
+      const totals = sumStats(matches);
+
+      let archetype;
       if (posLower.includes('porter')) {
         archetype = 'Portero bajo palos y seguridad en área';
       } else if (posLower.includes('defens') || posLower.includes('central') || posLower.includes('lateral')) {
         archetype = totals.headers >= totals.dribbles ? 'Defensa contundente y juego aéreo' : 'Defensa con salida y disputa';
       } else if (posLower.includes('delant') || posLower.includes('extremo') || posLower.includes('punta')) {
         archetype = totals.dribbles >= totals.goals ? 'Atacante desequilibrante en el uno contra uno' : 'Referencia ofensiva y remate';
-      } else {
+      } else if (posLower) {
         archetype = totals.recoveries >= totals.passes * 0.25 ? 'Mediocentro recuperador' : 'Mediocentro con criterio y continuidad';
+      } else {
+        archetype = 'Perfil en evaluación (añade tu posición)';
       }
 
       const phrases = [
         `Arquetipo asignado: ${archetype} a partir de los ${matches.length} partido(s) analizados y tu posición (${position || 'sin especificar'}).`,
-        `Acumulas ${totals.recoveries} recuperaciones, ${totals.duelsWon} duelos ganados y ${totals.headers} remates de cabeza en ${totals.minutes}' auditados.`,
+        `Acumulas ${totals.recoveries} recuperaciones, ${totals.duelsWon} duelos ganados y ${totals.headers} remates de cabeza en ${totals.minutes}' analizados.`,
         `En balón registras ${totals.passes} pases, ${totals.dribbles} regates, ${totals.goals} gol(es) y ${totals.assists} asistencia(s), con ${totals.losses} pérdidas.`,
-        `Lectura sujeta a los datos cargados por Radar11 tras la revisión del encuentro.`
+        'Lectura sujeta a los datos cargados por Radar11 tras la revisión del encuentro.'
       ];
 
       return { archetype, phrases };
@@ -1756,19 +2041,11 @@
 
     function setPlayerScope(scope) {
       currentPlayerScope = scope;
-      const matchBtn = document.getElementById('scopeMatchBtn');
-      const seasonBtn = document.getElementById('scopeSeasonBtn');
-      const selector = document.getElementById('matchSelector');
-
-      if (scope === 'season') {
-        seasonBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-radarNeon text-[#050B14]';
-        matchBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-[#050B14] border border-slate-700 text-slate-300 hover:text-white';
-        selector.classList.add('hidden');
-      } else {
-        matchBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-radarNeon text-[#050B14]';
-        seasonBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-[#050B14] border border-slate-700 text-slate-300 hover:text-white';
-        selector.classList.remove('hidden');
-      }
+      const on = 'px-4 py-2 rounded-xl text-xs font-bold bg-radarNeon text-[#050B14]';
+      const off = 'px-4 py-2 rounded-xl text-xs font-bold bg-[#050B14] border border-slate-700 text-slate-300 hover:text-white';
+      document.getElementById('scopeSeasonBtn').className = scope === 'season' ? on : off;
+      document.getElementById('scopeMatchBtn').className = scope === 'season' ? off : on;
+      document.getElementById('matchSelector').classList.toggle('hidden', scope === 'season');
       renderPlayerAnalysisContent();
     }
 
@@ -1781,6 +2058,16 @@
           : 'psub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#050B14] border border-slate-800 text-slate-400 hover:text-white whitespace-nowrap';
       });
       renderPlayerAnalysisContent();
+    }
+
+    async function toggleMatchPublic(matchId, makePublic) {
+      const { error } = await sb.rpc('set_match_public', { mid: matchId, make_public: makePublic });
+      if (error) return toast(friendlyError(error), 'error');
+      const m = activeState.matches.find((x) => x.id === matchId);
+      if (m) m.is_public = makePublic;
+      renderPlayerAnalysisContent();
+      loadPublicFeed();
+      toast(makePublic ? 'Partido publicado en el muro' : 'Partido retirado del muro');
     }
 
     function renderPlayerAnalysisContent() {
@@ -1801,21 +2088,7 @@
       const selectedIdx = Number(document.getElementById('matchSelector').value || 0);
       const isSeason = currentPlayerScope === 'season';
       const targetMatch = matches[selectedIdx] || matches[0];
-
-      const aggStats = matches.reduce((acc, m) => {
-        acc.minutes += Number(m.minutes || 0);
-        acc.goals += Number(m.goals || 0);
-        acc.assists += Number(m.assists || 0);
-        acc.passes += Number(m.passes || 0);
-        acc.dribbles += Number(m.dribbles || 0);
-        acc.duelsWon += Number(m.duels_won || 0);
-        acc.headers += Number(m.headers || 0);
-        acc.recoveries += Number(m.recoveries || 0);
-        acc.losses += Number(m.losses || 0);
-        acc.ratingSum += Number(m.rating || 0);
-        acc.highlights = acc.highlights.concat(Array.isArray(m.highlights) ? m.highlights : []);
-        return acc;
-      }, { minutes: 0, goals: 0, assists: 0, passes: 0, dribbles: 0, duelsWon: 0, headers: 0, recoveries: 0, losses: 0, ratingSum: 0, highlights: [] });
+      const aggStats = sumStats(matches);
 
       if (currentPlayerSubtab === 'valoracion') {
         const score = isSeason
@@ -1823,17 +2096,25 @@
           : Number(targetMatch.rating || 0).toFixed(1);
         const label = isSeason
           ? `Media Temporada 26/27 (${matches.length} partidos)`
-          : `${targetMatch.label || `Jornada ${selectedIdx + 1}`}`;
+          : (targetMatch.label || `Jornada ${selectedIdx + 1}`);
         const note = isSeason
           ? 'Valoración media acumulada de los partidos analizados por Radar11.'
           : (targetMatch.note || 'Valoración asignada tras el análisis del partido.');
+        const video = !isSeason ? safeUrl(targetMatch.video_url) : '';
+        const publicToggle = !isSeason ? `
+          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer mt-3">
+            <input type="checkbox" ${targetMatch.is_public ? 'checked' : ''} onchange="toggleMatchPublic('${esc(targetMatch.id)}', this.checked)" class="w-4 h-4 rounded border-slate-700 bg-[#050B14] text-radarNeon" />
+            Mostrar este partido en el muro público (sin tu nombre)
+          </label>` : '';
 
         container.innerHTML = `
           <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <span class="text-xs font-bold uppercase text-radarNeon">${label}</span>
+              <span class="text-xs font-bold uppercase text-radarNeon">${esc(label)}</span>
               <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1">Valoración del encuentro</h3>
-              <p class="text-sm text-slate-300 mt-1">${note}</p>
+              <p class="text-sm text-slate-300 mt-1">${esc(note)}</p>
+              ${video ? `<a href="${esc(video)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-xs font-bold text-radarNeon underline">Ver vídeo del análisis</a>` : ''}
+              ${publicToggle}
             </div>
             <div class="w-20 h-20 rounded-2xl bg-radarNeon text-[#050B14] flex flex-col items-center justify-center flex-shrink-0">
               <span class="text-[10px] font-extrabold uppercase">Nota</span>
@@ -1842,18 +2123,7 @@
           </div>
         `;
       } else if (currentPlayerSubtab === 'estadisticas') {
-        const s = isSeason ? aggStats : {
-          minutes: Number(targetMatch.minutes || 0),
-          goals: Number(targetMatch.goals || 0),
-          assists: Number(targetMatch.assists || 0),
-          passes: Number(targetMatch.passes || 0),
-          dribbles: Number(targetMatch.dribbles || 0),
-          duelsWon: Number(targetMatch.duels_won || 0),
-          headers: Number(targetMatch.headers || 0),
-          recoveries: Number(targetMatch.recoveries || 0),
-          losses: Number(targetMatch.losses || 0)
-        };
-
+        const s = isSeason ? aggStats : sumStats([targetMatch]);
         const items = [
           ['Minutos jugados', `${s.minutes}'`],
           ['Goles', s.goals],
@@ -1871,26 +2141,23 @@
             ${items.map(([k, v]) => `
               <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4">
                 <p class="text-xs text-slate-400">${k}</p>
-                <p class="font-display-sport font-extrabold text-2xl text-white mt-1">${v}</p>
+                <p class="font-display-sport font-extrabold text-2xl text-white mt-1">${esc(v)}</p>
               </div>
             `).join('')}
           </div>
         `;
       } else if (currentPlayerSubtab === 'mapa') {
         const heatDesc = isSeason
-          ? 'Resumen de zonas de influencia acumuladas durante la Temporada 26/27.'
-          : (targetMatch.heatmap_summary || 'Mapa de calor correspondiente al partido analizado.');
+          ? (matches.map((m) => m.heatmap_summary).filter(Boolean).slice(-1)[0] || 'Resumen de zonas de influencia acumuladas durante la Temporada 26/27.')
+          : (targetMatch.heatmap_summary || 'Mapa de calor pendiente de cargar para este partido.');
         container.innerHTML = `
           <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-6 space-y-3">
-            <span class="text-xs font-bold uppercase text-radarNeon">Mapa de calor (${isSeason ? 'Temporada 26/27' : (targetMatch.label || 'Jornada')})</span>
-            <p class="text-sm text-slate-200">${heatDesc}</p>
+            <span class="text-xs font-bold uppercase text-radarNeon">Mapa de calor (${esc(isSeason ? 'Temporada 26/27' : (targetMatch.label || 'Jornada'))})</span>
+            <p class="text-sm text-slate-200">${esc(heatDesc)}</p>
           </div>
         `;
       } else if (currentPlayerSubtab === 'destacados') {
-        const clips = isSeason
-          ? aggStats.highlights
-          : (Array.isArray(targetMatch.highlights) ? targetMatch.highlights : []);
-
+        const clips = isSeason ? aggStats.highlights : (Array.isArray(targetMatch.highlights) ? targetMatch.highlights : []);
         if (!clips.length) {
           container.innerHTML = `
             <div class="bg-[#050B14] border border-dashed border-slate-700 rounded-2xl p-6 text-center text-sm text-slate-400">
@@ -1900,17 +2167,113 @@
         } else {
           container.innerHTML = `
             <div class="grid sm:grid-cols-2 gap-3">
-              ${clips.map((c) => `
+              ${clips.map((c) => {
+                const link = safeUrl(c.url);
+                return `
                 <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">${c.title || 'Jugada destacada'}</p>
-                  <p class="text-xs text-slate-400 mt-1">${c.detail || ''}</p>
-                </div>
-              `).join('')}
+                  <p class="text-sm font-bold text-white">${esc(c.title || 'Jugada destacada')}</p>
+                  <p class="text-xs text-slate-400 mt-1">${esc(c.detail || '')}</p>
+                  ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-radarNeon underline">Ver jugada</a>` : ''}
+                </div>`;
+              }).join('')}
             </div>
           `;
         }
       }
     }
+
+    // ---------- familia / entrenador: seguir jugadores ----------
+
+    function renderFollowedPlayers() {
+      const html = activeState.followed.length
+        ? activeState.followed.map((p) => `
+            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs">
+              <div>
+                <span class="font-bold text-white">${esc(p.full_name)}</span>
+                <span class="text-slate-400 ml-2">@${esc(p.username)} · ${esc(p.position || 'Posición por completar')} · ${esc(p.club || 'Club por completar')}</span>
+              </div>
+              <button type="button" onclick="unfollowPlayer('${esc(p.id)}')" class="text-slate-400 hover:text-red-300 underline">Dejar de seguir</button>
+            </div>`).join('')
+        : '<p class="text-xs text-slate-500">Todavía no sigues a ningún jugador.</p>';
+      ['coachFollowedList', 'familyFollowedList'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    function renderViewerMatches(targetId) {
+      const box = document.getElementById(targetId);
+      const matches = activeState.matches || [];
+      if (!matches.length) {
+        box.innerHTML = `<div class="bg-[#050B14] border border-dashed border-slate-700 rounded-2xl p-6 text-center text-sm text-slate-400">
+          ${activeState.followed.length ? '0 partidos analizados por el momento.' : 'Vincula a un jugador con su código para ver aquí sus análisis.'}
+        </div>`;
+        return;
+      }
+      const nameOf = (pid) => (activeState.followed.find((p) => p.id === pid) || {}).full_name || 'Jugador';
+      box.innerHTML = matches.slice().reverse().map((m) => {
+        const clips = Array.isArray(m.highlights) ? m.highlights.length : 0;
+        const video = safeUrl(m.video_url);
+        return `
+          <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-radarNeon">${esc(nameOf(m.player_id))} · ${esc(m.label || 'Partido')} · ${esc(m.season || '26/27')}</p>
+              <p class="text-xs text-slate-300">${esc(m.note || '')}</p>
+              <p class="text-xs text-slate-400">${Number(m.minutes || 0)}' · ${Number(m.goals || 0)} goles · ${Number(m.assists || 0)} asistencias · ${Number(m.recoveries || 0)} recuperaciones · ${clips} destacados</p>
+              ${video ? `<a href="${esc(video)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-radarNeon underline">Ver vídeo</a>` : ''}
+            </div>
+            <span class="px-3 py-2 rounded-xl bg-radarNeon text-[#050B14] text-sm font-extrabold self-start sm:self-auto">Nota ${Number(m.rating || 0).toFixed(1)}</span>
+          </div>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.followPlayerForm').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = form.querySelector('.followCodeInput');
+        const code = input.value.trim().toUpperCase();
+        if (!code) return;
+        const { data, error } = await sb.rpc('link_to_player', { code });
+        if (error) return toast(friendlyError(error), 'error');
+        input.value = '';
+        toast(`Ahora sigues a ${data}`);
+        await syncSessionAndData();
+        renderActiveRoleWorkspace();
+      });
+    });
+
+    async function unfollowPlayer(playerId) {
+      const uid = activeState.profile && activeState.profile.id;
+      const { error } = await sb.from('player_links').delete().eq('viewer_id', uid).eq('player_id', playerId);
+      if (error) return toast(friendlyError(error), 'error');
+      await syncSessionAndData();
+      renderActiveRoleWorkspace();
+    }
+
+    async function removeFollower(viewerId) {
+      if (!window.confirm('¿Quitar el acceso a tu Pasaporte a esta persona?')) return;
+      const uid = activeState.profile && activeState.profile.id;
+      const { error } = await sb.from('player_links').delete().eq('player_id', uid).eq('viewer_id', viewerId);
+      if (error) return toast(friendlyError(error), 'error');
+      await syncSessionAndData();
+      renderActiveRoleWorkspace();
+      toast('Acceso retirado');
+    }
+
+    function renderFollowers() {
+      const box = document.getElementById('playerFollowersList');
+      const roleName = { family: 'Familiar', coach: 'Entrenador', player: 'Jugador' };
+      document.getElementById('playerShareCode').textContent = (activeState.profile && activeState.profile.share_code) || '--------';
+      box.innerHTML = activeState.followers.length
+        ? activeState.followers.map((f) => `
+            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
+              <span><span class="font-bold text-white">${esc(f.full_name)}</span> <span class="text-slate-400">· ${esc(roleName[f.role] || f.role)} · @${esc(f.username)}</span></span>
+              <button type="button" onclick="removeFollower('${esc(f.viewer_id)}')" class="text-slate-400 hover:text-red-300 underline">Quitar acceso</button>
+            </div>`).join('')
+        : '<p class="text-xs text-slate-500">Nadie sigue tu Pasaporte todavía.</p>';
+    }
+
+    // ---------- grupos ----------
 
     function renderGroupsAndSharesUI() {
       const groupsBox = document.getElementById('groupsListBox');
@@ -1919,7 +2282,7 @@
       const activeGroupLabel = document.getElementById('activeGroupLabel');
 
       if (!activeState.groups.length) {
-        groupsBox.innerHTML = '<p class="text-xs text-slate-500">Aún no has creado ningún grupo. Crea uno arriba para empezar.</p>';
+        groupsBox.innerHTML = '<p class="text-xs text-slate-500">Aún no estás en ningún grupo. Crea uno o únete con un código.</p>';
         shareForm.classList.add('hidden');
         return;
       }
@@ -1927,12 +2290,12 @@
       groupsBox.innerHTML = activeState.groups.map((g) => {
         const selected = g.id === activeState.selectedGroupId;
         return `
-          <button type="button" onclick="selectGroup('${g.id}')" class="w-full text-left px-4 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
+          <button type="button" onclick="selectGroup('${esc(g.id)}')" class="w-full text-left px-4 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
             selected
               ? 'bg-radarNeon/15 border-radarNeon/50 text-radarNeon'
               : 'bg-[#050B14] border-slate-800 text-slate-300 hover:border-slate-700'
           }">
-            <i class="fa-solid fa-users mr-2"></i>${g.name}
+            <i class="fa-solid fa-users mr-2"></i>${esc(g.name)}
           </button>
         `;
       }).join('');
@@ -1941,17 +2304,14 @@
       if (activeGroup) {
         shareForm.classList.remove('hidden');
         activeGroupLabel.textContent = activeGroup.name;
+        document.getElementById('activeGroupCode').textContent = activeGroup.invite_code || '';
       }
 
-      if (!activeState.groupShares.length) {
-        sharesList.innerHTML = '<p class="text-xs text-slate-500">Sin mensajes o estadísticas compartidas aún en este grupo.</p>';
-      } else {
-        sharesList.innerHTML = activeState.groupShares.map((s) => `
-          <div class="bg-[#050B14] border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200">
-            ${s.summary_text}
-          </div>
-        `).join('');
-      }
+      sharesList.innerHTML = activeState.groupShares.length
+        ? activeState.groupShares.map((s) => `
+            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200">${esc(s.summary_text)}</div>
+          `).join('')
+        : '<p class="text-xs text-slate-500">Sin mensajes o estadísticas compartidas aún en este grupo.</p>';
     }
 
     async function selectGroup(groupId) {
@@ -1959,6 +2319,8 @@
       await loadGroupShares(groupId);
       renderGroupsAndSharesUI();
     }
+
+    // ---------- espacio privado según perfil ----------
 
     function renderActiveRoleWorkspace() {
       const user = activeState.profile;
@@ -1970,7 +2332,7 @@
       const welcomeBanner = document.getElementById('welcomeClientBanner');
       const welcomeText = document.getElementById('welcomeClientText');
       if (activeState.justRegistered) {
-        welcomeText.innerHTML = `¡Bienvenido a Radar11, <strong class="text-white">${user.full_name}</strong>! Tu cuenta <strong class="text-radarNeon">@${user.username}</strong> (${user.email}) está lista. Ya puedes enviar enlaces de partidos para analizar.`;
+        welcomeText.innerHTML = `¡Bienvenido a Radar11, <strong class="text-white">${esc(user.full_name)}</strong>! Tu cuenta <strong class="text-radarNeon">@${esc(user.username)}</strong> (${esc(user.email)}) está lista. Ya puedes enviar enlaces de partidos para analizar.`;
         welcomeBanner.classList.remove('hidden');
       } else {
         welcomeBanner.classList.add('hidden');
@@ -1980,8 +2342,9 @@
       const links = activeState.links || [];
       const readyBanner = document.getElementById('analysisReadyBanner');
       const readyText = document.getElementById('analysisReadyText');
+      const role = user.role || 'player';
 
-      if (matches.length > 0 && user.role === 'player') {
+      if (matches.length > 0 && role === 'player') {
         const lastM = matches[matches.length - 1];
         readyText.textContent = `Tienes ${matches.length} partido(s) analizado(s) (último: ${lastM.label || 'Jornada'}). Ya puedes revisar estadísticas, valoración, mapa de calor y destacados.`;
         readyBanner.classList.remove('hidden');
@@ -1989,20 +2352,31 @@
         readyBanner.classList.add('hidden');
       }
 
-      document.getElementById('wsTitleName').textContent = user.full_name;
-      document.getElementById('wsAgeBadge').textContent = user.age_group || 'Mayor de edad (18+)';
+      document.getElementById('wsTitleName').textContent = user.full_name || 'Usuario Radar11';
+      document.getElementById('wsAgeBadge').textContent = user.age_group || '';
 
       const handleTag = user.username ? `@${user.username}` : user.email;
 
       const playerPanel = document.getElementById('playerRolePanel');
       const coachPanel = document.getElementById('coachRolePanel');
       const familyPanel = document.getElementById('familyRolePanel');
-
       playerPanel.classList.add('hidden');
       coachPanel.classList.add('hidden');
       familyPanel.classList.add('hidden');
 
-      if (user.role === 'coach') {
+      // Selector de jugador en el pedido de análisis (familia / entrenador)
+      const playerBox = document.getElementById('matchPlayerBox');
+      const playerSelect = document.getElementById('matchPlayerSelect');
+      if (role !== 'player' && activeState.followed.length) {
+        playerBox.classList.remove('hidden');
+        playerSelect.innerHTML = activeState.followed.map((p) => `<option value="${esc(p.id)}">${esc(p.full_name)}</option>`).join('') +
+          '<option value="">Otro jugador / todo el equipo</option>';
+      } else {
+        playerBox.classList.add('hidden');
+        playerSelect.innerHTML = '';
+      }
+
+      if (role === 'coach') {
         coachPanel.classList.remove('hidden');
         document.getElementById('wsRoleTag').textContent = 'Perfil Entrenador';
         document.getElementById('wsBadgeLabel').textContent = 'EQUIPO';
@@ -2015,13 +2389,16 @@
 
         document.getElementById('cStatMatches').textContent = String(matches.length);
         document.getElementById('cStatLinks').textContent = String(links.length);
-        document.getElementById('cStatReports').textContent = String(matches.length);
-      } else if (user.role === 'family') {
+        document.getElementById('cStatReports').textContent = String(activeState.followed.length);
+        renderFollowedPlayers();
+        renderViewerMatches('coachReportsList');
+      } else if (role === 'family') {
         familyPanel.classList.remove('hidden');
         document.getElementById('wsRoleTag').textContent = 'Perfil Familiar';
         document.getElementById('wsBadgeLabel').textContent = 'FAMILIA';
         document.getElementById('wsBadgeValue').textContent = 'SEGUIR';
-        document.getElementById('wsSubtitleMeta').textContent = `${handleTag} · Jugador: ${user.followed_player || 'Por completar'} · ${user.club || 'Club por completar'} · ${user.category || 'Categoría por completar'} · ${user.email}`;
+        const followedNames = activeState.followed.map((p) => p.full_name).join(', ');
+        document.getElementById('wsSubtitleMeta').textContent = `${handleTag} · Jugador: ${followedNames || user.followed_player || 'Por vincular'} · ${user.email}`;
 
         document.getElementById('fEditPlayerName').value = user.followed_player || '';
         document.getElementById('fEditClub').value = user.club || '';
@@ -2031,6 +2408,8 @@
         document.getElementById('fStatMatches').textContent = String(matches.length);
         document.getElementById('fStatClips').textContent = String(totalClips);
         document.getElementById('fStatLinks').textContent = String(links.length);
+        renderFollowedPlayers();
+        renderViewerMatches('familyMatchesList');
       } else {
         playerPanel.classList.remove('hidden');
         document.getElementById('wsRoleTag').textContent = 'Perfil Jugador · Pasaporte Deportivo';
@@ -2067,41 +2446,48 @@
           archBox.classList.remove('hidden');
           document.getElementById('playerArchetypeName').textContent = archData.archetype;
           document.getElementById('playerArchetypePhrases').innerHTML = archData.phrases
-            .map((p) => `<li class="flex items-start gap-2"><span class="text-radarNeon font-bold">•</span><span>${p}</span></li>`)
+            .map((p) => `<li class="flex items-start gap-2"><span class="text-radarNeon font-bold">•</span><span>${esc(p)}</span></li>`)
             .join('');
         } else {
           archBox.classList.add('hidden');
         }
 
         const sel = document.getElementById('matchSelector');
-        if (!matches.length) {
-          sel.innerHTML = '<option value="">Sin jornadas cargadas (0)</option>';
-        } else {
-          sel.innerHTML = matches
-            .map((m, i) => `<option value="${i}">${m.label || `Jornada ${i + 1}`}</option>`)
-            .join('');
-        }
+        const prev = sel.value;
+        sel.innerHTML = matches.length
+          ? matches.map((m, i) => `<option value="${i}">${esc(m.label || `Jornada ${i + 1}`)}</option>`).join('')
+          : '<option value="">Sin jornadas cargadas (0)</option>';
+        if (matches.length) sel.value = (prev !== '' && Number(prev) < matches.length) ? prev : String(matches.length - 1);
         renderPlayerAnalysisContent();
+        renderFollowers();
       }
 
       renderAvatarUI(user);
 
+      const statusStyle = {
+        'Pendiente de análisis': 'bg-amber-400/15 text-amber-300',
+        'En análisis': 'bg-sky-400/15 text-sky-300',
+        'Analizado': 'bg-radarNeon/15 text-radarNeon',
+        'Rechazado': 'bg-red-500/15 text-red-300'
+      };
       const linksList = document.getElementById('submittedLinksList');
-      if (!links.length) {
-        linksList.innerHTML = '<p class="text-xs text-slate-500">Todavía no has añadido ningún enlace de partido.</p>';
-      } else {
-        linksList.innerHTML = links.map((item) => `
-          <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <div>
-              <span class="font-bold text-white">${item.label || 'Partido'}</span>
-              <span class="text-slate-400 ml-2 break-all">${item.url}</span>
-            </div>
-            <span class="px-2.5 py-1 rounded-md bg-amber-400/15 text-amber-300 font-bold self-start sm:self-auto">
-              ${item.status || 'Pendiente de análisis'}
-            </span>
-          </div>
-        `).join('');
-      }
+      linksList.innerHTML = links.length
+        ? links.map((item) => {
+            const href = safeUrl(item.url);
+            const status = item.status || 'Pendiente de análisis';
+            return `
+            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <span class="font-bold text-white">${esc(item.label || 'Partido')}</span>
+                ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="text-slate-400 ml-2 break-all hover:text-white underline">${esc(item.url)}</a>` : `<span class="text-slate-400 ml-2 break-all">${esc(item.url)}</span>`}
+                ${item.admin_note ? `<p class="text-slate-400 mt-1">Nota de Radar11: ${esc(item.admin_note)}</p>` : ''}
+              </div>
+              <span class="px-2.5 py-1 rounded-md font-bold self-start sm:self-auto whitespace-nowrap ${statusStyle[status] || statusStyle['Pendiente de análisis']}">
+                ${esc(status)}
+              </span>
+            </div>`;
+          }).join('')
+        : '<p class="text-xs text-slate-500">Todavía no has añadido ningún enlace de partido.</p>';
 
       renderGroupsAndSharesUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2110,22 +2496,15 @@
     async function updateProfileFields(partialObj, msgId) {
       const user = activeState.profile;
       if (!user) return;
-      const { data, error } = await sb
-        .from('profiles')
-        .update(partialObj)
-        .eq('id', user.id)
-        .select()
-        .maybeSingle();
-
-      if (!error && data) {
-        activeState.profile = data;
-        renderActiveRoleWorkspace();
-        const msg = document.getElementById(msgId);
-        if (msg) {
-          msg.textContent = '✓ Datos de perfil guardados';
-          msg.classList.remove('hidden');
-          setTimeout(() => msg.classList.add('hidden'), 2500);
-        }
+      const { data, error } = await sb.from('profiles').update(partialObj).eq('id', user.id).select().maybeSingle();
+      if (error || !data) return toast(friendlyError(error || 'No se pudieron guardar los datos'), 'error');
+      activeState.profile = data;
+      renderActiveRoleWorkspace();
+      const msg = document.getElementById(msgId);
+      if (msg) {
+        msg.textContent = '✓ Datos de perfil guardados';
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 2500);
       }
     }
 
@@ -2162,31 +2541,35 @@
       e.preventDefault();
       const user = activeState.profile;
       if (!user) return;
-      const url = document.getElementById('matchUrlInput').value.trim();
+      const url = safeUrl(document.getElementById('matchUrlInput').value.trim());
       const label = document.getElementById('matchLabelInput').value.trim() || 'Partido sin etiqueta';
-      if (!url) return;
+      if (!url) return toast('El enlace no es válido. Debe empezar por https://', 'error');
 
+      const role = user.role || 'player';
+      const playerId = role === 'player' ? user.id : (document.getElementById('matchPlayerSelect').value || null);
+      const playerName = role === 'player'
+        ? user.full_name
+        : ((activeState.followed.find((p) => p.id === playerId) || {}).full_name || 'Sin especificar');
+
+      const btn = e.submitter;
+      setBusy(btn, true, 'Enviando...');
       const { data, error } = await sb
         .from('match_links')
-        .insert({
-          user_id: user.id,
-          url,
-          label,
-          status: 'Pendiente de análisis'
-        })
+        .insert({ user_id: user.id, player_id: playerId, url, label, status: 'Pendiente de análisis' })
         .select()
         .maybeSingle();
+      setBusy(btn, false);
 
-      if (!error && data) {
-        activeState.links.unshift(data);
-        notifyMatchLinkSubmitted(user, data);
-        document.getElementById('matchLinkForm').reset();
-        renderActiveRoleWorkspace();
-        const msg = document.getElementById('linkSentMsg');
-        msg.textContent = `✓ Pedido de análisis enviado (confirmación asociada a ${user.email}) y formulario reiniciado`;
-        msg.classList.remove('hidden');
-        setTimeout(() => msg.classList.add('hidden'), 3500);
-      }
+      if (error || !data) return toast(friendlyError(error || 'No se pudo enviar el pedido'), 'error');
+
+      activeState.links.unshift(data);
+      notifyMatchLinkSubmitted(user, data, playerName);
+      document.getElementById('matchLinkForm').reset();
+      renderActiveRoleWorkspace();
+      const msg = document.getElementById('linkSentMsg');
+      msg.textContent = `✓ Pedido de análisis enviado. Te avisaremos en ${user.email} cuando esté listo.`;
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 4000);
     });
 
     document.getElementById('createGroupForm').addEventListener('submit', async (e) => {
@@ -2196,20 +2579,29 @@
       const name = document.getElementById('groupNameInput').value.trim();
       if (!name) return;
 
-      const { data, error } = await sb
-        .from('groups')
-        .insert({ name, created_by: user.id })
-        .select()
-        .maybeSingle();
+      const { data, error } = await sb.from('groups').insert({ name, created_by: user.id }).select().maybeSingle();
+      if (error || !data) return toast(friendlyError(error || 'No se pudo crear el grupo'), 'error');
 
-      if (!error && data) {
-        await sb.from('group_members').upsert({ group_id: data.id, user_id: user.id }, { onConflict: 'group_id,user_id' });
-        activeState.groups.unshift(data);
-        activeState.selectedGroupId = data.id;
-        activeState.groupShares = [];
-        document.getElementById('groupNameInput').value = '';
-        renderGroupsAndSharesUI();
-      }
+      activeState.groups.unshift(data);
+      activeState.selectedGroupId = data.id;
+      activeState.groupShares = [];
+      document.getElementById('groupNameInput').value = '';
+      renderGroupsAndSharesUI();
+      toast(`Grupo creado. Invita a tus compañeros con el código ${data.invite_code || ''}`);
+    });
+
+    document.getElementById('joinGroupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('joinGroupCodeInput');
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+      const { data: gid, error } = await sb.rpc('join_group', { code });
+      if (error) return toast(friendlyError(error), 'error');
+      input.value = '';
+      activeState.selectedGroupId = gid;
+      await syncSessionAndData();
+      renderGroupsAndSharesUI();
+      toast('Te has unido al grupo');
     });
 
     document.getElementById('shareToGroupForm').addEventListener('submit', async (e) => {
@@ -2217,26 +2609,23 @@
       const user = activeState.profile;
       const groupId = activeState.selectedGroupId;
       if (!user || !groupId) return;
-      const rawText = document.getElementById('groupShareTextInput').value.trim();
+      const rawText = document.getElementById('groupShareTextInput').value.trim().slice(0, 500);
       if (!rawText) return;
 
       const summaryText = `@${user.username || user.full_name}: ${rawText}`;
       const { data, error } = await sb
         .from('group_shares')
-        .insert({
-          group_id: groupId,
-          user_id: user.id,
-          summary_text: summaryText
-        })
+        .insert({ group_id: groupId, user_id: user.id, summary_text: summaryText })
         .select()
         .maybeSingle();
+      if (error || !data) return toast(friendlyError(error || 'No se pudo compartir'), 'error');
 
-      if (!error && data) {
-        activeState.groupShares.unshift(data);
-        document.getElementById('groupShareTextInput').value = '';
-        renderGroupsAndSharesUI();
-      }
+      activeState.groupShares.unshift(data);
+      document.getElementById('groupShareTextInput').value = '';
+      renderGroupsAndSharesUI();
     });
+
+    // ---------- formulario de partido piloto ----------
 
     function updateLegalCopy() {
       const ageStatus = document.getElementById('ageStatus').value;
@@ -2249,30 +2638,46 @@
     }
 
     const pilotForm = document.getElementById('pilotForm');
-    pilotForm.addEventListener('submit', (e) => {
+    pilotForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('coordinatorName').value.trim();
       const club = document.getElementById('clubName').value.trim() || 'Solicitud individual';
       const phone = document.getElementById('phone').value.trim();
       const email = document.getElementById('email').value.trim();
+      const ageStatus = document.getElementById('ageStatus').value;
       const rgpdChecked = document.getElementById('rgpd').checked;
       const formError = document.getElementById('formError');
 
       if (!name || !phone || !email || !rgpdChecked) {
+        formError.textContent = 'Rellena los campos obligatorios y acepta la política de privacidad.';
         formError.classList.remove('hidden');
         return;
       }
       formError.classList.add('hidden');
 
-      fetch(REGISTRATION_NOTIFY_URL, {
-        method: 'POST',
-        body: new FormData(pilotForm),
-        headers: { 'Accept': 'application/json' }
-      }).finally(() => {
-        pilotForm.classList.add('hidden');
-        document.getElementById('formSuccess').classList.remove('hidden');
-        document.getElementById('successSummary').innerHTML = `Gracias, <strong class="text-white">${name}</strong>. Solicitud registrada (${club}). Te contactaremos al <strong class="text-white">${phone}</strong>.`;
-      });
+      const btn = e.submitter;
+      setBusy(btn, true, 'Enviando...');
+
+      const [dbRes, mailRes] = await Promise.all([
+        sb.from('pilot_requests').insert({ name, club, phone, email, age_status: ageStatus })
+          .then(({ error }) => !error).catch(() => false),
+        fetch(REGISTRATION_NOTIFY_URL, {
+          method: 'POST',
+          body: new FormData(pilotForm),
+          headers: { 'Accept': 'application/json' }
+        }).then((r) => r.ok).catch(() => false)
+      ]);
+      setBusy(btn, false);
+
+      if (!dbRes && !mailRes) {
+        formError.textContent = 'No hemos podido enviar tu solicitud. Comprueba tu conexión o escríbenos por WhatsApp.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      pilotForm.classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+      document.getElementById('successSummary').innerHTML = `Gracias, <strong class="text-white">${esc(name)}</strong>. Solicitud registrada (${esc(club)}). Te contactaremos al <strong class="text-white">${esc(phone)}</strong>.`;
     });
 
     document.getElementById('resetFormBtn').addEventListener('click', () => {
@@ -2281,9 +2686,28 @@
       pilotForm.classList.remove('hidden');
     });
 
+    // ---------- arranque ----------
+
+    sb.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        openAuthModal('reset');
+      }
+    });
+
     (async () => {
-      await syncSessionAndData();
-      if (activeState.profile) {
+      updateRegisterAgeFields();
+      // Volver del enlace de confirmación con error (enlace caducado, etc.)
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      if (hash.get('error_description')) {
+        toast(hash.get('error_description').replace(/\+/g, ' '), 'error');
+        history.replaceState(null, '', siteUrl());
+      }
+      try {
+        await syncSessionAndData();
+      } catch (err) {
+        toast(friendlyError(err), 'error');
+      }
+      if (activeState.profile && document.getElementById('resetTabPanel').classList.contains('hidden')) {
         renderActiveRoleWorkspace();
       }
     })();
