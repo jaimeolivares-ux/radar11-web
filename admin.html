@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel Radar11 · Administración</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { radarBg: '#050B14', radarCard: '#0F1B2E', radarNeon: '#00E676' } } } };
+  </script>
+  <style>
+    .inp { width: 100%; background: #050B14; border: 1px solid #334155; border-radius: .75rem; padding: .55rem .9rem; font-size: .875rem; color: #fff; outline: none; }
+    .inp:focus { border-color: #00E676; }
+    .lbl { display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; margin-bottom: .25rem; }
+    .btn { background: #00E676; color: #050B14; font-weight: 800; font-size: .8rem; padding: .6rem 1rem; border-radius: .75rem; }
+    .btn2 { border: 1px solid #334155; color: #cbd5e1; font-weight: 600; font-size: .75rem; padding: .45rem .8rem; border-radius: .6rem; }
+    .btn2:hover { color: #fff; border-color: #64748b; }
+    .tab { padding: .5rem 1rem; border-radius: .75rem; font-size: .8rem; font-weight: 700; color: #94a3b8; }
+    .tab.on { background: rgba(0,230,118,.15); color: #00E676; }
+    th { text-align: left; font-size: .7rem; text-transform: uppercase; color: #94a3b8; padding: .5rem; white-space: nowrap; }
+    td { padding: .5rem; font-size: .8rem; border-top: 1px solid #1e293b; vertical-align: top; }
+  </style>
+</head>
+<body class="bg-radarBg text-slate-200 antialiased min-h-screen">
+
+  <!-- LOGIN -->
+  <div id="loginView" class="hidden min-h-screen flex items-center justify-center p-4">
+    <form id="loginForm" class="bg-radarCard border border-slate-800 rounded-3xl p-8 w-full max-w-sm space-y-4">
+      <h1 class="text-2xl font-extrabold text-white">Panel Radar<span class="text-radarNeon">11</span></h1>
+      <p class="text-xs text-slate-400">Solo para el equipo de Radar11.</p>
+      <div><label class="lbl" for="email">Correo</label><input id="email" type="email" required class="inp" autocomplete="email" /></div>
+      <div><label class="lbl" for="password">Contraseña</label><input id="password" type="password" required class="inp" autocomplete="current-password" /></div>
+      <p id="loginMsg" class="hidden text-xs text-red-300"></p>
+      <button class="btn w-full" type="submit">Entrar</button>
+      <a href="/" class="block text-center text-xs text-slate-400 underline">Volver a la web</a>
+    </form>
+  </div>
+
+  <!-- PANEL -->
+  <div id="appView" class="hidden max-w-7xl mx-auto px-4 py-8 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white">Panel Radar<span class="text-radarNeon">11</span></h1>
+        <p id="whoami" class="text-xs text-slate-400"></p>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn2" onclick="loadAll()">Actualizar</button>
+        <a class="btn2" href="/">Ver web</a>
+        <button class="btn2" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <div id="stats" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+
+    <nav class="flex flex-wrap gap-2 bg-radarCard border border-slate-800 rounded-2xl p-2">
+      <button class="tab on" data-tab="pedidos">Pedidos de análisis</button>
+      <button class="tab" data-tab="cargar">Cargar análisis</button>
+      <button class="tab" data-tab="partidos">Partidos cargados</button>
+      <button class="tab" data-tab="registros">Registros</button>
+      <button class="tab" data-tab="pilotos">Partido piloto</button>
+    </nav>
+
+    <!-- PEDIDOS -->
+    <section id="tab-pedidos" class="bg-radarCard border border-slate-800 rounded-3xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold text-white">Pedidos de análisis</h2>
+        <select id="linksFilter" class="inp !w-auto" onchange="renderLinks()">
+          <option value="abiertos">Pendientes y en análisis</option>
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full"><thead><tr>
+        <th>Fecha</th><th>Quién lo pide</th><th>Jugador</th><th>Partido</th><th>Estado</th><th>Nota para el cliente</th><th></th>
+      </tr></thead><tbody id="linksBody"></tbody></table></div>
+    </section>
+
+    <!-- CARGAR ANÁLISIS -->
+    <section id="tab-cargar" class="hidden bg-radarCard border border-slate-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="matchFormTitle" class="text-lg font-extrabold text-white">Cargar análisis de un partido</h2>
+        <button type="button" class="btn2" onclick="resetMatchForm()">Vaciar formulario</button>
+      </div>
+      <form id="matchForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <input type="hidden" id="mId" /><input type="hidden" id="mLinkId" />
+        <div class="sm:col-span-2"><label class="lbl" for="mPlayer">Jugador *</label><select id="mPlayer" required class="inp"></select></div>
+        <div><label class="lbl" for="mLabel">Jornada / rival *</label><input id="mLabel" required class="inp" placeholder="Jornada 5 vs Rayo" /></div>
+        <div><label class="lbl" for="mDate">Fecha del partido</label><input id="mDate" type="date" class="inp" /></div>
+        <div><label class="lbl" for="mSeason">Temporada</label><input id="mSeason" class="inp" value="26/27" /></div>
+        <div><label class="lbl" for="mRating">Nota (0-10) *</label><input id="mRating" type="number" min="0" max="10" step="0.1" required class="inp" /></div>
+        <div><label class="lbl" for="mMinutes">Minutos</label><input id="mMinutes" type="number" min="0" max="130" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mGoals">Goles</label><input id="mGoals" type="number" min="0" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mAssists">Asistencias</label><input id="mAssists" type="number" min="0" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mPasses">Pases</label><input id="mPasses" type="number" min="0" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mDribbles">Regates</label><input id="mDribbles" type="number" min="0" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mDuels">Duelos ganados</label><input id="mDuels" type="number" min="0" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mHeaders">Remates de cabeza</label><input id="mHeaders" type="number" min="0" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mRecoveries">Recuperaciones</label><input id="mRecoveries" type="number" min="0" class="inp" value="0" /></div>
+        <div><label class="lbl" for="mLosses">Pérdidas</label><input id="mLosses" type="number" min="0" class="inp" value="0" /></div>
+        <div class="sm:col-span-2 lg:col-span-4"><label class="lbl" for="mNote">Comentario de la valoración</label><textarea id="mNote" rows="2" class="inp" placeholder="Partido muy completo en la presión tras pérdida..."></textarea></div>
+        <div class="sm:col-span-2"><label class="lbl" for="mHeat">Mapa de calor (descripción)</label><textarea id="mHeat" rows="2" class="inp" placeholder="Zona de influencia en carril central y medio campo rival"></textarea></div>
+        <div class="sm:col-span-2"><label class="lbl" for="mVideo">Enlace al vídeo del análisis</label><input id="mVideo" type="url" class="inp" placeholder="https://..." /></div>
+        <div class="sm:col-span-2 lg:col-span-4">
+          <label class="lbl" for="mHighlights">Destacados (uno por línea: título | detalle | enlace)</label>
+          <textarea id="mHighlights" rows="3" class="inp" placeholder="Asistencia al 23' | Pase filtrado entre líneas | https://youtu.be/..."></textarea>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-300"><input id="mPublic" type="checkbox" /> Mostrar en el muro público</label>
+        <label class="flex items-center gap-2 text-xs text-slate-300"><input id="mNotify" type="checkbox" checked /> Avisar al cliente de que está listo</label>
+        <div class="sm:col-span-2 lg:col-span-2 flex justify-end"><button class="btn" type="submit" id="matchSubmit">Guardar análisis</button></div>
+      </form>
+    </section>
+
+    <!-- PARTIDOS CARGADOS -->
+    <section id="tab-partidos" class="hidden bg-radarCard border border-slate-800 rounded-3xl p-5 space-y-3">
+      <h2 class="text-lg font-extrabold text-white">Partidos analizados</h2>
+      <div class="overflow-x-auto"><table class="w-full"><thead><tr>
+        <th>Fecha</th><th>Jugador</th><th>Partido</th><th>Nota</th><th>Público</th><th></th>
+      </tr></thead><tbody id="matchesBody"></tbody></table></div>
+    </section>
+
+    <!-- REGISTROS -->
+    <section id="tab-registros" class="hidden bg-radarCard border border-slate-800 rounded-3xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold text-white">Registros</h2>
+        <div class="flex flex-wrap gap-2">
+          <input id="profilesSearch" class="inp !w-56" placeholder="Buscar nombre, correo, club..." oninput="renderProfiles()" />
+          <select id="profilesRole" class="inp !w-auto" onchange="renderProfiles()">
+            <option value="">Todos los perfiles</option><option value="player">Jugadores</option><option value="family">Familias</option><option value="coach">Entrenadores</option>
+          </select>
+          <button class="btn2" onclick="exportCsv('registros', state.profiles)">Descargar Excel (CSV)</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full"><thead><tr>
+        <th>Alta</th><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Perfil</th><th>Edad</th><th>Tutor</th><th>Club / categoría</th><th>Posición</th>
+      </tr></thead><tbody id="profilesBody"></tbody></table></div>
+    </section>
+
+    <!-- PILOTOS -->
+    <section id="tab-pilotos" class="hidden bg-radarCard border border-slate-800 rounded-3xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold text-white">Solicitudes de partido piloto</h2>
+        <button class="btn2" onclick="exportCsv('partido_piloto', state.pilots)">Descargar Excel (CSV)</button>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full"><thead><tr>
+        <th>Fecha</th><th>Nombre</th><th>Club</th><th>Edad</th><th>Teléfono</th><th>Correo</th><th>Estado</th>
+      </tr></thead><tbody id="pilotsBody"></tbody></table></div>
+    </section>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://iuvrzrjolygkaadpmqda.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_FXsD5mCAuFhLWDYPCAXP8w_-Sstg56X';
+    const CLIENT_AUTOMATION_WEBHOOK_URL = 'https://hook.eu1.make.com/js8rh904wvi1t7dj2bxn1xrr6i6jgbvt';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const LINK_STATUSES = ['Pendiente de análisis', 'En análisis', 'Analizado', 'Rechazado'];
+    const PILOT_STATUSES = ['Nueva', 'Contactado', 'Piloto hecho', 'Cliente', 'Descartado'];
+    const ROLE = { player: 'Jugador', family: 'Familia', coach: 'Entrenador' };
+    const state = { me: null, profiles: [], links: [], matches: [], pilots: [] };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const fmtDate = (d) => d ? new Date(d).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+    const safeUrl = (v) => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
+    const byId = (id) => state.profiles.find((p) => p.id === id);
+    const nameOf = (id) => { const p = byId(id); return p ? `${p.full_name} (@${p.username})` : '—'; };
+
+    let toastT;
+    function toast(msg, err) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl ' + (err ? 'bg-red-500 text-white' : 'bg-radarNeon text-[#050B14]');
+      clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 4000);
+    }
+
+    // ---- tabs
+    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+    function showTab(name) {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+      document.querySelectorAll('section[id^="tab-"]').forEach((s) => s.classList.toggle('hidden', s.id !== `tab-${name}`));
+    }
+
+    // ---- acceso
+    async function boot() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { $('loginView').classList.remove('hidden'); $('appView').classList.add('hidden'); return; }
+      const { data: me } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+      if (!me || !me.is_admin) {
+        $('loginView').classList.remove('hidden'); $('appView').classList.add('hidden');
+        $('loginMsg').textContent = 'Esta cuenta no tiene permisos de administración. Mira el README (paso "hacerte admin").';
+        $('loginMsg').classList.remove('hidden');
+        return;
+      }
+      state.me = me;
+      $('whoami').textContent = `Conectado como ${me.full_name || me.email} (${me.email})`;
+      $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
+      await loadAll();
+    }
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('loginMsg').classList.add('hidden');
+      const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim().toLowerCase(), password: $('password').value });
+      if (error) { $('loginMsg').textContent = 'Correo o contraseña incorrectos.'; $('loginMsg').classList.remove('hidden'); return; }
+      boot();
+    });
+
+    async function logout() { await sb.auth.signOut(); location.reload(); }
+
+    // ---- datos
+    async function loadAll() {
+      const [p, l, m, pi] = await Promise.all([
+        sb.from('profiles').select('*').order('created_at', { ascending: false }),
+        sb.from('match_links').select('*').order('created_at', { ascending: false }),
+        sb.from('matches').select('*').order('created_at', { ascending: false }),
+        sb.from('pilot_requests').select('*').order('created_at', { ascending: false })
+      ]);
+      const err = p.error || l.error || m.error || pi.error;
+      if (err) toast('Error cargando datos: ' + err.message + ' (¿has ejecutado supabase/schema.sql?)', true);
+      state.profiles = p.data || []; state.links = l.data || []; state.matches = m.data || []; state.pilots = pi.data || [];
+      renderStats(); renderLinks(); renderMatches(); renderProfiles(); renderPilots(); fillPlayerSelect();
+    }
+
+    function renderStats() {
+      const week = Date.now() - 7 * 864e5;
+      const items = [
+        ['Registros', state.profiles.length],
+        ['Nuevos (7 días)', state.profiles.filter((p) => new Date(p.created_at) > week).length],
+        ['Pedidos pendientes', state.links.filter((l) => l.status === 'Pendiente de análisis').length],
+        ['Partidos analizados', state.matches.length],
+        ['Pilotos nuevos', state.pilots.filter((p) => p.status === 'Nueva').length]
+      ];
+      $('stats').innerHTML = items.map(([k, v]) => `<div class="bg-radarCard border border-slate-800 rounded-2xl p-4"><p class="text-[11px] uppercase font-bold text-slate-400">${k}</p><p class="text-3xl font-extrabold text-white mt-1">${v}</p></div>`).join('');
+    }
+
+    function renderLinks() {
+      const f = $('linksFilter').value;
+      const rows = state.links.filter((l) => !f || ['Pendiente de análisis', 'En análisis'].includes(l.status));
+      $('linksBody').innerHTML = rows.length ? rows.map((l) => {
+        const href = safeUrl(l.url);
+        return `<tr>
+          <td class="whitespace-nowrap">${fmtDate(l.created_at)}</td>
+          <td>${esc(nameOf(l.user_id))}<br><span class="text-slate-500">${esc((byId(l.user_id) || {}).email || '')}</span></td>
+          <td>${esc(l.player_id ? nameOf(l.player_id) : 'Sin indicar')}</td>
+          <td><b>${esc(l.label)}</b><br>${href ? `<a class="text-radarNeon underline break-all" target="_blank" rel="noopener noreferrer" href="${esc(href)}">${esc(l.url)}</a>` : esc(l.url)}</td>
+          <td><select class="inp !w-auto !py-1" onchange="updateLink('${l.id}', { status: this.value })">${LINK_STATUSES.map((s) => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+          <td><input class="inp !py-1" value="${esc(l.admin_note || '')}" placeholder="Opcional" onchange="updateLink('${l.id}', { admin_note: this.value })" /></td>
+          <td><button class="btn !py-1.5" onclick="startAnalysis('${l.id}')">Cargar análisis</button></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="7" class="text-slate-500">No hay pedidos.</td></tr>';
+    }
+
+    async function updateLink(id, patch) {
+      const { error } = await sb.from('match_links').update(patch).eq('id', id);
+      if (error) return toast(error.message, true);
+      Object.assign(state.links.find((l) => l.id === id) || {}, patch);
+      renderStats();
+      toast('Pedido actualizado');
+    }
+
+    function fillPlayerSelect() {
+      const players = state.profiles.filter((p) => (p.role || 'player') === 'player');
+      $('mPlayer').innerHTML = '<option value="">Elige jugador…</option>' + players.map((p) => `<option value="${p.id}">${esc(p.full_name)} · @${esc(p.username)} · ${esc(p.club || 'sin club')}</option>`).join('');
+    }
+
+    function startAnalysis(linkId) {
+      const l = state.links.find((x) => x.id === linkId);
+      resetMatchForm();
+      $('mLinkId').value = linkId;
+      $('mLabel').value = l.label || '';
+      $('mVideo').value = '';
+      const pid = l.player_id || ((byId(l.user_id) || {}).role === 'player' ? l.user_id : '');
+      $('mPlayer').value = pid || '';
+      if (l.status === 'Pendiente de análisis') updateLink(linkId, { status: 'En análisis' });
+      showTab('cargar');
+    }
+
+    function resetMatchForm() {
+      $('matchForm').reset();
+      $('mId').value = ''; $('mLinkId').value = '';
+      $('matchFormTitle').textContent = 'Cargar análisis de un partido';
+      $('matchSubmit').textContent = 'Guardar análisis';
+    }
+
+    function editMatch(id) {
+      const m = state.matches.find((x) => x.id === id);
+      resetMatchForm();
+      $('mId').value = m.id; $('mLinkId').value = m.link_id || '';
+      $('mPlayer').value = m.player_id; $('mLabel').value = m.label || ''; $('mDate').value = m.match_date || '';
+      $('mSeason').value = m.season || '26/27'; $('mRating').value = m.rating ?? '';
+      [['mMinutes', 'minutes'], ['mGoals', 'goals'], ['mAssists', 'assists'], ['mPasses', 'passes'], ['mDribbles', 'dribbles'], ['mDuels', 'duels_won'], ['mHeaders', 'headers'], ['mRecoveries', 'recoveries'], ['mLosses', 'losses']]
+        .forEach(([el, k]) => { $(el).value = m[k] ?? 0; });
+      $('mNote').value = m.note || ''; $('mHeat').value = m.heatmap_summary || ''; $('mVideo').value = m.video_url || '';
+      $('mHighlights').value = (m.highlights || []).map((h) => [h.title, h.detail, h.url].filter((x, i) => x || i < 2).join(' | ')).join('\n');
+      $('mPublic').checked = !!m.is_public; $('mNotify').checked = false;
+      $('matchFormTitle').textContent = 'Editar análisis';
+      $('matchSubmit').textContent = 'Guardar cambios';
+      showTab('cargar');
+    }
+
+    $('matchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const num = (id) => Math.max(0, parseInt($(id).value || '0', 10) || 0);
+      const highlights = $('mHighlights').value.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+        const [title, detail, url] = line.split('|').map((x) => (x || '').trim());
+        return { title, detail: detail || '', url: safeUrl(url || '') };
+      });
+      const row = {
+        player_id: $('mPlayer').value,
+        link_id: $('mLinkId').value || null,
+        label: $('mLabel').value.trim(),
+        match_date: $('mDate').value || null,
+        season: $('mSeason').value.trim() || '26/27',
+        rating: Math.min(10, Math.max(0, parseFloat($('mRating').value) || 0)),
+        minutes: num('mMinutes'), goals: num('mGoals'), assists: num('mAssists'), passes: num('mPasses'),
+        dribbles: num('mDribbles'), duels_won: num('mDuels'), headers: num('mHeaders'), recoveries: num('mRecoveries'), losses: num('mLosses'),
+        note: $('mNote').value.trim(), heatmap_summary: $('mHeat').value.trim(), video_url: safeUrl($('mVideo').value.trim()) || null,
+        highlights, is_public: $('mPublic').checked
+      };
+      if (!row.player_id) return toast('Elige el jugador', true);
+      const id = $('mId').value;
+      const q = id ? sb.from('matches').update(row).eq('id', id) : sb.from('matches').insert(row);
+      const { error } = await q;
+      if (error) return toast(error.message, true);
+      if (row.link_id) await sb.from('match_links').update({ status: 'Analizado' }).eq('id', row.link_id);
+
+      if ($('mNotify').checked) {
+        const player = byId(row.player_id) || {};
+        const link = state.links.find((l) => l.id === row.link_id);
+        const requester = link ? byId(link.user_id) : null;
+        fetch(CLIENT_AUTOMATION_WEBHOOK_URL, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            evento: 'ANÁLISIS LISTO',
+            jugador: player.full_name, correo_jugador: player.email,
+            correo_solicitante: requester ? requester.email : player.email,
+            correo_tutor: player.guardian_email || '',
+            partido: row.label, nota: row.rating, enlace_web: 'https://radar11.club/',
+            fecha: new Date().toISOString()
+          })
+        }).catch(() => {});
+      }
+      toast(id ? 'Análisis actualizado' : 'Análisis guardado y visible para el jugador');
+      resetMatchForm();
+      await loadAll();
+      showTab('partidos');
+    });
+
+    function renderMatches() {
+      $('matchesBody').innerHTML = state.matches.length ? state.matches.map((m) => `<tr>
+        <td class="whitespace-nowrap">${esc(m.match_date || fmtDate(m.created_at))}</td>
+        <td>${esc(nameOf(m.player_id))}</td>
+        <td>${esc(m.label)} · ${esc(m.season || '')}</td>
+        <td class="font-bold text-radarNeon">${Number(m.rating || 0).toFixed(1)}</td>
+        <td>${m.is_public ? 'Sí' : 'No'}</td>
+        <td class="whitespace-nowrap"><button class="btn2" onclick="editMatch('${m.id}')">Editar</button> <button class="btn2" onclick="deleteMatch('${m.id}')">Borrar</button></td>
+      </tr>`).join('') : '<tr><td colspan="6" class="text-slate-500">Aún no hay partidos cargados.</td></tr>';
+    }
+
+    async function deleteMatch(id) {
+      if (!confirm('¿Borrar este análisis? El jugador dejará de verlo.')) return;
+      const { error } = await sb.from('matches').delete().eq('id', id);
+      if (error) return toast(error.message, true);
+      toast('Análisis borrado'); loadAll();
+    }
+
+    function renderProfiles() {
+      const q = $('profilesSearch').value.trim().toLowerCase();
+      const r = $('profilesRole').value;
+      const rows = state.profiles.filter((p) => (!r || (p.role || 'player') === r) &&
+        (!q || [p.full_name, p.username, p.email, p.club, p.category].join(' ').toLowerCase().includes(q)));
+      $('profilesBody').innerHTML = rows.length ? rows.map((p) => `<tr>
+        <td class="whitespace-nowrap">${fmtDate(p.created_at)}</td>
+        <td>${esc(p.full_name)}${p.is_admin ? ' <span class="text-radarNeon text-[10px] font-bold">ADMIN</span>' : ''}</td>
+        <td>@${esc(p.username)}</td>
+        <td><a class="underline" href="mailto:${esc(p.email)}">${esc(p.email)}</a></td>
+        <td>${esc(ROLE[p.role] || p.role)}</td>
+        <td>${esc(p.age_group || '')}</td>
+        <td>${esc([p.guardian_name, p.guardian_email].filter(Boolean).join(' · '))}</td>
+        <td>${esc([p.club, p.category].filter(Boolean).join(' · '))}</td>
+        <td>${esc(p.position || '')}</td>
+      </tr>`).join('') : '<tr><td colspan="9" class="text-slate-500">Sin resultados.</td></tr>';
+    }
+
+    function renderPilots() {
+      $('pilotsBody').innerHTML = state.pilots.length ? state.pilots.map((p) => `<tr>
+        <td class="whitespace-nowrap">${fmtDate(p.created_at)}</td>
+        <td>${esc(p.name)}</td><td>${esc(p.club)}</td><td>${esc(p.age_status)}</td>
+        <td><a class="underline" href="https://wa.me/34${esc(String(p.phone || '').replace(/\D/g, '').replace(/^34(?=\d{9}$)/, ''))}" target="_blank" rel="noopener noreferrer">${esc(p.phone)}</a></td>
+        <td><a class="underline" href="mailto:${esc(p.email)}">${esc(p.email)}</a></td>
+        <td><select class="inp !w-auto !py-1" onchange="updatePilot('${p.id}', this.value)">${PILOT_STATUSES.map((s) => `<option ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      </tr>`).join('') : '<tr><td colspan="7" class="text-slate-500">Sin solicitudes todavía.</td></tr>';
+    }
+
+    async function updatePilot(id, status) {
+      const { error } = await sb.from('pilot_requests').update({ status }).eq('id', id);
+      if (error) return toast(error.message, true);
+      Object.assign(state.pilots.find((p) => p.id === id) || {}, { status });
+      renderStats(); toast('Estado actualizado');
+    }
+
+    function exportCsv(name, rows) {
+      if (!rows.length) return toast('No hay datos que exportar', true);
+      const cols = Object.keys(rows[0]).filter((k) => !['highlights'].includes(k));
+      const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = '﻿' + [cols.join(';'), ...rows.map((r) => cols.map((c) => cell(r[c])).join(';'))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = `radar11_${name}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
