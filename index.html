@@ -105,19 +105,10 @@
     html { background-color: #050B14; }
     @media (prefers-reduced-motion: reduce) { body::before, .radar-beam-spin { animation: none; } }
 
-    /* Portada del perfil: césped con líneas */
-    .pitch-cover {
-      background:
-        radial-gradient(circle at 50% 120%, rgba(0, 230, 118, 0.35), transparent 60%),
-        repeating-linear-gradient(90deg, #0E4A2C 0 60px, #0B3F25 60px 120px);
-      position: relative;
-    }
-    .pitch-cover::after {
-      content: ''; position: absolute; inset: 14px; border: 2px solid rgba(255, 255, 255, 0.22); border-radius: 6px;
-      background:
-        linear-gradient(rgba(255,255,255,0.22), rgba(255,255,255,0.22)) center / 2px 100% no-repeat,
-        radial-gradient(circle at center, transparent 38px, rgba(255,255,255,0.22) 39px, rgba(255,255,255,0.22) 41px, transparent 42px);
-    }
+    .g-icon { width: 3rem; height: 3rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font: 800 1.25rem "Barlow Condensed", sans-serif; color: #fff; background: #12243C; }
+    /* El chat ocupa la pantalla entera, entre el menú de arriba y el de abajo */
+    .g-room { height: calc(100vh - 11.5rem); height: calc(100dvh - 11.5rem - env(safe-area-inset-bottom)); min-height: 22rem; }
+    @media (min-width: 768px) { .g-room { height: calc(100vh - 9rem); } }
 
     .ws-nav-btn { color: #A9B7C9; }
     .ws-nav-btn:hover { color: #fff; }
@@ -128,8 +119,6 @@
 
     .sc-input { width: 100%; background: #050B14; border: 1px solid #334155; border-radius: .75rem; padding: .7rem .9rem; font-size: 1rem; color: #fff; outline: none; }
     .sc-input:focus { border-color: #00E676; }
-    /* En el móvil, el botón de WhatsApp sube para no tapar la barra de abajo */
-    @media (max-width: 767px) { #wsBottomNav:not(.hidden) ~ #waFloat { bottom: calc(80px + env(safe-area-inset-bottom)); } }
 
     .match-tile { transition: transform .15s ease, border-color .15s ease; }
     .match-tile:hover { transform: translateY(-2px); border-color: rgba(0, 230, 118, 0.6); }
@@ -192,7 +181,7 @@
 
       <nav id="wsNavLinks" class="hidden items-center gap-1 text-sm font-semibold">
         <button type="button" data-ws="pasaporte" onclick="showWsTab('pasaporte')" class="ws-nav-btn px-3.5 py-2 rounded-xl">Mi Pasaporte</button>
-        <button type="button" data-ws="grupos" onclick="showWsTab('grupos')" class="ws-nav-btn px-3.5 py-2 rounded-xl">Grupos</button>
+        <button type="button" data-ws="grupos" onclick="showWsTab('grupos')" class="ws-nav-btn px-3.5 py-2 rounded-xl">Grupos<span class="groups-badge hidden ml-1.5 px-1.5 rounded-full bg-radarNeon text-[#050B14] text-[11px] font-extrabold"></span></button>
         <button type="button" data-ws="pedir" onclick="showWsTab('pedir')" class="ws-nav-btn px-3.5 py-2 rounded-xl">Pedir análisis</button>
         <button type="button" data-ws="cuenta" onclick="showWsTab('cuenta')" class="ws-nav-btn px-3.5 py-2 rounded-xl">Mi cuenta</button>
         <a href="/admin.html" class="wsAdminLink hidden px-3.5 py-2 rounded-xl border border-amber-400/40 text-amber-300 hover:bg-amber-400/10"><i class="fa-solid fa-screwdriver-wrench mr-1"></i>Panel admin</a>
@@ -303,27 +292,31 @@
       <div id="ws-tab-pasaporte" class="ws-tab space-y-6">
       <!-- PERFIL (estilo Instagram) -->
       <div class="bg-radarCard/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-        <div class="pitch-cover h-28 sm:h-40"></div>
+        <div id="wsCover" class="relative h-36 sm:h-52">
+          <button type="button" onclick="openCoverEditor()" class="absolute top-3 right-3 px-3.5 py-2.5 rounded-xl bg-[#050B14]/75 border border-white/25 text-white text-sm font-semibold"><i class="fa-solid fa-image mr-1.5"></i>Cambiar portada</button>
+        </div>
         <div class="px-5 sm:px-8 pb-6">
-          <div class="flex flex-col sm:flex-row sm:items-end gap-4 -mt-12 sm:-mt-16">
-            <div id="wsBadgeIcon" class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-[#050B14] border-4 border-radarCard ring-2 ring-radarNeon flex items-center justify-center flex-shrink-0 shadow-neon overflow-hidden">
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-5">
+            <div id="wsBadgeIcon" class="relative -mt-14 sm:-mt-16 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#050B14] border-4 border-radarCard ring-2 ring-radarNeon flex items-center justify-center flex-shrink-0 shadow-neon overflow-hidden">
               <img id="wsAvatarImg" src="" alt="Foto de perfil" class="hidden w-full h-full object-cover" />
               <div id="wsBadgeFallback" class="flex flex-col items-center justify-center">
                 <span id="wsBadgeLabel" class="hidden"></span>
                 <span id="wsBadgeValue" class="font-display-sport font-extrabold text-3xl sm:text-4xl text-radarNeon leading-none">R11</span>
               </div>
             </div>
-            <div class="flex-1 min-w-0 sm:pb-2">
+            <div class="flex-1 min-w-0 sm:pt-4">
               <div class="flex flex-wrap items-center gap-2 mb-1">
                 <span id="wsRoleTag" class="px-2.5 py-0.5 rounded-md bg-radarNeon/15 border border-radarNeon/30 text-radarNeon text-[11px] font-bold uppercase">Perfil Jugador</span>
                 <span id="wsAgeBadge" class="text-xs font-medium text-slate-400"></span>
               </div>
               <h1 id="wsTitleName" class="font-display-sport font-extrabold uppercase text-3xl sm:text-4xl text-white leading-tight truncate">Usuario Radar11</h1>
               <p id="wsSubtitleMeta" class="text-sm text-slate-400"></p>
+              <p id="wsLine" class="hidden text-[15px] font-semibold text-slate-200 mt-1"></p>
+              <p id="wsMotto" class="hidden text-[15px] italic text-radarNeon mt-1"></p>
             </div>
-            <div class="flex flex-wrap gap-2 sm:pb-2">
+            <div class="flex flex-wrap gap-2 sm:pt-5 sm:self-start">
               <button type="button" onclick="showWsTab('cuenta')" class="px-4 py-2.5 rounded-xl border border-slate-700 bg-[#050B14] hover:border-radarNeon/50 text-xs sm:text-sm font-semibold text-white"><i class="fa-solid fa-pen mr-1.5 text-radarNeon"></i>Editar perfil</button>
-              <button type="button" id="wsShareBtn" onclick="openShareBox()" class="px-4 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] text-xs sm:text-sm font-extrabold"><i class="fa-solid fa-share-nodes mr-1.5"></i>Dar acceso a mi familia o entrenador</button>
+              <button type="button" id="wsShareBtn" onclick="openShareMenu()" class="px-4 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] text-xs sm:text-sm font-extrabold"><i class="fa-solid fa-share-nodes mr-1.5"></i>Compartir</button>
             </div>
           </div>
           <div id="wsChips" class="flex flex-wrap gap-2 mt-4"></div>
@@ -400,11 +393,11 @@
               Jugadores que sigues
             </h2>
             <p class="text-sm text-slate-400">
-              Pide al jugador el código de su Pasaporte (lo ve en su cuenta) y escríbelo aquí para ver sus análisis.
+              Pide al jugador que te mande el enlace de su Pasaporte. Ábrelo o pégalo aquí para ver sus análisis.
             </p>
           </div>
           <form class="followPlayerForm flex gap-2.5">
-            <input type="text" required maxlength="12" placeholder="Código del jugador (ej. 4F7A21C9)" class="followCodeInput flex-1 uppercase w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="text" required maxlength="200" placeholder="Pega aquí el enlace" class="followCodeInput flex-1 w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs sm:text-sm whitespace-nowrap">
               Vincular
             </button>
@@ -483,11 +476,11 @@
               Jugadores que sigues
             </h2>
             <p class="text-sm text-slate-400">
-              Pide al jugador el código de su Pasaporte (lo ve en su cuenta) y escríbelo aquí para ver sus análisis.
+              Pide al jugador que te mande el enlace de su Pasaporte. Ábrelo o pégalo aquí para ver sus análisis.
             </p>
           </div>
           <form class="followPlayerForm flex gap-2.5">
-            <input type="text" required maxlength="12" placeholder="Código del jugador (ej. 4F7A21C9)" class="followCodeInput flex-1 uppercase w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+            <input type="text" required maxlength="200" placeholder="Pega aquí el enlace" class="followCodeInput flex-1 w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs sm:text-sm whitespace-nowrap">
               Vincular
             </button>
@@ -507,70 +500,65 @@
       </div>
       </div>
 
-      <!-- PESTAÑA: GRUPOS -->
-      <div id="ws-tab-grupos" class="ws-tab hidden space-y-6">
-      <!-- GRUPOS DE AMIGOS / COMPAÑEROS -->
-      <div class="grid lg:grid-cols-5 gap-6 items-start">
-        <div class="lg:col-span-2 bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
-          <div>
-            <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
-              Grupos de amigos y compañeros
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-400">
-              Crea un grupo privado para compartir estadísticas o destacados con compañeros de tu equipo o de otros clubes.
-            </p>
+      <!-- PESTAÑA: GRUPOS (como WhatsApp: lista → chat → información) -->
+      <div id="ws-tab-grupos" class="ws-tab hidden">
+        <div class="max-w-3xl mx-auto">
+
+          <!-- 1. Lista de grupos -->
+          <div id="gList" class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <h1 class="font-display-sport font-extrabold uppercase text-3xl sm:text-4xl text-white">Grupos</h1>
+              <button type="button" onclick="toggleGroupForm('create')" class="px-4 py-3 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm"><i class="fa-solid fa-plus mr-1.5"></i>Nuevo grupo</button>
+            </div>
+            <form id="createGroupForm" class="hidden bg-radarCard border border-slate-700 rounded-2xl p-4 gap-2.5">
+              <label for="groupNameInput" class="sr-only">Nombre del grupo</label>
+              <input type="text" id="groupNameInput" required maxlength="40" placeholder="Nombre del grupo" class="sc-input" />
+              <button type="submit" class="px-5 rounded-xl bg-radarNeon text-[#050B14] font-extrabold text-sm">Crear</button>
+            </form>
+            <div id="groupsListBox" class="bg-radarCard border border-slate-800 rounded-3xl overflow-hidden"></div>
+            <button type="button" onclick="toggleGroupForm('join')" class="text-sm font-semibold text-radarNeon py-2">¿Te han pasado un código? Únete a un grupo</button>
+            <form id="joinGroupForm" class="hidden bg-radarCard border border-slate-700 rounded-2xl p-4 gap-2.5">
+              <label for="joinGroupCodeInput" class="sr-only">Código del grupo</label>
+              <input type="text" id="joinGroupCodeInput" required maxlength="12" placeholder="Código del grupo" class="sc-input uppercase" />
+              <button type="submit" class="px-5 rounded-xl bg-radarNeon text-[#050B14] font-extrabold text-sm">Unirme</button>
+            </form>
           </div>
 
-          <form id="createGroupForm" class="flex flex-wrap gap-2.5">
-            <input type="text" id="groupNameInput" required placeholder="Ej. Colegas Juvenil o Torneo Norte" class="flex-1 min-w-[150px] bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs sm:text-sm whitespace-nowrap">
-              Crear grupo
-            </button>
-          </form>
-
-          <form id="joinGroupForm" class="flex flex-wrap gap-2.5">
-            <input type="text" id="joinGroupCodeInput" required maxlength="12" placeholder="¿Te han invitado? Código del grupo" class="flex-1 min-w-[150px] uppercase w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-radarCard hover:bg-slate-800 border border-radarNeon/40 text-radarNeon font-bold text-xs sm:text-sm whitespace-nowrap">
-              Unirme
-            </button>
-          </form>
-
-          <div id="groupsListBox" class="space-y-2.5">
-            <p class="text-xs text-slate-500">Cargando grupos...</p>
-          </div>
-
-          <form id="shareToGroupForm" class="hidden pt-3 border-t border-slate-800 space-y-3">
-            <p class="text-xs text-slate-400">
-              Código para invitar a este grupo: <span id="activeGroupCode" class="font-bold tracking-widest text-radarNeon"></span>
-              <button type="button" onclick="copyText(document.getElementById('activeGroupCode').textContent)" class="ml-1 underline hover:text-white">copiar</button>
-            </p>
-            <label for="groupShareTextInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400">
-              Compartir resumen o destacado en <span id="activeGroupLabel" class="text-radarNeon">el grupo</span>
-            </label>
-            <div class="flex gap-2.5">
-              <input type="text" id="groupShareTextInput" required placeholder="Ej. Jornada 4: 1 asistencia y 6 recuperaciones" class="flex-1 bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-radarCard hover:bg-slate-800 border border-radarNeon/40 text-radarNeon font-bold text-xs whitespace-nowrap">
-                Compartir
+          <!-- 2. Dentro de un grupo -->
+          <div id="gRoom" class="hidden g-room bg-radarCard border border-slate-800 rounded-3xl overflow-hidden flex-col">
+            <div class="flex items-center gap-2 px-2 sm:px-3 py-2.5 border-b border-slate-800">
+              <button type="button" onclick="closeGroup()" aria-label="Volver a los grupos" class="w-11 h-11 rounded-xl text-slate-200 hover:bg-[#12243C] flex-shrink-0"><i class="fa-solid fa-arrow-left"></i></button>
+              <button type="button" onclick="openGroupInfo()" class="flex items-center gap-3 min-w-0 flex-1 text-left rounded-xl px-1 py-1 hover:bg-[#12243C]">
+                <span id="gRoomIcon" class="g-icon"></span>
+                <span class="min-w-0"><span id="gRoomName" class="block font-bold text-white truncate"></span><span id="gRoomSub" class="block text-xs text-slate-400 truncate"></span></span>
               </button>
             </div>
-            <div id="groupSharesList" class="space-y-2"></div>
-          </form>
-        </div>
-
-        <div class="lg:col-span-3 space-y-6">
-        <div id="groupLeaderboardCard" class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">Comparativa del grupo</h2>
-              <p id="groupLeaderboardTitle" class="text-xs sm:text-sm text-slate-400">Elige o crea un grupo para comparar estadísticas.</p>
+            <div class="flex border-b border-slate-800" role="tablist">
+              <button type="button" role="tab" data-gtab="chat" onclick="setGroupTab('chat')" class="ptab-btn flex-1 py-3 text-sm font-bold border-b-2">Chat</button>
+              <button type="button" role="tab" data-gtab="stats" onclick="setGroupTab('stats')" class="ptab-btn flex-1 py-3 text-sm font-bold border-b-2">Comparativa</button>
             </div>
-            <select id="lbSeasonSelect" onchange="loadLeaderboard()" class="bg-[#050B14] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none"></select>
+            <div id="gChat" class="flex-1 min-h-0 flex flex-col">
+              <div id="gMessages" class="flex-1 min-h-0 overflow-y-auto px-3 sm:px-5 py-4 space-y-1.5 bg-[#070F1B]" aria-live="polite"></div>
+              <form id="groupChatForm" class="flex items-end gap-2 p-2.5 border-t border-slate-800">
+                <button type="button" onclick="pickMatchForChat()" id="gAttach" aria-label="Compartir un partido" class="w-12 h-12 rounded-full border border-slate-700 text-radarNeon flex-shrink-0"><i class="fa-solid fa-chart-simple"></i></button>
+                <label for="gInput" class="sr-only">Mensaje</label>
+                <textarea id="gInput" rows="1" maxlength="1000" placeholder="Mensaje" class="sc-input resize-none !rounded-3xl max-h-32"></textarea>
+                <button type="submit" aria-label="Enviar" class="w-12 h-12 rounded-full bg-radarNeon text-[#050B14] flex-shrink-0"><i class="fa-solid fa-paper-plane"></i></button>
+              </form>
+            </div>
+            <div id="gStats" class="hidden flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <p id="groupLeaderboardTitle" class="text-sm text-slate-300">Quién va mejor esta temporada</p>
+                <select id="lbSeasonSelect" aria-label="Temporada" onchange="loadLeaderboard()" class="bg-[#050B14] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none"></select>
+              </div>
+              <div id="groupLeaderboardBox" class="overflow-x-auto"></div>
+              <p class="text-xs text-slate-400">PJ partidos · Min minutos · Gol goles · Asis asistencias · Reg regates · Duel duelos ganados · Cab remates de cabeza · Rec recuperaciones · Pérd pérdidas</p>
+            </div>
           </div>
-          <div id="groupLeaderboardBox" class="overflow-x-auto"></div>
-          <p class="text-[11px] text-slate-500">PJ partidos · Min minutos · Gol goles · Asis asistencias · Reg regates · Duel duelos ganados · Cab remates de cabeza · Rec recuperaciones · Pérd pérdidas</p>
+
+          <!-- 3. Información del grupo -->
+          <div id="gInfo" class="hidden space-y-4"></div>
         </div>
-        </div>
-      </div>
       </div>
 
       <!-- PESTAÑA: PEDIR ANÁLISIS -->
@@ -624,34 +612,14 @@
       <!-- PESTAÑA: MI CUENTA -->
       <div id="ws-tab-cuenta" class="ws-tab hidden space-y-6">
         <div id="playerAccountBox" class="hidden space-y-6">
-        <div id="playerShareBox" class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
-                Comparte tu Pasaporte con tu familia o entrenador
-              </h2>
-              <p class="text-sm text-slate-400">
-                Dales este código. Con él podrán ver tus análisis desde su cuenta, sin poder cambiarlos. Puedes quitarles el acceso cuando quieras.
-              </p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="playerShareCode" class="font-display-sport font-extrabold text-3xl tracking-widest text-radarNeon bg-[#050B14] border border-radarNeon/40 rounded-xl px-4 py-2">--------</span>
-              <button type="button" onclick="copyText(document.getElementById('playerShareCode').textContent)" class="px-3 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white">
-                <i class="fa-regular fa-copy mr-1"></i>Copiar
-              </button>
-            </div>
-          </div>
-          <div id="playerFollowersList" class="space-y-2"></div>
-        </div>
-
         <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
               <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
-                Foto y datos personales editables
+                Tu perfil
               </h2>
               <p class="text-sm text-slate-400">
-                Añade o cambia tu foto de perfil y edita tus datos básicos de ficha cuando quieras. Las estadísticas, valoraciones, mapas y destacados los gestiona Radar11.
+                Tu foto y tus datos. Las estadísticas las pone Radar11.
               </p>
             </div>
             <span id="playerSavedMsg" class="hidden text-xs font-bold text-radarNeon">
@@ -660,29 +628,20 @@
           </div>
 
           <!-- FOTO DE PERFIL DEL JUGADOR -->
-          <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div class="w-16 h-16 rounded-2xl bg-radarCard border border-radarNeon/40 overflow-hidden flex items-center justify-center flex-shrink-0">
-                <img id="pAvatarPreview" src="" alt="Vista previa foto de perfil" class="hidden w-full h-full object-cover" />
-                <i id="pAvatarPlaceholderIcon" class="fa-solid fa-camera text-slate-400 text-xl"></i>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">Foto de perfil del jugador</p>
-                <p id="pAvatarStatusText" class="text-xs text-slate-400 mt-0.5">
-                  Aún no has subido ninguna foto. Selecciona una imagen (JPG, PNG o WebP).
-                </p>
-              </div>
+          <div class="flex flex-col items-center text-center mb-7">
+            <button type="button" onclick="document.getElementById('pAvatarFileInput').click()" aria-label="Cambiar foto de perfil" class="relative">
+              <span class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#050B14] ring-2 ring-radarNeon overflow-hidden flex items-center justify-center">
+                <img id="pAvatarPreview" src="" alt="Tu foto de perfil" class="hidden w-full h-full object-cover" />
+                <i id="pAvatarPlaceholderIcon" class="fa-solid fa-user text-slate-500 text-5xl"></i>
+              </span>
+              <span class="absolute bottom-1 right-1 w-11 h-11 rounded-full bg-radarNeon text-[#050B14] border-4 border-radarCard flex items-center justify-center"><i class="fa-solid fa-camera"></i></span>
+            </button>
+            <input type="file" id="pAvatarFileInput" accept="image/*" class="hidden" />
+            <div class="flex items-center gap-4 mt-3">
+              <button type="button" onclick="document.getElementById('pAvatarFileInput').click()" class="py-2 text-sm font-bold text-radarNeon"><span id="pAvatarBtnLabel">Subir foto</span></button>
+              <button type="button" id="pRemoveAvatarBtn" onclick="removePlayerAvatar()" class="hidden py-2 text-sm font-semibold text-slate-400 hover:text-red-300">Quitar foto</button>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2.5">
-              <input type="file" id="pAvatarFileInput" accept="image/*" class="hidden" />
-              <button type="button" onclick="document.getElementById('pAvatarFileInput').click()" class="px-4 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-xs transition-all">
-                <i class="fa-solid fa-upload mr-1.5"></i> <span id="pAvatarBtnLabel">Subir foto</span>
-              </button>
-              <button type="button" id="pRemoveAvatarBtn" onclick="removePlayerAvatar()" class="hidden px-3.5 py-2.5 rounded-xl border border-slate-700 hover:border-red-400/50 text-slate-300 hover:text-red-300 text-xs font-semibold transition-colors">
-                Quitar foto
-              </button>
-            </div>
+            <p id="pAvatarStatusText" class="sr-only"></p>
           </div>
 
           <form id="playerEditForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -714,6 +673,11 @@
           </form>
         </div>
         </div>
+        <button type="button" id="accessRow" onclick="openShareAccess()" class="w-full bg-radarCard border border-slate-800 hover:border-radarNeon/50 rounded-3xl p-5 sm:p-6 flex items-center gap-4 text-left">
+          <i class="fa-solid fa-user-group text-xl text-radarNeon"></i>
+          <span class="flex-1"><span class="block font-bold text-white">Quién puede ver mi Pasaporte</span><span class="block text-sm text-slate-400">Invita a tu familia o entrenador, o quítales el acceso.</span></span>
+          <i class="fa-solid fa-chevron-right text-slate-400"></i>
+        </button>
         <div id="installAppBox" class="bg-radarCard border border-radarNeon/30 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-radarNeon/15 border border-radarNeon/40 text-radarNeon flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-mobile-screen-button text-xl"></i></div>
@@ -747,7 +711,7 @@
   <nav id="wsBottomNav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#050B14]/95 backdrop-blur-md border-t border-slate-800 px-2" style="padding-bottom: env(safe-area-inset-bottom)">
     <div class="flex">
       <button type="button" data-ws="pasaporte" onclick="showWsTab('pasaporte')" class="ws-bottom-btn flex-1 flex flex-col items-center gap-1 py-2 text-[11px] font-semibold text-slate-400"><i class="fa-solid fa-id-card text-lg"></i><span>Pasaporte</span></button>
-      <button type="button" data-ws="grupos" onclick="showWsTab('grupos')" class="ws-bottom-btn flex-1 flex flex-col items-center gap-1 py-2 text-[11px] font-semibold text-slate-400"><i class="fa-solid fa-users text-lg"></i><span>Grupos</span></button>
+      <button type="button" data-ws="grupos" onclick="showWsTab('grupos')" class="ws-bottom-btn flex-1 flex flex-col items-center gap-1 py-2 text-[11px] font-semibold text-slate-400"><span class="relative"><i class="fa-solid fa-users text-lg"></i><span class="groups-badge hidden absolute -top-1 left-4 px-1.5 rounded-full bg-radarNeon text-[#050B14] text-[11px] font-extrabold"></span></span><span>Grupos</span></button>
       <button type="button" data-ws="pedir" onclick="showWsTab('pedir')" class="ws-bottom-btn flex-1 flex flex-col items-center gap-1 py-2 text-[11px] font-semibold text-slate-400"><i class="fa-solid fa-circle-plus text-lg"></i><span>Pedir</span></button>
       <button type="button" data-ws="cuenta" onclick="showWsTab('cuenta')" class="ws-bottom-btn flex-1 flex flex-col items-center gap-1 py-2 text-[11px] font-semibold text-slate-400"><i class="fa-solid fa-user-gear text-lg"></i><span>Cuenta</span></button>
     </div>
@@ -1386,6 +1350,17 @@
 
   <a id="waFloat" href="https://wa.me/34609550188?text=Hola%20equipo%20de%20Radar11,%20tengo%20una%20pregunta." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" class="fixed right-4 bottom-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-[#04120A] flex items-center justify-center text-3xl shadow-2xl"><i class="fa-brands fa-whatsapp"></i></a>
 
+  <!-- Ventana común: compartir, portada, avisos y confirmaciones -->
+  <div id="r11Dialog" class="hidden fixed inset-0 z-[59] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="r11DialogTitle">
+    <div class="w-full sm:max-w-md max-h-[90vh] overflow-y-auto bg-radarCard border border-slate-700 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 id="r11DialogTitle" class="font-display-sport font-extrabold uppercase text-2xl text-white"></h2>
+        <button type="button" onclick="closeDialog()" aria-label="Cerrar" class="w-11 h-11 rounded-xl border border-slate-700 text-slate-300 hover:text-white flex-shrink-0"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="r11DialogBody"></div>
+    </div>
+  </div>
+
   <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[calc(100%-2rem)] rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl" role="status" aria-live="polite"></div>
 
   <!-- =========================================================
@@ -1397,6 +1372,7 @@
         ✕
       </button>
 
+      <p id="inviteNotice" class="hidden mr-8 mb-4 rounded-xl bg-radarNeon/15 border border-radarNeon/40 px-4 py-3 text-sm font-semibold text-white"></p>
       <div class="flex gap-2 bg-[#050B14] p-1 rounded-xl border border-slate-800 mb-6">
         <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-radarNeon text-[#050B14]">
           Iniciar sesión
@@ -1619,8 +1595,8 @@
 
     // Quién está detrás de Radar11 (vacío = la sección no se muestra)
     const ABOUT_RADAR11 = {
-      name: '',
-      text: ''
+      name: 'Jaime',
+      text: 'Soy Jaime, jugador de Segunda Regional en Madrid. Sé de primera mano que en estas categorías hay mucho nivel, en toda España. Pero de nosotros solo se ve la clasificación y la tabla de goleadores. Con estadísticas de verdad se descubre a jugadores que podrían estar más arriba. Radar11 nace para darles esa visibilidad y las mismas oportunidades.'
     };
 
     function renderAbout(visible) {
@@ -1669,6 +1645,7 @@
       if (/User already registered/i.test(msg)) return 'Ya existe una cuenta con ese correo. Inicia sesión o recupera tu contraseña.';
       if (/Password should be at least/i.test(msg)) return 'La contraseña es demasiado corta (mínimo 8 caracteres).';
       if (/rate limit/i.test(msg)) return 'Demasiados intentos seguidos. Espera un minuto y vuelve a probar.';
+      if (/schema cache|does not exist/i.test(msg)) return 'Esta función todavía no está activada. Inténtalo más tarde.';
       if (/Failed to fetch|NetworkError/i.test(msg)) return 'No hay conexión. Comprueba tu internet y vuelve a intentarlo.';
       return msg || 'Algo ha fallado. Inténtalo de nuevo.';
     }
@@ -2121,6 +2098,8 @@
 
     async function logoutUser() {
       await sb.auth.signOut();
+      stopGroupLive();
+      groupView = 'list';
       activeState = emptyState();
       updateAuthUI();
       navigateToSection('inicio');
@@ -2129,9 +2108,9 @@
     async function deleteMyAccount() {
       const user = activeState.profile;
       if (!user) return;
-      const typed = window.prompt(`Vas a borrar tu cuenta y todos tus datos de Radar11 (análisis, grupos, foto). No se puede deshacer.\n\nEscribe BORRAR para confirmar:`);
-      if ((typed || '').trim().toUpperCase() !== 'BORRAR') return;
-      if (user.avatar_path) await sb.storage.from(AVATAR_BUCKET).remove([user.avatar_path]);
+      if (!(await askConfirm('Borrar mi cuenta', 'Se borrarán tu cuenta y todos tus datos: análisis, mensajes y fotos. No se puede deshacer.', 'Borrar todo'))) return;
+      const files = [user.avatar_path, user.cover_path].filter(Boolean);
+      if (files.length) await sb.storage.from(AVATAR_BUCKET).remove(files);
       const { error } = await sb.rpc('delete_my_account');
       if (error) return toast(friendlyError(error), 'error');
       await logoutUser();
@@ -2145,6 +2124,8 @@
       const mobileGuestBox = document.getElementById('mobileAuthGuestBox');
       const mobileUserBox = document.getElementById('mobileAuthUserBox');
 
+      document.getElementById('waFloat').classList.toggle('hidden', !!user);
+      document.getElementById('waFloat').classList.toggle('flex', !user);
       guestBtns.classList.toggle('hidden', !!user);
       userBtns.classList.toggle('hidden', !user);
       userBtns.classList.toggle('flex', !!user);
@@ -2232,21 +2213,10 @@
         activeState.seasonReels = reelsRes.error ? [] : (reelsRes.data || []);
       }
 
-      if (!activeState.groups.find((g) => g.id === activeState.selectedGroupId)) {
-        activeState.selectedGroupId = activeState.groups.length ? activeState.groups[0].id : null;
-      }
-      await loadGroupShares(activeState.selectedGroupId);
+      await loadGroupsOverview();
+      await loadCoverUrl(profile);
       await loadAvatarUrl(profile);
       updateAuthUI();
-    }
-
-    async function loadGroupShares(groupId) {
-      if (!groupId) {
-        activeState.groupShares = [];
-        return;
-      }
-      const { data } = await sb.from('group_shares').select('*').eq('group_id', groupId).order('created_at', { ascending: false }).limit(50);
-      activeState.groupShares = data || [];
     }
 
     // ---------- Pasaporte del jugador ----------
@@ -2380,6 +2350,7 @@
     function showWsTab(tab) {
       if (!activeState.profile) return openAuthModal('login');
       currentWsTab = tab;
+      if (groupView !== 'list') { stopGroupLive(); groupView = 'list'; activeState.selectedGroupId = null; }
       if (tab === 'pasaporte') { selectedMatchId = null; selectedSeasonIdx = null; }
       renderActiveRoleWorkspace();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2388,13 +2359,6 @@
     function goHome() {
       if (activeState.profile) showWsTab('pasaporte');
       else navigateToSection('inicio');
-    }
-
-    function openShareBox() {
-      currentWsTab = 'cuenta';
-      renderActiveRoleWorkspace();
-      const box = document.getElementById('playerShareBox');
-      if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
     }
 
     // ---------- Pasaporte del jugador: partidos y currículum ----------
@@ -2718,7 +2682,7 @@
         box.innerHTML = '';
         return;
       }
-      title.textContent = group.name;
+      title.textContent = 'Ordenado por nota media';
       box.innerHTML = '<p class="text-xs text-slate-500">Cargando comparativa...</p>';
       const { data, error } = await sb.rpc('group_leaderboard', { gid: group.id, season_filter: sel.value || null });
       if (group.id !== activeState.selectedGroupId) return;
@@ -2841,10 +2805,10 @@
         ...data, minor, format: 'ig_story', bg: 'night', photo: null, avatar: null, blob: null, url: '',
         // En menores, por defecto solo el nombre de pila: ni foto ni club
         name: minor ? 'first' : 'full',
-        show: { rating: true, visual: true, date: true, club: !minor, avatar: false },
+        show: { rating: true, visual: true, date: true, club: !minor, motto: !minor, avatar: data.kind === 'profile' && !minor },
         picked: best.map((s) => s.key)
       };
-      document.getElementById('shareCardTitle').textContent = data.kind === 'match' ? 'Comparte tu partido' : 'Comparte tu temporada';
+      document.getElementById('shareCardTitle').textContent = { match: 'Comparte tu partido', profile: 'Comparte tu Pasaporte' }[data.kind] || 'Comparte tu temporada';
       document.getElementById('scMatchFields').classList.toggle('hidden', data.kind !== 'match');
       document.getElementById('scRound').value = data.round;
       document.getElementById('scRival').value = data.rival;
@@ -2865,7 +2829,7 @@
       renderShareImage();
       if (data.player.avatarUrl) {
         const current = sc;
-        loadImage(data.player.avatarUrl).then((img) => { current.avatar = img; if (sc === current) renderShareControls(); }).catch(() => {});
+        loadImage(data.player.avatarUrl).then((img) => { current.avatar = img; if (sc === current) { renderShareControls(); if (current.show.avatar) renderShareImage(); } }).catch(() => {});
       }
     }
 
@@ -2912,6 +2876,7 @@
       if (sc.bars) toggles.push(['visual', 'Nota de cada partido']);
       if (sc.date) toggles.push(['date', 'Fecha']);
       if (sc.club) toggles.push(['club', 'Mi club']);
+      if (sc.motto) toggles.push(['motto', 'Mi frase']);
       if (sc.avatar) toggles.push(['avatar', 'Mi foto de perfil']);
       document.getElementById('scToggles').innerHTML = toggles.map(([k, label]) => shareChip(sc.show[k], label, `onclick="toggleShareField('${k}')"`)).join('');
       document.getElementById('scStats').innerHTML = sc.stats.map((s) =>
@@ -3146,8 +3111,29 @@
       return [{ text: best.a, size, next: true }, { text: best.b, size }];
     }
 
+    // Imagen del perfil: nombre en grande y, debajo, la frase del jugador
+    function drawProfileTitle(c, x, y, w, big) {
+      let cy = y + big * 0.36;
+      c.fillStyle = '#00E676';
+      fitText(c, 'PASAPORTE DEPORTIVO', x, cy, w, big * 0.46, sportFont);
+      cy += big * 0.1;
+      c.fillStyle = '#fff';
+      titleLines(c, (shareName() || 'Mi Pasaporte').toUpperCase(), w, big).forEach((t) => {
+        cy += t.size * 0.8;
+        fitText(c, t.text, x, cy, w, t.size, sportFont);
+        cy += t.next ? t.size * 0.14 : 0;
+      });
+      if (sc.motto && sc.show.motto) {
+        cy += 54;
+        c.fillStyle = '#CBD5E1';
+        fitText(c, `«${sc.motto}»`, x, cy, w, 36, textFont, 22);
+      }
+      return cy - y;
+    }
+
     // Título, rival y fecha. Devuelve la altura ocupada.
     function drawTitle(c, x, y, w, big) {
+      if (sc.kind === 'profile') return drawProfileTitle(c, x, y, w, big);
       const season = sc.kind === 'season';
       const round = season ? '' : document.getElementById('scRound').value.trim();
       const rival = season ? '' : document.getElementById('scRival').value.trim();
@@ -3196,8 +3182,9 @@
 
     // Jugador a la izquierda y nota a la derecha. Devuelve la altura ocupada (0 si no hay nada).
     function drawPlayer(c, x, y, w) {
-      const name = shareName();
-      const club = sc.show.club ? sc.club : '';
+      const profile = sc.kind === 'profile';
+      const name = profile ? [sc.position, sc.dorsal ? `#${sc.dorsal}` : ''].filter(Boolean).join(' ') : shareName();
+      const club = sc.show.club ? (profile ? [sc.club, sc.category].filter(Boolean).join(' · ') : sc.club) : '';
       const photo = sc.show.avatar && sc.avatar;
       if (!name && !club && !photo && !sc.show.rating) return 0;
       const H = 150;
@@ -3207,7 +3194,7 @@
         boxPath(c, x + w - 180, y, 180, H, 30);
         c.fillStyle = '#00E676'; c.fill();
         c.fillStyle = '#04120A'; c.textAlign = 'center';
-        c.font = textFont(26, 700); c.fillText(sc.kind === 'season' ? 'Nota media' : 'Nota', x + w - 90, y + 40);
+        c.font = textFont(26, 700); c.fillText(sc.kind !== 'match' ? 'Nota media' : 'Nota', x + w - 90, y + 40);
         c.font = sportFont(104); c.fillText(fmtNum(sc.rating), x + w - 90, y + 126);
         c.textAlign = 'left';
       }
@@ -3220,7 +3207,7 @@
       const tw = x + w - right - tx;
       if (name) {
         c.fillStyle = '#fff';
-        fitText(c, sc.name === 'user' ? name : name.toUpperCase(), tx, y + (club ? 72 : 96), tw, 72, sportFont, 38);
+        fitText(c, sc.name === 'user' && !profile ? name : name.toUpperCase(), tx, y + (club ? 72 : 96), tw, 72, sportFont, 38);
       }
       if (club) { c.fillStyle = '#00E676'; fitText(c, club, tx, y + (name ? 118 : 90), tw, 34, textFont, 22); }
       return H;
@@ -3302,7 +3289,7 @@
     }
 
     function shareFileName() {
-      const base = sc.kind === 'season' ? `temporada-${sc.season}` : ['radar11', document.getElementById('scRound').value, document.getElementById('scRival').value].join('-');
+      const base = sc.kind === 'profile' ? 'mi-pasaporte-radar11' : sc.kind === 'season' ? `temporada-${sc.season}` : ['radar11', document.getElementById('scRound').value, document.getElementById('scRival').value].join('-');
       const slug = base.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       return `${slug || 'radar11'}-${sc.format.replace('_', '-')}.png`;
     }
@@ -3447,7 +3434,7 @@
       const matches = activeState.matches || [];
       if (!matches.length) {
         box.innerHTML = `<div class="bg-[#050B14] border border-dashed border-slate-700 rounded-2xl p-6 text-center text-sm text-slate-400">
-          ${activeState.followed.length ? '0 partidos analizados por el momento.' : 'Vincula a un jugador con su código para ver aquí sus análisis.'}
+          ${activeState.followed.length ? '0 partidos analizados por el momento.' : 'Cuando abras el enlace de un jugador, verás aquí sus análisis.'}
         </div>`;
         return;
       }
@@ -3471,21 +3458,6 @@
       }).join('');
     }
 
-    document.querySelectorAll('.followPlayerForm').forEach((form) => {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const input = form.querySelector('.followCodeInput');
-        const code = input.value.trim().toUpperCase();
-        if (!code) return;
-        const { data, error } = await sb.rpc('link_to_player', { code });
-        if (error) return toast(friendlyError(error), 'error');
-        input.value = '';
-        toast(`Ahora sigues a ${data}`);
-        await syncSessionAndData();
-        renderActiveRoleWorkspace();
-      });
-    });
-
     async function unfollowPlayer(playerId) {
       const uid = activeState.profile && activeState.profile.id;
       const { error } = await sb.from('player_links').delete().eq('viewer_id', uid).eq('player_id', playerId);
@@ -3495,7 +3467,7 @@
     }
 
     async function removeFollower(viewerId) {
-      if (!window.confirm('¿Quitar el acceso a tu Pasaporte a esta persona?')) return;
+      if (!(await askConfirm('Quitar acceso', 'Esta persona dejará de ver tus partidos y estadísticas.', 'Quitar'))) return;
       const uid = activeState.profile && activeState.profile.id;
       const { error } = await sb.from('player_links').delete().eq('player_id', uid).eq('viewer_id', viewerId);
       if (error) return toast(friendlyError(error), 'error');
@@ -3507,64 +3479,649 @@
     function renderFollowers() {
       const box = document.getElementById('playerFollowersList');
       const roleName = { family: 'Familiar', coach: 'Entrenador', player: 'Jugador' };
-      document.getElementById('playerShareCode').textContent = (activeState.profile && activeState.profile.share_code) || '--------';
+      if (!box) return;
       box.innerHTML = activeState.followers.length
         ? activeState.followers.map((f) => `
-            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
+            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-sm">
               <span><span class="font-bold text-white">${esc(f.full_name)}</span> <span class="text-slate-400">· ${esc(roleName[f.role] || f.role)} · @${esc(f.username)}</span></span>
               <button type="button" onclick="removeFollower('${esc(f.viewer_id)}')" class="text-slate-400 hover:text-red-300 underline">Quitar acceso</button>
             </div>`).join('')
-        : '<p class="text-xs text-slate-500">Nadie sigue tu Pasaporte todavía.</p>';
+        : '<p class="text-sm text-slate-400">Nadie todavía. Solo lo ves tú.</p>';
     }
 
-    // ---------- grupos ----------
+    // ---------- ventana común ----------
 
-    function renderGroupsAndSharesUI() {
-      const groupsBox = document.getElementById('groupsListBox');
-      const shareForm = document.getElementById('shareToGroupForm');
-      const sharesList = document.getElementById('groupSharesList');
-      const activeGroupLabel = document.getElementById('activeGroupLabel');
+    let dialogOnClose = null;
 
-      if (!activeState.groups.length) {
-        groupsBox.innerHTML = '<p class="text-xs text-slate-500">Aún no estás en ningún grupo. Crea uno o únete con un código.</p>';
-        shareForm.classList.add('hidden');
-        loadLeaderboard();
+    function openDialog(title, html, onClose) {
+      if (dialogOnClose) { const f = dialogOnClose; dialogOnClose = null; f(); }
+      document.getElementById('r11DialogTitle').textContent = title;
+      document.getElementById('r11DialogBody').innerHTML = html;
+      document.getElementById('r11Dialog').classList.remove('hidden');
+      dialogOnClose = onClose || null;
+    }
+
+    function closeDialog() {
+      document.getElementById('r11Dialog').classList.add('hidden');
+      document.getElementById('r11DialogBody').innerHTML = '';
+      const f = dialogOnClose;
+      dialogOnClose = null;
+      if (f) f();
+    }
+
+    document.getElementById('r11Dialog').addEventListener('click', (e) => { if (e.target.id === 'r11Dialog') closeDialog(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('r11Dialog').classList.contains('hidden')) closeDialog();
+    });
+
+    // Pregunta sí/no. Devuelve una promesa con true o false.
+    function askConfirm(title, text, okLabel) {
+      return new Promise((resolve) => {
+        openDialog(title, `<p class="text-slate-300">${esc(text)}</p>
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <button type="button" id="dlgNo" class="py-3 rounded-xl border border-slate-600 text-white font-semibold">Cancelar</button>
+            <button type="button" id="dlgYes" class="py-3 rounded-xl bg-red-500 text-white font-extrabold">${esc(okLabel)}</button>
+          </div>`, () => resolve(false));
+        document.getElementById('dlgNo').onclick = closeDialog;
+        document.getElementById('dlgYes').onclick = () => { dialogOnClose = null; closeDialog(); resolve(true); };
+      });
+    }
+
+    // ---------- compartir un enlace: WhatsApp, correo, copiar o el menú del móvil ----------
+
+    let linkToShare = null;
+
+    function shareLinkButtons(link) {
+      linkToShare = link;
+      const full = `${link.text} ${link.url}`;
+      const cls = 'flex flex-col items-center gap-2 py-4 rounded-2xl bg-[#050B14] border border-slate-700 hover:border-radarNeon/60 text-white text-sm font-semibold';
+      const native = !!navigator.share;
+      return `<div class="grid ${native ? 'grid-cols-4' : 'grid-cols-3'} gap-2">
+        <a class="${cls}" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(full)}"><i class="fa-brands fa-whatsapp text-2xl text-[#25D366]"></i>WhatsApp</a>
+        <a class="${cls}" href="mailto:?subject=${encodeURIComponent(link.subject)}&body=${encodeURIComponent(full)}"><i class="fa-solid fa-envelope text-2xl text-radarNeon"></i>Correo</a>
+        <button type="button" class="${cls}" onclick="copyText(linkToShare.url)"><i class="fa-solid fa-link text-2xl text-radarNeon"></i>Copiar</button>
+        ${native ? `<button type="button" class="${cls}" onclick="shareLinkNative()"><i class="fa-solid fa-ellipsis text-2xl text-radarNeon"></i>Más</button>` : ''}
+      </div>`;
+    }
+
+    async function shareLinkNative() {
+      try {
+        await navigator.share({ title: linkToShare.subject, text: linkToShare.text, url: linkToShare.url });
+      } catch (err) {
+        if (!err || err.name !== 'AbortError') toast('No se pudo abrir el menú. Usa «Copiar».', 'error');
+      }
+    }
+
+    // ---------- compartir el Pasaporte ----------
+
+    function openShareMenu() {
+      const row = (fn, icon, title, text) => `<button type="button" onclick="${fn}" class="w-full flex items-center gap-4 text-left bg-[#050B14] border border-slate-700 hover:border-radarNeon/60 rounded-2xl p-4">
+        <span class="w-12 h-12 rounded-xl bg-radarNeon/15 text-radarNeon flex items-center justify-center text-xl flex-shrink-0"><i class="${icon}"></i></span>
+        <span><span class="block font-bold text-white">${title}</span><span class="block text-sm text-slate-400">${text}</span></span></button>`;
+      openDialog('Compartir', `<div class="space-y-3">
+        ${row('openShareProfile()', 'fa-solid fa-image', 'Publicar en mis redes', 'Una imagen de tu Pasaporte para Instagram, WhatsApp, X o Snapchat.')}
+        ${row('openShareAccess()', 'fa-solid fa-user-group', 'Con mi familia o entrenador', 'Un enlace para que vean tus partidos desde su cuenta.')}
+      </div>`);
+    }
+
+    function openShareProfile() {
+      const p = activeState.profile || {};
+      const all = activeState.matches || [];
+      const now = all.filter((m) => (m.season || '') === currentSeason());
+      const list = now.length ? now : all;
+      if (!list.length) return toast('Podrás publicarlo cuando tengas tu primer partido analizado.', 'error');
+      closeDialog();
+      const s = sumStats(list);
+      startShareCard({
+        kind: 'profile', round: '', rival: '', score: '', date: '', season: seasonLabel(list[list.length - 1].season),
+        club: p.club || '', category: p.category || '', position: p.position || '', dorsal: p.dorsal || '', motto: p.motto || '',
+        result: '', rating: s.ratingSum / list.length, heat: null,
+        bars: list.length > 1 ? list.slice(-12).map((m) => Number(m.rating || 0)) : null,
+        stats: shareStatsOf(s, list.length), player: sharePlayer(null)
+      });
+    }
+
+    async function openShareAccess() {
+      openDialog('Familia y entrenador', `
+        <p class="text-slate-300 text-sm mb-4">Quien abra este enlace y entre con su cuenta verá tus partidos y estadísticas, pero no podrá cambiar nada. Mándaselo solo a gente de confianza.</p>
+        <div id="accessShareBox"><p class="text-sm text-slate-400 py-6 text-center">Preparando el enlace…</p></div>
+        <h3 class="font-bold text-white mt-6 mb-2">Quién puede verte ahora</h3>
+        <div id="playerFollowersList" class="space-y-2"></div>`);
+      renderFollowers();
+      const { data, error } = await sb.rpc('create_player_invite');
+      const box = document.getElementById('accessShareBox');
+      if (!box) return;
+      if (error || !data) {
+        box.innerHTML = `<p class="text-sm text-red-300">${esc(friendlyError(error))}</p>`;
         return;
       }
+      box.innerHTML = shareLinkButtons({
+        url: `${siteUrl()}?ver=${encodeURIComponent(data)}`,
+        subject: 'Mi Pasaporte de Radar11',
+        text: 'Te invito a ver mis partidos y estadísticas en Radar11:'
+      }) + `<p class="text-xs text-slate-400 mt-3">El enlace caduca en 7 días y sirve para 5 personas como máximo. <button type="button" onclick="revokeInvites()" class="underline text-slate-200">Anular enlaces enviados</button></p>`;
+    }
 
-      groupsBox.innerHTML = activeState.groups.map((g) => {
-        const selected = g.id === activeState.selectedGroupId;
-        return `
-          <button type="button" onclick="selectGroup('${esc(g.id)}')" class="w-full text-left px-4 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
-            selected
-              ? 'bg-radarNeon/15 border-radarNeon/50 text-radarNeon'
-              : 'bg-[#050B14] border-slate-800 text-slate-300 hover:border-slate-700'
-          }">
-            <i class="fa-solid fa-users mr-2"></i>${esc(g.name)}
-          </button>
-        `;
-      }).join('');
+    async function revokeInvites() {
+      const { error } = await sb.rpc('revoke_player_invites');
+      if (error) return toast(friendlyError(error), 'error');
+      closeDialog();
+      toast('Hecho. Los enlaces que habías mandado ya no sirven.');
+    }
 
-      const activeGroup = activeState.groups.find((g) => g.id === activeState.selectedGroupId) || activeState.groups[0];
-      loadLeaderboard();
-      if (activeGroup) {
-        shareForm.classList.remove('hidden');
-        activeGroupLabel.textContent = activeGroup.name;
-        document.getElementById('activeGroupCode').textContent = activeGroup.invite_code || '';
+    // ---------- enlaces de invitación que llegan de fuera (?ver=… y ?grupo=…) ----------
+
+    const INVITE_KEY = 'r11_invite';
+
+    function readInviteFromUrl() {
+      const q = new URLSearchParams(window.location.search);
+      const inv = q.get('ver') ? { type: 'ver', code: q.get('ver') } : (q.get('grupo') ? { type: 'grupo', code: q.get('grupo') } : null);
+      if (!inv || !/^[A-Za-z0-9]{6,40}$/.test(inv.code)) return;
+      try { localStorage.setItem(INVITE_KEY, JSON.stringify({ ...inv, at: Date.now() })); } catch (e) { /* sin almacenamiento */ }
+      history.replaceState(null, '', siteUrl() + window.location.hash);
+    }
+
+    function pendingInvite() {
+      try {
+        const inv = JSON.parse(localStorage.getItem(INVITE_KEY) || 'null');
+        return inv && Date.now() - inv.at < 7 * 864e5 ? inv : null;
+      } catch (e) {
+        return null;
       }
-
-      sharesList.innerHTML = activeState.groupShares.length
-        ? activeState.groupShares.map((s) => `
-            <div class="bg-[#050B14] border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200">${esc(s.summary_text)}</div>
-          `).join('')
-        : '<p class="text-xs text-slate-500">Sin mensajes o estadísticas compartidas aún en este grupo.</p>';
     }
 
-    async function selectGroup(groupId) {
-      activeState.selectedGroupId = groupId;
-      await loadGroupShares(groupId);
-      renderGroupsAndSharesUI();
+    function clearInvite() { try { localStorage.removeItem(INVITE_KEY); } catch (e) { /* nada */ } }
+
+    function showInviteNotice() {
+      const inv = pendingInvite();
+      const box = document.getElementById('inviteNotice');
+      box.classList.toggle('hidden', !inv);
+      if (!inv) return;
+      box.textContent = inv.type === 'ver'
+        ? 'Te han invitado a ver un Pasaporte. Entra o crea una cuenta de familia o de entrenador.'
+        : 'Te han invitado a un grupo. Entra o crea tu cuenta para unirte.';
+      if (inv.type === 'ver') document.getElementById('regRole').value = 'family';
     }
+
+    // Se llama con la sesión iniciada: usa la invitación pendiente, si la hay
+    async function usePendingInvite() {
+      const inv = pendingInvite();
+      if (!inv || !activeState.profile) return;
+      clearInvite();
+      if (inv.type === 'grupo') await joinGroupWithCode(inv.code);
+      else await redeemInvite(inv.code);
+    }
+
+    // Familias y entrenadores: abrir el enlace o pegarlo aquí
+    document.querySelectorAll('.followPlayerForm').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = form.querySelector('.followCodeInput');
+        const text = input.value.trim();
+        const m = /[?&]ver=([A-Za-z0-9]+)/.exec(text) || /^([A-Za-z0-9]{16,40})$/.exec(text);
+        if (!m) return toast('Pega el enlace completo que te ha mandado el jugador.', 'error');
+        input.value = '';
+        await redeemInvite(m[1]);
+      });
+    });
+
+    async function redeemInvite(token) {
+      const { data, error } = await sb.rpc('redeem_player_invite', { t: token });
+      if (error) return toast(friendlyError(error), 'error');
+      await syncSessionAndData();
+      renderActiveRoleWorkspace();
+      toast(`Ya puedes ver los partidos de ${data}`);
+    }
+
+    // ---------- portada del Pasaporte ----------
+
+    const COVERS = {
+      night: ['Noche de radar', 'radial-gradient(circle at 82% 30%, rgba(0,230,118,0.42), transparent 42%), repeating-radial-gradient(circle at 82% 30%, transparent 0 34px, rgba(0,230,118,0.20) 34px 36px), linear-gradient(120deg, #07111F, #0B2A24)'],
+      lights: ['Focos del estadio', 'radial-gradient(ellipse at 12% -20%, rgba(255,255,255,0.55), transparent 34%), radial-gradient(ellipse at 50% -30%, rgba(255,255,255,0.45), transparent 34%), radial-gradient(ellipse at 88% -20%, rgba(255,255,255,0.55), transparent 34%), linear-gradient(180deg, #16324F 0%, #0A1B2E 62%, #0F5A34 62%, #0B3F25 100%)'],
+      grass: ['Césped', 'linear-gradient(180deg, rgba(5,11,20,0.05), rgba(5,11,20,0.55)), repeating-linear-gradient(100deg, #14713F 0 70px, #0F5F35 70px 140px)'],
+      club: ['Color de mi club', '']
+    };
+
+    function safeColor(c) { return /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#1D4ED8'; }
+
+    function coverCss(kind, color) {
+      if (kind === 'club') {
+        const c = safeColor(color);
+        const dark = `rgb(${[1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * 0.78)).join(',')})`;
+        return `linear-gradient(180deg, transparent 30%, rgba(5,11,20,0.6)), repeating-linear-gradient(115deg, ${c} 0 60px, ${dark} 60px 120px)`;
+      }
+      return (COVERS[kind] || COVERS.night)[1];
+    }
+
+    function renderCover(user) {
+      const el = document.getElementById('wsCover');
+      const photo = user.cover === 'photo' && activeState.coverUrl;
+      el.style.background = photo
+        ? `linear-gradient(180deg, transparent 45%, rgba(5,11,20,0.7)), url("${activeState.coverUrl}") center / cover no-repeat`
+        : coverCss(user.cover, user.cover_color);
+      const motto = document.getElementById('wsMotto');
+      motto.textContent = user.motto || '';
+      motto.classList.toggle('hidden', !user.motto);
+    }
+
+    async function loadCoverUrl(profile) {
+      activeState.coverUrl = '';
+      if (!profile || profile.cover !== 'photo' || !profile.cover_path) return;
+      const { data } = await sb.storage.from(AVATAR_BUCKET).createSignedUrl(profile.cover_path, 60 * 60 * 6);
+      activeState.coverUrl = (data && data.signedUrl) || '';
+    }
+
+    function openCoverEditor() {
+      const p = activeState.profile || {};
+      openDialog('Tu portada', `
+        <div class="grid grid-cols-2 gap-3">
+          ${Object.entries(COVERS).map(([k, [name]]) => `<button type="button" onclick="${k === 'club' ? "document.getElementById('coverColor').click()" : `saveCover({ cover: '${k}' })`}" class="text-left">
+            <span class="block h-20 rounded-xl border-2 ${(p.cover || 'night') === k ? 'border-radarNeon' : 'border-slate-700'}" style='background:${coverCss(k, p.cover_color)}'></span>
+            <span class="block text-sm text-slate-200 mt-1">${name}</span></button>`).join('')}
+        </div>
+        <label for="coverColor" class="flex items-center gap-3 mt-4 text-sm text-slate-200">Color de mi club <input type="color" id="coverColor" value="${safeColor(p.cover_color)}" onchange="saveCover({ cover: 'club', cover_color: this.value })" class="w-14 h-10 rounded-lg bg-transparent" /></label>
+        <button type="button" onclick="document.getElementById('coverFile').click()" class="w-full mt-4 py-3 rounded-xl border border-slate-600 text-white font-semibold"><i class="fa-solid fa-image mr-2 text-radarNeon"></i>Poner una foto mía</button>
+        <input type="file" id="coverFile" accept="image/*" class="hidden" onchange="uploadCover(this)" />
+        <form onsubmit="event.preventDefault(); saveCover({ motto: document.getElementById('mottoInput').value.trim() || null }, true)" class="mt-5">
+          <label for="mottoInput" class="block text-sm text-slate-200 mb-1">Tu frase (opcional)</label>
+          <div class="flex gap-2"><input id="mottoInput" maxlength="60" value="${esc(p.motto || '')}" placeholder="Ej. Trabajo, equipo y cabeza" class="sc-input" />
+          <button type="submit" class="px-4 rounded-xl bg-radarNeon text-[#050B14] font-extrabold">Guardar</button></div>
+        </form>`);
+    }
+
+    async function saveCover(fields, close) {
+      const user = activeState.profile;
+      const { data, error } = await sb.from('profiles').update(fields).eq('id', user.id).select().maybeSingle();
+      if (error || !data) return toast(friendlyError(error || 'No se pudo guardar la portada'), 'error');
+      activeState.profile = data;
+      renderCover(data);
+      if (close) closeDialog(); else openCoverEditor();
+      toast('Portada guardada');
+    }
+
+    async function uploadCover(input) {
+      const file = input.files && input.files[0];
+      const user = activeState.profile;
+      if (!file || !user) return;
+      try {
+        if (file.size > 15 * 1024 * 1024) throw new Error('La imagen pesa demasiado (máximo 15 MB).');
+        const blob = await resizeImageToBlob(file, 1600);
+        const path = `${user.id}/cover.jpg`;
+        const { error } = await sb.storage.from(AVATAR_BUCKET).upload(path, blob, { upsert: true, contentType: 'image/jpeg' });
+        if (error) throw error;
+        activeState.coverUrl = URL.createObjectURL(blob);
+        await saveCover({ cover: 'photo', cover_path: path }, true);
+      } catch (err) {
+        toast(friendlyError(err), 'error');
+      }
+    }
+
+    // ---------- grupos: lista, chat e información ----------
+
+    let groupView = 'list';   // list | room | info
+    let groupTab = 'chat';    // chat | stats
+    let groupPeople = [];
+    let groupChannel = null;
+    let groupPoll = null;
+
+    const groupById = (id) => activeState.groups.find((g) => g.id === id);
+    const currentGroup = () => groupById(activeState.selectedGroupId);
+
+    // Un color fijo para cada grupo y cada persona
+    function hueOf(text) {
+      let h = 0;
+      for (const ch of String(text || '')) h = (h * 31 + ch.codePointAt(0)) % 100003;
+      return (h * 137) % 360;
+    }
+
+    function chatTime(iso, short) {
+      const d = new Date(iso);
+      const today = new Date();
+      const days = Math.round((new Date(today.toDateString()) - new Date(d.toDateString())) / 864e5);
+      const time = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      if (!short) return time;
+      if (days <= 0) return time;
+      return days === 1 ? 'Ayer' : d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+    }
+
+    function chatDay(iso) {
+      const d = new Date(iso);
+      const days = Math.round((new Date(new Date().toDateString()) - new Date(d.toDateString())) / 864e5);
+      return days <= 0 ? 'Hoy' : (days === 1 ? 'Ayer' : d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
+    }
+
+    // Los mensajes de la versión anterior llevaban "@usuario: " delante
+    function messageText(text) { return String(text || '').replace(/^@[\w.\-]{3,30}: /, ''); }
+
+    async function loadGroupsOverview() {
+      const { data, error } = await sb.rpc('my_groups_overview');
+      activeState.groupsOverview = error ? [] : (data || []);
+      // El administrador puede ver todos los grupos en la base de datos: aquí solo los suyos
+      if (!error) activeState.groups = activeState.groups.filter((g) => activeState.groupsOverview.some((o) => o.group_id === g.id));
+      renderGroupBadges();
+    }
+
+    function overviewOf(id) { return (activeState.groupsOverview || []).find((o) => o.group_id === id) || {}; }
+
+    function renderGroupBadges() {
+      const total = (activeState.groupsOverview || []).reduce((n, o) => n + Number(o.unread || 0), 0);
+      document.querySelectorAll('.groups-badge').forEach((b) => {
+        b.textContent = total > 99 ? '99+' : String(total);
+        b.classList.toggle('hidden', !total);
+      });
+    }
+
+    function toggleGroupForm(which) {
+      const ids = { create: 'createGroupForm', join: 'joinGroupForm' };
+      Object.entries(ids).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        const open = k === which && el.classList.contains('hidden');
+        el.classList.toggle('hidden', !open);
+        el.classList.toggle('flex', open);
+        if (open) el.querySelector('input').focus();
+      });
+    }
+
+    function renderGroups() {
+      if (groupView !== 'list' && !currentGroup()) { groupView = 'list'; stopGroupLive(); }
+      document.getElementById('gList').classList.toggle('hidden', groupView !== 'list');
+      const room = document.getElementById('gRoom');
+      room.classList.toggle('hidden', groupView !== 'room');
+      room.classList.toggle('flex', groupView === 'room');
+      document.getElementById('gInfo').classList.toggle('hidden', groupView !== 'info');
+      if (groupView === 'list') renderGroupList();
+      if (groupView === 'room') renderGroupRoom();
+      if (groupView === 'info') renderGroupInfo();
+    }
+
+    function renderGroupList() {
+      const box = document.getElementById('groupsListBox');
+      if (!activeState.groups.length) {
+        box.innerHTML = `<div class="p-10 text-center"><i class="fa-solid fa-users text-3xl text-radarNeon"></i>
+          <p class="font-bold text-white mt-3">Aún no estás en ningún grupo</p>
+          <p class="text-sm text-slate-400 mt-1">Crea uno e invita a tus compañeros para hablar y comparar estadísticas.</p></div>`;
+        return;
+      }
+      const rows = activeState.groups.map((g) => ({ g, o: overviewOf(g.id) }))
+        .sort((a, b) => String(b.o.last_at || b.g.created_at || '').localeCompare(String(a.o.last_at || a.g.created_at || '')));
+      const me = (activeState.profile || {}).username;
+      box.innerHTML = rows.map(({ g, o }) => {
+        const unread = Number(o.unread || 0);
+        const last = o.last_text ? `${o.last_user === me ? 'Tú' : `@${o.last_user || 'alguien'}`}: ${messageText(o.last_text)}` : 'Todavía no hay mensajes';
+        return `<button type="button" onclick="openGroup('${esc(g.id)}')" class="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-[#12243C] border-b border-slate-800 last:border-0">
+          <span class="g-icon" style="background:hsl(${hueOf(g.id)} 45% 32%)">${esc(initialsOf(g.name))}</span>
+          <span class="flex-1 min-w-0"><span class="block font-bold text-white truncate">${esc(g.name)}</span><span class="block text-sm truncate ${unread ? 'text-slate-200' : 'text-slate-400'}">${esc(last)}</span></span>
+          <span class="flex flex-col items-end gap-1 flex-shrink-0"><span class="text-xs ${unread ? 'text-radarNeon' : 'text-slate-400'}">${o.last_at ? esc(chatTime(o.last_at, true)) : ''}</span>
+          ${unread ? `<span class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-radarNeon text-[#050B14] text-xs font-extrabold flex items-center justify-center">${unread}</span>` : ''}</span></button>`;
+      }).join('');
+    }
+
+    async function openGroup(id) {
+      activeState.selectedGroupId = id;
+      activeState.groupShares = [];
+      groupPeople = [];
+      groupView = 'room';
+      groupTab = 'chat';
+      document.getElementById('gInput').value = '';
+      document.getElementById('gMessages').innerHTML = '<p class="text-sm text-slate-400 text-center py-8">Cargando mensajes…</p>';
+      renderGroups();
+      window.scrollTo({ top: 0 });
+      startGroupLive(id);
+      const { data } = await sb.rpc('group_people', { gid: id });
+      if (activeState.selectedGroupId !== id) return;
+      groupPeople = data || [];
+      renderGroupHeader();
+      await refreshMessages(true);
+    }
+
+    function closeGroup() {
+      stopGroupLive();
+      groupView = 'list';
+      activeState.selectedGroupId = null;
+      renderGroups();
+      loadGroupsOverview().then(() => { if (groupView === 'list') renderGroupList(); });
+    }
+
+    function setGroupTab(tab) { groupTab = tab; renderGroupRoom(); if (tab === 'chat') renderMessages(true); }
+
+    function renderGroupHeader() {
+      const g = currentGroup();
+      if (!g) return;
+      const icon = document.getElementById('gRoomIcon');
+      icon.textContent = initialsOf(g.name);
+      icon.style.background = `hsl(${hueOf(g.id)} 45% 32%)`;
+      document.getElementById('gRoomName').textContent = g.name;
+      const n = groupPeople.length;
+      document.getElementById('gRoomSub').textContent = n ? `${n} ${n === 1 ? 'participante' : 'participantes'} · ver grupo` : 'Toca para ver el grupo';
+    }
+
+    function renderGroupRoom() {
+      renderGroupHeader();
+      document.querySelectorAll('[data-gtab]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.gtab === groupTab);
+        b.setAttribute('aria-selected', String(b.dataset.gtab === groupTab));
+      });
+      document.getElementById('gChat').classList.toggle('hidden', groupTab !== 'chat');
+      document.getElementById('gChat').classList.toggle('flex', groupTab === 'chat');
+      document.getElementById('gStats').classList.toggle('hidden', groupTab !== 'stats');
+      document.getElementById('gAttach').classList.toggle('hidden', (activeState.profile || {}).role !== 'player' || !activeState.matches.length);
+      if (groupTab === 'stats') loadLeaderboard();
+    }
+
+    // Mensajes al instante; si la conexión en directo falla, se comprueba cada 15 segundos
+    function startGroupLive(id) {
+      stopGroupLive();
+      try {
+        groupChannel = sb.channel(`grupo-${id}`)
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'group_shares', filter: `group_id=eq.${id}` }, () => refreshMessages())
+          .subscribe();
+      } catch (e) { groupChannel = null; }
+      groupPoll = setInterval(() => { if (!document.hidden) refreshMessages(); }, 15000);
+    }
+
+    function stopGroupLive() {
+      clearInterval(groupPoll);
+      groupPoll = null;
+      if (groupChannel) { try { sb.removeChannel(groupChannel); } catch (e) { /* ya cerrado */ } }
+      groupChannel = null;
+    }
+
+    async function refreshMessages(toBottom) {
+      const id = activeState.selectedGroupId;
+      if (!id || groupView === 'list') return;
+      const { data, error } = await sb.from('group_shares').select('*').eq('group_id', id).order('created_at', { ascending: false }).limit(200);
+      if (error || activeState.selectedGroupId !== id) return;
+      const next = (data || []).slice().reverse();
+      const same = next.length === activeState.groupShares.length && next.every((m, i) => m.id === activeState.groupShares[i].id);
+      if (same && !toBottom) return;
+      if (next.some((m) => m.user_id && !groupPeople.find((p) => p.user_id === m.user_id))) {
+        const res = await sb.rpc('group_people', { gid: id });
+        if (activeState.selectedGroupId !== id) return;
+        if (res.data) { groupPeople = res.data; renderGroupHeader(); }
+      }
+      activeState.groupShares = next;
+      renderMessages(toBottom);
+      const mine = overviewOf(id);
+      mine.unread = 0;
+      renderGroupBadges();
+      sb.rpc('mark_group_read', { gid: id }).then(() => {}, () => {});
+    }
+
+    function renderMessages(toBottom) {
+      const box = document.getElementById('gMessages');
+      const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+      const me = (activeState.profile || {}).id;
+      if (!activeState.groupShares.length) {
+        box.innerHTML = '<p class="text-sm text-slate-400 text-center py-8">Todavía no hay mensajes. ¡Escribe el primero!</p>';
+        return;
+      }
+      let day = '', author = '';
+      box.innerHTML = activeState.groupShares.map((m) => {
+        const own = m.user_id === me;
+        const who = groupPeople.find((p) => p.user_id === m.user_id);
+        const name = who ? `@${who.username}` : 'Ya no está en el grupo';
+        let head = '';
+        const d = chatDay(m.created_at);
+        if (d !== day) { day = d; author = ''; head = `<p class="text-center py-2"><span class="px-3 py-1 rounded-full bg-[#12243C] text-xs text-slate-300">${esc(d)}</span></p>`; }
+        const showName = !own && author !== m.user_id;
+        author = m.user_id;
+        return `${head}<div class="flex ${own ? 'justify-end' : 'justify-start'}">
+          <button type="button" onclick="openMessageMenu('${esc(m.id)}')" class="max-w-[82%] text-left px-3 py-2 rounded-2xl ${own ? 'bg-[#0B5A38] rounded-br-md' : 'bg-[#16263D] rounded-bl-md'}">
+            ${showName ? `<span class="block text-xs font-bold" style="color:hsl(${hueOf(m.user_id)} 75% 72%)">${esc(name)}</span>` : ''}
+            <span class="text-[15px] text-white whitespace-pre-wrap break-words">${esc(messageText(m.summary_text))}</span>
+            <span class="text-[11px] text-slate-300/80 float-right ml-3 mt-1.5">${esc(chatTime(m.created_at))}</span>
+          </button></div>`;
+      }).join('');
+      if (toBottom || nearBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendGroupMessage(text) {
+      const user = activeState.profile;
+      const id = activeState.selectedGroupId;
+      const clean = String(text || '').trim().slice(0, 1000);
+      if (!user || !id || !clean) return false;
+      const { error } = await sb.from('group_shares').insert({ group_id: id, user_id: user.id, summary_text: clean });
+      if (error) { toast(friendlyError(error), 'error'); return false; }
+      await refreshMessages(true);
+      return true;
+    }
+
+    function openMessageMenu(mid) {
+      const m = activeState.groupShares.find((x) => x.id === mid);
+      const g = currentGroup();
+      if (!m || !g) return;
+      const me = activeState.profile.id;
+      const btn = (fn, icon, text, red) => `<button type="button" onclick="${fn}" class="w-full text-left px-4 py-3.5 rounded-xl bg-[#050B14] border border-slate-700 font-semibold ${red ? 'text-red-300' : 'text-white'}"><i class="${icon} w-6"></i>${text}</button>`;
+      const canDelete = m.user_id === me || g.created_by === me;
+      openDialog('Mensaje', `<p class="text-slate-300 mb-4 whitespace-pre-wrap break-words line-clamp-4">${esc(messageText(m.summary_text))}</p><div class="space-y-2">
+        ${canDelete ? btn(`deleteMessage('${esc(mid)}')`, 'fa-solid fa-trash', 'Borrar para todos', true) : ''}
+        ${m.user_id !== me ? btn(`openReport('${esc(mid)}')`, 'fa-solid fa-flag', 'Denunciar a Radar11', true) : ''}
+        ${btn('closeDialog()', 'fa-solid fa-xmark', 'Cancelar')}</div>`);
+    }
+
+    async function deleteMessage(mid) {
+      closeDialog();
+      const { error } = await sb.from('group_shares').delete().eq('id', mid);
+      if (error) return toast(friendlyError(error), 'error');
+      await refreshMessages();
+      toast('Mensaje borrado');
+    }
+
+    function openReport(mid) {
+      openDialog('Denunciar mensaje', `<p class="text-sm text-slate-300 mb-4">El equipo de Radar11 recibirá este mensaje y lo revisará. Quien lo escribió no sabrá que has sido tú.</p><div class="space-y-2">
+        ${['Insultos o acoso', 'Contenido no apropiado', 'Alguien que no debería estar aquí', 'Otro motivo'].map((r) => `<button type="button" onclick="reportMessage('${esc(mid)}', '${r}')" class="w-full text-left px-4 py-3.5 rounded-xl bg-[#050B14] border border-slate-700 font-semibold text-white">${r}</button>`).join('')}</div>`);
+    }
+
+    async function reportMessage(mid, why) {
+      closeDialog();
+      const { error } = await sb.rpc('report_message', { mid, why });
+      if (error) return toast(friendlyError(error), 'error');
+      toast('Gracias. Lo revisaremos.');
+    }
+
+    function pickMatchForChat() {
+      openDialog('Compartir un partido', `<div class="space-y-2">${activeState.matches.slice(-8).reverse().map((m) => `
+        <button type="button" onclick="sendMatchToChat('${esc(m.id)}')" class="w-full flex items-center justify-between gap-3 text-left px-4 py-3 rounded-xl bg-[#050B14] border border-slate-700">
+          <span class="font-semibold text-white">${esc(m.label || 'Partido')} ${scoreText(m)}</span><span class="font-display-sport font-extrabold text-2xl text-radarNeon">${fmtNum(m.rating)}</span></button>`).join('')}</div>`);
+    }
+
+    async function sendMatchToChat(id) {
+      const m = activeState.matches.find((x) => x.id === id);
+      closeDialog();
+      if (!m) return;
+      const s = sumStats([m]);
+      const parts = [s.goals ? `${s.goals} ${s.goals === 1 ? 'gol' : 'goles'}` : '', s.assists ? `${s.assists} ${s.assists === 1 ? 'asistencia' : 'asistencias'}` : '', `${s.recoveries} recuperaciones`, s.distanceGames ? kmText(s.distance) : ''].filter(Boolean);
+      await sendGroupMessage(`⚽ ${[m.label || 'Partido', scoreText(m)].filter(Boolean).join(' · ')}\nNota ${fmtNum(m.rating)}\n${parts.join(' · ')}`);
+    }
+
+    function openGroupInfo() { groupView = 'info'; renderGroups(); window.scrollTo({ top: 0 }); }
+    function backToRoom() { groupView = 'room'; renderGroups(); renderMessages(true); }
+
+    function renderGroupInfo() {
+      const g = currentGroup();
+      const me = activeState.profile.id;
+      const owner = g.created_by === me;
+      document.getElementById('gInfo').innerHTML = `
+        <div class="bg-radarCard border border-slate-800 rounded-3xl p-5 sm:p-7">
+          <button type="button" onclick="backToRoom()" aria-label="Volver al grupo" class="w-11 h-11 rounded-xl text-slate-200 hover:bg-[#12243C]"><i class="fa-solid fa-arrow-left"></i></button>
+          <div class="text-center">
+            <span class="g-icon !w-24 !h-24 !text-4xl mx-auto" style="background:hsl(${hueOf(g.id)} 45% 32%)">${esc(initialsOf(g.name))}</span>
+            <h1 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-3 break-words">${esc(g.name)}</h1>
+            <p class="text-sm text-slate-400">${groupPeople.length} ${groupPeople.length === 1 ? 'participante' : 'participantes'}</p>
+          </div>
+          <div class="mt-6">
+            <h2 class="font-bold text-white mb-1">Invitar al grupo</h2>
+            <p class="text-sm text-slate-400 mb-3">Código: <span class="font-bold tracking-widest text-radarNeon">${esc(g.invite_code || '')}</span></p>
+            ${shareLinkButtons({ url: `${siteUrl()}?grupo=${encodeURIComponent(g.invite_code || '')}`, subject: `Únete a ${g.name} en Radar11`, text: `Únete a mi grupo «${g.name}» en Radar11:` })}
+          </div>
+        </div>
+        <div class="bg-radarCard border border-slate-800 rounded-3xl p-5 sm:p-7">
+          <h2 class="font-bold text-white mb-2">Participantes</h2>
+          ${groupPeople.map((p) => `<div class="flex items-center gap-3 py-2.5 border-b border-slate-800 last:border-0">
+            <span class="g-icon !w-10 !h-10 !text-base" style="background:hsl(${hueOf(p.user_id)} 45% 32%)">${esc(initialsOf(p.username))}</span>
+            <span class="flex-1 min-w-0 truncate text-white font-semibold">@${esc(p.username)}${p.user_id === me ? ' <span class="text-slate-400 font-normal">(tú)</span>' : ''}</span>
+            ${p.is_owner ? '<span class="text-xs text-radarNeon font-bold">Creó el grupo</span>' : (owner ? `<button type="button" onclick="kickMember('${esc(p.user_id)}')" class="text-sm text-red-300 px-2 py-2">Sacar</button>` : '')}</div>`).join('')}
+        </div>
+        <p class="text-sm text-slate-400 px-2">Solo la gente del grupo puede leer el chat. Toca un mensaje para borrarlo o denunciarlo. Radar11 solo ve los mensajes que alguien denuncia.</p>
+        <button type="button" onclick="leaveGroup()" class="w-full py-3.5 rounded-xl border border-red-500/40 text-red-300 font-semibold hover:bg-red-500/10"><i class="fa-solid fa-right-from-bracket mr-2"></i>Salir del grupo</button>`;
+    }
+
+    async function kickMember(uid) {
+      const p = groupPeople.find((x) => x.user_id === uid);
+      const g = currentGroup();
+      if (!p || !g || !(await askConfirm('Sacar del grupo', `@${p.username} dejará de ver el chat y el código del grupo cambiará.`, 'Sacar'))) return;
+      const { data, error } = await sb.rpc('remove_group_member', { gid: g.id, uid });
+      if (error) return toast(friendlyError(error), 'error');
+      g.invite_code = data;
+      groupPeople = groupPeople.filter((x) => x.user_id !== uid);
+      renderGroups();
+      toast(`@${p.username} ya no está en el grupo`);
+    }
+
+    async function leaveGroup() {
+      const g = currentGroup();
+      if (!g || !(await askConfirm('Salir del grupo', `Dejarás de ver el chat de «${g.name}».`, 'Salir'))) return;
+      const { error } = await sb.rpc('leave_group', { gid: g.id });
+      if (error) return toast(friendlyError(error), 'error');
+      activeState.groups = activeState.groups.filter((x) => x.id !== g.id);
+      closeGroup();
+      toast('Has salido del grupo');
+    }
+
+    async function joinGroupWithCode(code) {
+      const { data: gid, error } = await sb.rpc('join_group', { code: String(code).trim().toUpperCase() });
+      if (error) { toast(friendlyError(error), 'error'); return false; }
+      await syncSessionAndData();
+      currentWsTab = 'grupos';
+      renderActiveRoleWorkspace();
+      await openGroup(gid);
+      toast('Te has unido al grupo');
+      return true;
+    }
+
+    document.getElementById('groupChatForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('gInput');
+      const text = input.value;
+      if (!text.trim()) return;
+      input.value = '';
+      input.style.height = '';
+      if (!(await sendGroupMessage(text)) && !input.value) input.value = text;
+      input.focus();
+    });
+    document.getElementById('gInput').addEventListener('input', (e) => {
+      e.target.style.height = 'auto';
+      e.target.style.height = `${Math.min(128, e.target.scrollHeight + 2)}px`;
+    });
+    // En el ordenador, Intro envía y Mayúsculas + Intro salta de línea
+    document.getElementById('gInput').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing || window.matchMedia('(pointer: coarse)').matches) return;
+      e.preventDefault();
+      document.getElementById('groupChatForm').requestSubmit();
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && groupPoll) refreshMessages(); });
+
+
 
     // ---------- espacio privado según perfil ----------
 
@@ -3611,6 +4168,9 @@
       document.getElementById('wsBadgeValue').textContent = initialsOf(user.full_name);
       document.getElementById('playerAccountBox').classList.toggle('hidden', role !== 'player');
       document.getElementById('wsShareBtn').classList.toggle('hidden', role !== 'player');
+      document.getElementById('accessRow').classList.toggle('hidden', role !== 'player');
+
+      document.getElementById('wsLine').classList.toggle('hidden', role !== 'player');
 
       const playerPanel = document.getElementById('playerRolePanel');
       const coachPanel = document.getElementById('coachRolePanel');
@@ -3669,13 +4229,8 @@
         playerPanel.classList.remove('hidden');
         document.getElementById('wsRoleTag').textContent = 'Pasaporte Deportivo';
         document.getElementById('wsSubtitleMeta').textContent = handleTag;
-        renderChips([
-          user.dorsal ? `#${user.dorsal}` : '',
-          user.position || 'Posición por completar',
-          user.club || 'Club por completar',
-          user.category,
-          user.federation
-        ]);
+        renderChips([]);
+        document.getElementById('wsLine').textContent = [user.position, user.club, user.category, user.dorsal ? `Dorsal ${user.dorsal}` : ''].filter(Boolean).join(' · ') || 'Añade tu posición y tu club en «Editar perfil».';
 
         document.getElementById('pEditPosition').value = user.position || '';
         document.getElementById('pEditClub').value = user.club || '';
@@ -3725,8 +4280,10 @@
           }).join('')
         : '<p class="text-xs text-slate-500">Todavía no has añadido ningún enlace de partido.</p>';
 
-      renderGroupsAndSharesUI();
+      renderGroups();
+      renderCover(user);
       applyWsTab();
+      if (pendingInvite()) setTimeout(usePendingInvite, 0);
     }
 
     async function updateProfileFields(partialObj, msgId) {
@@ -3819,11 +4376,10 @@
       if (error || !data) return toast(friendlyError(error || 'No se pudo crear el grupo'), 'error');
 
       activeState.groups.unshift(data);
-      activeState.selectedGroupId = data.id;
-      activeState.groupShares = [];
-      document.getElementById('groupNameInput').value = '';
-      renderGroupsAndSharesUI();
-      toast(`Grupo creado. Invita a tus compañeros con el código ${data.invite_code || ''}`);
+      e.target.reset();
+      toggleGroupForm();
+      await openGroup(data.id);
+      toast('Grupo creado. Toca su nombre para invitar a tus compañeros.');
     });
 
     document.getElementById('joinGroupForm').addEventListener('submit', async (e) => {
@@ -3831,34 +4387,7 @@
       const input = document.getElementById('joinGroupCodeInput');
       const code = input.value.trim().toUpperCase();
       if (!code) return;
-      const { data: gid, error } = await sb.rpc('join_group', { code });
-      if (error) return toast(friendlyError(error), 'error');
-      input.value = '';
-      activeState.selectedGroupId = gid;
-      await syncSessionAndData();
-      renderGroupsAndSharesUI();
-      toast('Te has unido al grupo');
-    });
-
-    document.getElementById('shareToGroupForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const user = activeState.profile;
-      const groupId = activeState.selectedGroupId;
-      if (!user || !groupId) return;
-      const rawText = document.getElementById('groupShareTextInput').value.trim().slice(0, 500);
-      if (!rawText) return;
-
-      const summaryText = `@${user.username || user.full_name}: ${rawText}`;
-      const { data, error } = await sb
-        .from('group_shares')
-        .insert({ group_id: groupId, user_id: user.id, summary_text: summaryText })
-        .select()
-        .maybeSingle();
-      if (error || !data) return toast(friendlyError(error || 'No se pudo compartir'), 'error');
-
-      activeState.groupShares.unshift(data);
-      document.getElementById('groupShareTextInput').value = '';
-      renderGroupsAndSharesUI();
+      if (await joinGroupWithCode(code)) { e.target.reset(); toggleGroupForm(); }
     });
 
     // ---------- formulario de partido piloto ----------
@@ -3925,6 +4454,7 @@
     setupInstallApp();
 
     (async () => {
+      readInviteFromUrl();
       updateRegisterAgeFields();
       // Volver del enlace de confirmación con error (enlace caducado, etc.)
       const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
@@ -3939,8 +4469,13 @@
       }
       if (activeState.profile && document.getElementById('resetTabPanel').classList.contains('hidden')) {
         renderActiveRoleWorkspace();
+      } else if (!activeState.profile && pendingInvite()) {
+        openAuthModal('register');
+        showInviteNotice();
+        updateRegisterAgeFields();
       }
     })();
   </script>
 </body>
 </html>
+
