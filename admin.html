@@ -85,6 +85,10 @@
         <h2 id="matchFormTitle" class="text-lg font-extrabold text-white">Cargar análisis de un partido</h2>
         <button type="button" class="btn2" onclick="resetMatchForm()">Vaciar formulario</button>
       </div>
+      <div class="border border-slate-700 rounded-2xl p-4">
+        <label class="lbl" for="mPaste">Pegar desde «Analizar partido»</label>
+        <textarea id="mPaste" rows="1" class="inp" placeholder="Pega aquí lo copiado y se rellena todo menos el jugador"></textarea>
+      </div>
       <form id="matchForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <input type="hidden" id="mId" /><input type="hidden" id="mLinkId" />
         <div class="sm:col-span-2"><label class="lbl" for="mPlayer">Jugador *</label><select id="mPlayer" required class="inp"></select></div>
@@ -279,7 +283,7 @@
         return `<tr>
           <td class="whitespace-nowrap">${fmtDate(l.created_at)}</td>
           <td>${esc(nameOf(l.user_id))}<br><span class="text-slate-500">${esc((byId(l.user_id) || {}).email || '')}</span></td>
-          <td>${esc(l.player_id ? nameOf(l.player_id) : 'Sin indicar')}</td>
+          <td>${l.player_name ? `<b>${esc(l.player_name)}</b><br><span class="text-radarNeon font-bold">Dorsal ${esc(l.player_dorsal || '?')}</span> · ${esc(l.player_position || '')}${l.player_team ? `<br>${esc(l.player_team)}` : ''}${l.shirt_color ? `<br>Camiseta: ${esc(l.shirt_color)}` : ''}${l.player_id ? '' : '<br><span class="text-amber-300">No está vinculado a una cuenta</span>'}` : esc(l.player_id ? nameOf(l.player_id) : 'Sin indicar')}</td>
           <td><b>${esc(l.label)}</b><br>${href ? `<a class="text-radarNeon underline break-all" target="_blank" rel="noopener noreferrer" href="${esc(href)}">${esc(l.url)}</a>` : esc(l.url)}</td>
           <td><select class="inp !w-auto !py-1" onchange="updateLink('${l.id}', { status: this.value })">${LINK_STATUSES.map((s) => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
           <td><input class="inp !py-1" value="${esc(l.admin_note || '')}" placeholder="Opcional" onchange="updateLink('${l.id}', { admin_note: this.value })" /></td>
@@ -313,6 +317,7 @@
       const pid = l.player_id || ((byId(l.user_id) || {}).role === 'player' ? l.user_id : '');
       $('mPlayer').value = pid || '';
       prefillClub();
+      if (l.player_team) $('mClub').value = l.player_team;
       if (l.status === 'Pendiente de análisis') updateLink(linkId, { status: 'En análisis' });
       showTab('cargar');
     }
@@ -351,6 +356,23 @@
       $('matchFormTitle').textContent = 'Cargar análisis de un partido';
       $('matchSubmit').textContent = 'Guardar análisis';
     }
+
+    // Rellena el formulario con lo copiado en la página «Analizar partido»
+    $('mPaste').addEventListener('input', () => {
+      const text = $('mPaste').value.trim();
+      if (!text) return;
+      let d = null;
+      try { d = JSON.parse(text); } catch {}
+      if (!d || d.radar11 !== 1) return toast('Eso no es un análisis copiado de «Analizar partido»', true);
+      [['mLabel', 'label'], ['mDate', 'date'], ['mSeason', 'season'], ['mClub', 'club'], ['mGoalsFor', 'gf'], ['mGoalsAgainst', 'ga'], ['mResult', 'result'],
+        ['mDistance', 'distance'], ['mRating', 'rating'], ['mMinutes', 'minutes'], ['mGoals', 'goals'], ['mAssists', 'assists'], ['mPasses', 'passes'],
+        ['mDribbles', 'dribbles'], ['mDuels', 'duels'], ['mHeaders', 'headers'], ['mRecoveries', 'recoveries'], ['mLosses', 'losses'], ['mNote', 'note'], ['mHeat', 'heatText']]
+        .forEach(([el, k]) => { if (d[k] !== null && d[k] !== undefined && d[k] !== '') $(el).value = d[k]; });
+      if (Array.isArray(d.heat)) setHeat(d.heat);
+      if (Array.isArray(d.highlights)) $('mHighlights').value = d.highlights.join('\n');
+      $('mPaste').value = '';
+      toast($('mPlayer').value ? 'Análisis pegado. Revísalo y guarda' : 'Análisis pegado. Elige el jugador, revísalo y guarda');
+    });
 
     function editMatch(id) {
       const m = state.matches.find((x) => x.id === id);
