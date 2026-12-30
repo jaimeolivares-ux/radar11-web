@@ -126,6 +126,11 @@
     .ptab-btn { color: #8FA1B7; border-color: transparent; }
     .ptab-btn.is-active { color: #fff; border-color: #00E676; }
 
+    .sc-input { width: 100%; background: #050B14; border: 1px solid #334155; border-radius: .75rem; padding: .7rem .9rem; font-size: 1rem; color: #fff; outline: none; }
+    .sc-input:focus { border-color: #00E676; }
+    /* En el móvil, el botón de WhatsApp sube para no tapar la barra de abajo */
+    @media (max-width: 767px) { #wsBottomNav:not(.hidden) ~ #waFloat { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+
     .match-tile { transition: transform .15s ease, border-color .15s ease; }
     .match-tile:hover { transform: translateY(-2px); border-color: rgba(0, 230, 118, 0.6); }
 
@@ -181,8 +186,8 @@
         <button type="button" data-nav="como-funciona" onclick="navigateToSection('como-funciona')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Cómo funciona</button>
         <button type="button" data-nav="pasaporte" onclick="navigateToSection('pasaporte')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Pasaporte Deportivo</button>
         <button type="button" data-nav="precios" onclick="navigateToSection('precios')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Precios</button>
-        <button type="button" data-nav="ecosistema" onclick="navigateToSection('ecosistema')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Clubes</button>
-        <button type="button" data-nav="piloto" onclick="navigateToSection('piloto')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Partido Piloto</button>
+        <button type="button" data-nav="ecosistema" onclick="navigateToSection('ecosistema')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Para quién es</button>
+        <button type="button" data-nav="piloto" onclick="navigateToSection('piloto')" class="nav-tab py-1.5 border-b-2 border-transparent hover:text-radarNeon transition-colors">Piloto para clubes</button>
       </nav>
 
       <nav id="wsNavLinks" class="hidden items-center gap-1 text-sm font-semibold">
@@ -234,8 +239,8 @@
       <button type="button" onclick="navigateToSection('como-funciona'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Cómo funciona</button>
       <button type="button" onclick="navigateToSection('pasaporte'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Pasaporte Deportivo</button>
       <button type="button" onclick="navigateToSection('precios'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Precios</button>
-      <button type="button" onclick="navigateToSection('ecosistema'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Clubes</button>
-      <button type="button" onclick="navigateToSection('piloto'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Partido Piloto</button>
+      <button type="button" onclick="navigateToSection('ecosistema'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Para quién es</button>
+      <button type="button" onclick="navigateToSection('piloto'); mobileMenu.classList.add('hidden')" class="block w-full text-left text-base font-medium text-slate-200 hover:text-radarNeon">Piloto para clubes</button>
       </div>
 
       <div id="mobileAuthGuestBox" class="pt-3 border-t border-slate-800 flex gap-3">
@@ -318,7 +323,7 @@
             </div>
             <div class="flex flex-wrap gap-2 sm:pb-2">
               <button type="button" onclick="showWsTab('cuenta')" class="px-4 py-2.5 rounded-xl border border-slate-700 bg-[#050B14] hover:border-radarNeon/50 text-xs sm:text-sm font-semibold text-white"><i class="fa-solid fa-pen mr-1.5 text-radarNeon"></i>Editar perfil</button>
-              <button type="button" id="wsShareBtn" onclick="openShareBox()" class="px-4 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] text-xs sm:text-sm font-extrabold"><i class="fa-solid fa-share-nodes mr-1.5"></i>Compartir pasaporte</button>
+              <button type="button" id="wsShareBtn" onclick="openShareBox()" class="px-4 py-2.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] text-xs sm:text-sm font-extrabold"><i class="fa-solid fa-share-nodes mr-1.5"></i>Dar acceso a mi familia o entrenador</button>
             </div>
           </div>
           <div id="wsChips" class="flex flex-wrap gap-2 mt-4"></div>
@@ -365,7 +370,7 @@
                 Configura los datos de tu equipo para ubicar las grabaciones y análisis del club.
               </p>
             </div>
-            <span id="coachSavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos de equipo guardados en Supabase</span>
+            <span id="coachSavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos de equipo guardados</span>
           </div>
 
           <form id="coachEditForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -424,7 +429,7 @@
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Partidos revisados</p>
             <p id="fStatMatches" class="font-display-sport font-extrabold text-3xl text-radarNeon mt-1">0</p>
-            <p class="text-xs text-slate-400 mt-1">Vista de solo lectura</p>
+            <p class="text-xs text-slate-400 mt-1">Partidos analizados</p>
           </div>
           <div class="bg-radarCard border border-slate-800 rounded-2xl p-5">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Clips / highlights</p>
@@ -448,7 +453,7 @@
                 Información básica del futbolista vinculada a tu seguimiento familiar.
               </p>
             </div>
-            <span id="familySavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos guardados en Supabase</span>
+            <span id="familySavedMsg" class="hidden text-xs font-bold text-radarNeon">✓ Datos guardados</span>
           </div>
 
           <form id="familyEditForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -494,7 +499,7 @@
           <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white mb-2">
             Resumen de partidos del jugador
           </h2>
-          <p class="text-sm text-slate-400 mb-4">Solo lectura. Todo empieza a cero hasta que Radar11 cargue un partido analizado.</p>
+          <p class="text-sm text-slate-400 mb-4">Aquí verás cada partido en cuanto esté analizado.</p>
           <div id="familyMatchesList" class="space-y-3">
             0 partidos analizados por el momento.
           </div>
@@ -504,7 +509,7 @@
 
       <!-- PESTAÑA: GRUPOS -->
       <div id="ws-tab-grupos" class="ws-tab hidden space-y-6">
-      <!-- GRUPOS DE AMIGOS / COMPAÑEROS Y MURO PÚBLICO -->
+      <!-- GRUPOS DE AMIGOS / COMPAÑEROS -->
       <div class="grid lg:grid-cols-5 gap-6 items-start">
         <div class="lg:col-span-2 bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
           <div>
@@ -563,25 +568,6 @@
           </div>
           <div id="groupLeaderboardBox" class="overflow-x-auto"></div>
           <p class="text-[11px] text-slate-500">PJ partidos · Min minutos · Gol goles · Asis asistencias · Reg regates · Duel duelos ganados · Cab remates de cabeza · Rec recuperaciones · Pérd pérdidas</p>
-        </div>
-        <div class="bg-radarCard border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="font-display-sport font-extrabold uppercase text-2xl text-white">
-                Foro / Muro público de partidos
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-400">
-                Solo aparecen aquí los partidos que cada usuario marca voluntariamente como públicos.
-              </p>
-            </div>
-            <button type="button" onclick="loadPublicFeed()" class="px-3 py-1.5 rounded-lg bg-[#050B14] border border-slate-700 text-xs text-slate-300 hover:text-white">
-              Actualizar
-            </button>
-          </div>
-
-          <div id="publicFeedBox" class="space-y-3">
-            <p class="text-xs text-slate-500">Cargando publicaciones públicas...</p>
-          </div>
         </div>
         </div>
       </div>
@@ -645,7 +631,7 @@
                 Comparte tu Pasaporte con tu familia o entrenador
               </h2>
               <p class="text-sm text-slate-400">
-                Dales este código. Con él podrán ver tus análisis desde su cuenta (solo lectura). Puedes quitarles el acceso cuando quieras.
+                Dales este código. Con él podrán ver tus análisis desde su cuenta, sin poder cambiarlos. Puedes quitarles el acceso cuando quieras.
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -791,7 +777,7 @@
             </h1>
 
             <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-9">
-              Compartes las grabaciones de tus partidos y las convertimos en <strong class="text-white font-semibold">valoraciones por jornada, estadísticas, mapa de calor y jugadas destacadas</strong> dentro de un Pasaporte Deportivo privado o compartido a elección del usuario.
+              Compartes las grabaciones de tus partidos y las convertimos en <strong class="text-white font-semibold">valoraciones por jornada, estadísticas, mapa de calor y jugadas destacadas</strong> en tu Pasaporte Deportivo. Es privado, y tú decides con quién lo compartes.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4">
@@ -850,9 +836,9 @@
 
               <div class="mt-6 space-y-3.5">
                 <div class="bg-[#050B14] border border-slate-800 rounded-xl p-4">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-radarNeon">Flujo del producto</span>
-                  <p class="text-base font-bold text-white mt-0.5">Grabación → Análisis → Valoración y Highlights</p>
-                  <p class="text-xs text-slate-400 mt-0.5">Espacio privado, grupos con amigos y publicación opcional</p>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-radarNeon">Así de fácil</span>
+                  <p class="text-base font-bold text-white mt-0.5">Tu vídeo → Tu nota y estadísticas → Tus mejores jugadas</p>
+                  <p class="text-xs text-slate-400 mt-0.5">En privado, con tus amigos o en tus redes. Tú decides.</p>
                 </div>
               </div>
             </div>
@@ -881,7 +867,7 @@
               2. Análisis y valoraciones
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Se analiza el encuentro para asignar valoraciones por partido, estadísticas clave y arquetipo según posición y rendimiento.
+              Analizamos tu partido y te damos una nota, tus estadísticas, tu mapa de calor y tu estilo de juego.
             </p>
           </div>
 
@@ -890,10 +876,10 @@
               <i class="fa-solid fa-clapperboard"></i>
             </div>
             <h2 class="font-display-sport font-bold uppercase text-2xl text-white mb-2">
-              3. Highlights y visibilidad a tu elección
+              3. Tus jugadas, donde tú quieras
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Mantén tus datos en privado, compártelos en grupos con compañeros o publícalos en el muro si tú lo decides.
+              Guárdalas en privado, compáralas con tus amigos en un grupo o súbelas a tus redes con una imagen lista para publicar.
             </p>
           </div>
         </div>
@@ -943,6 +929,15 @@
       </div>
     </section>
 
+    <!-- QUIÉN ESTÁ DETRÁS: se rellena en ABOUT_RADAR11 y no se ve mientras esté vacío -->
+    <section id="aboutSection" class="hidden pb-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-display-sport font-extrabold uppercase text-3xl sm:text-4xl text-white">Quién está detrás de Radar11</h2>
+        <p id="aboutText" class="text-lg text-slate-200 leading-relaxed mt-4"></p>
+        <p id="aboutName" class="font-bold text-radarNeon mt-3"></p>
+      </div>
+    </section>
+
     <!-- PESTAÑA 2: CÓMO FUNCIONA -->
     <section id="section-como-funciona" class="page-section hidden pt-32 pb-24 lg:pt-40 radar-grid-bg min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -968,7 +963,7 @@
             </div>
             <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">Envías el enlace del partido</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Entras en tu espacio (Jugador, Entrenador o Familiar) y añades el enlace de la grabación junto con los datos básicos del encuentro.
+              Entras en tu cuenta y pegas el enlace de la grabación. Vale YouTube, Veo o Google Drive.
             </p>
           </div>
 
@@ -979,9 +974,9 @@
               </div>
               <span class="font-display-sport font-extrabold text-4xl text-slate-700">02</span>
             </div>
-            <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">Análisis y carga de datos</h3>
+            <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">Analizamos tu partido</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Se procesan y revisan el partido, las estadísticas según posición, la valoración del encuentro, el mapa de calor y las jugadas clave.
+              Sacamos tu nota, tus estadísticas, tu mapa de calor y tus mejores jugadas. Te avisamos por correo cuando esté listo.
             </p>
           </div>
 
@@ -992,9 +987,9 @@
               </div>
               <span class="font-display-sport font-extrabold text-4xl text-slate-700">03</span>
             </div>
-            <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">Jornada y Temporada en tu Pasaporte</h3>
+            <h3 class="font-display-sport font-bold uppercase text-2xl text-white mb-3">Lo ves todo en tu Pasaporte</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Consultas los resultados por jornada y el acumulado de temporada en solo lectura, junto con el arquetipo y tus grupos o publicaciones voluntarias.
+              Cada partido y toda la temporada en un mismo sitio. Compárate con tus amigos y comparte tus números en tus redes.
             </p>
           </div>
         </div>
@@ -1012,7 +1007,7 @@
             Tu ficha de partidos, valoraciones y destacados
           </h2>
           <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
-            Cada cuenta nueva empieza a cero hasta que se analiza y carga un partido. Dentro de tu Pasaporte tendrás vistas por jornada y de temporada con <strong class="text-white">Valoración</strong>, <strong class="text-white">Estadísticas</strong>, <strong class="text-white">Mapa de calor</strong> y <strong class="text-white">Destacados del partido</strong>.
+            Se va llenando con cada partido que analizamos. Verás, partido a partido y de toda la temporada, tu <strong class="text-white">Valoración</strong>, <strong class="text-white">Estadísticas</strong>, <strong class="text-white">Mapa de calor</strong> y <strong class="text-white">Destacados del partido</strong>.
           </p>
           <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
             <button type="button" onclick="openAuthModal('register')" class="px-7 py-3.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm transition-all">
@@ -1036,7 +1031,7 @@
         </div>
 
         <div class="rounded-2xl px-6 py-5 bg-[#0E2A1D] border border-radarNeon/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p class="text-lg font-bold text-[#5CF5A4]"><i class="fa-solid fa-gift mr-2"></i>Tu primer partido analizado es gratis.</p>
+          <p class="text-lg font-bold text-[#5CF5A4]"><i class="fa-solid fa-gift mr-2"></i>Jugadores y familias: vuestro primer partido es gratis.</p>
           <button type="button" onclick="openAuthModal('register')" class="px-6 py-3 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm">Probar gratis</button>
         </div>
 
@@ -1078,7 +1073,7 @@
           </div>
         </div>
 
-        <p class="text-center text-sm text-slate-400">¿Club o escuela? Precio por equipo a medida. <button type="button" onclick="navigateToSection('piloto')" class="text-radarNeon font-bold underline">Empieza con un partido piloto gratis</button>.</p>
+        <p class="text-center text-sm text-slate-400">¿Club o escuela? Precio a medida para cada equipo. <button type="button" onclick="navigateToSection('piloto')" class="text-radarNeon font-bold underline">Empieza con un partido piloto gratis</button>.</p>
 
         <!-- PREGUNTAS FRECUENTES -->
         <div class="space-y-4 pt-4">
@@ -1124,7 +1119,7 @@
             Jugadores, familias y clubes/entrenadores
           </h2>
           <p class="text-slate-300 text-lg mt-3">
-            Cada rol cuenta con su espacio adaptado y respetando la privacidad de los datos individuales.
+            Cada uno ve lo que necesita, y los datos del jugador siguen siendo privados.
           </p>
         </div>
 
@@ -1137,7 +1132,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Perfil Entrenador</span>
               <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Clubes y Entrenadores</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Gestiona los datos de tu equipo, envía enlaces de partidos y consulta los informes y análisis del equipo con ahorro de tiempo en revisión.
+                Envía los partidos de tu equipo y consulta los análisis de tus jugadores sin pasar horas revisando vídeo.
               </p>
             </div>
             <div class="mt-8 pt-5 border-t border-slate-800">
@@ -1153,7 +1148,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Perfil Jugador</span>
               <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Pasaporte del Jugador</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Revisa tus valoraciones, estadísticas, mapa de calor, arquetipo y destacados por jornada y temporada, y decide si compartir en grupos o en el muro público.
+                Mira tu nota, tus estadísticas, tu mapa de calor y tus jugadas de cada partido. Compárate con tus amigos y comparte tus números en tus redes.
               </p>
             </div>
             <div class="mt-8 pt-5 border-t border-slate-800">
@@ -1169,7 +1164,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-radarNeon">Perfil Familiar</span>
               <h3 class="font-display-sport font-extrabold uppercase text-3xl text-white mt-1 mb-4">Familias y Seguimiento</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Sigue los partidos analizados y clips destacados del jugador con control de privacidad sobre los datos individuales.
+                Sigue los partidos y las mejores jugadas de tu hijo o hija, y pide análisis en su nombre.
               </p>
             </div>
             <div class="mt-8 pt-5 border-t border-slate-800">
@@ -1187,14 +1182,15 @@
           <div class="lg:col-span-6 space-y-6">
             <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
               <i class="fa-solid fa-star"></i>
-              <span>Fase inicial · Partido piloto</span>
+              <span>Solo para clubes y escuelas</span>
             </span>
             <h2 class="font-display-sport font-extrabold uppercase text-4xl sm:text-5xl text-white leading-tight">
-              Prueba Radar11 con un partido piloto
+              Analizamos gratis un partido de tu equipo
             </h2>
             <p class="text-slate-300 text-lg leading-relaxed">
-              Si quieres ver cómo trabajamos en esta etapa inicial, envíanos tus datos y coordinamos un partido piloto para revisar el proceso contigo.
+              El partido piloto es para que tu club vea cómo trabajamos antes de decidir nada. Déjanos tus datos y lo organizamos contigo.
             </p>
+            <p class="text-sm text-slate-300 bg-radarCard border border-slate-800 rounded-2xl p-4">¿Eres jugador o familia? No necesitas un piloto: <button type="button" onclick="openAuthModal('register')" class="text-radarNeon font-bold underline">crea tu Pasaporte</button> y tu primer partido es gratis.</p>
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
               <a href="https://wa.me/34609550188?text=Hola%20equipo%20de%20Radar11,%20me%20gustar%C3%ADa%20consultar%20por%20el%20partido%20piloto." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-[#050B14] font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all">
                 <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -1209,7 +1205,7 @@
                 Solicitar partido piloto
               </h3>
               <p class="text-sm text-slate-400 mb-6">
-                Completa los datos para coordinar la prueba inicial.
+                Te llamamos o te escribimos para organizarlo.
               </p>
 
               <form id="pilotForm" action="https://formspree.io/f/xnpdkgjg" method="POST" class="space-y-4">
@@ -1220,16 +1216,16 @@
 
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="clubName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Club o Equipo</label>
-                    <input type="text" id="clubName" name="clubName" placeholder="Ej. AD Unión" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none" />
+                    <label for="clubName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Club o escuela *</label>
+                    <input type="text" id="clubName" name="clubName" required placeholder="Ej. AD Unión" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none" />
                   </div>
                   <div>
-                    <label for="ageStatus" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Condición de edad *</label>
-                    <select id="ageStatus" name="condicion_edad" required onchange="updateLegalCopy()" class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    <label for="ageStatus" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Tu cargo *</label>
+                    <select id="ageStatus" name="cargo" required class="w-full bg-[#050B14] border border-slate-700 focus:border-radarNeon rounded-xl px-4 py-3 text-sm text-white outline-none">
                       <option value="">Selecciona opción...</option>
-                      <option value="Jugador/a mayor de edad (18+)">Jugador/a mayor de edad (18+)</option>
-                      <option value="Menor de edad (solicita padre/madre/tutor)">Menor de edad (solicita padre/madre/tutor)</option>
-                      <option value="Club / Coordinación / Cuerpo Técnico">Club / Coordinación / Cuerpo Técnico</option>
+                      <option value="Coordinación o dirección deportiva">Coordinación o dirección deportiva</option>
+                      <option value="Entrenador/a o cuerpo técnico">Entrenador/a o cuerpo técnico</option>
+                      <option value="Directiva u otro cargo">Directiva u otro cargo</option>
                     </select>
                   </div>
                 </div>
@@ -1301,8 +1297,8 @@
           <button type="button" onclick="navigateToSection('como-funciona')" class="hover:text-radarNeon transition-colors">Cómo funciona</button>
           <button type="button" onclick="navigateToSection('pasaporte')" class="hover:text-radarNeon transition-colors">Pasaporte Deportivo</button>
           <button type="button" onclick="navigateToSection('precios')" class="hover:text-radarNeon transition-colors">Precios</button>
-          <button type="button" onclick="navigateToSection('ecosistema')" class="hover:text-radarNeon transition-colors">Clubes</button>
-          <button type="button" onclick="navigateToSection('piloto')" class="hover:text-radarNeon transition-colors">Partido Piloto</button>
+          <button type="button" onclick="navigateToSection('ecosistema')" class="hover:text-radarNeon transition-colors">Para quién es</button>
+          <button type="button" onclick="navigateToSection('piloto')" class="hover:text-radarNeon transition-colors">Piloto para clubes</button>
           <a href="mailto:radar11club@gmail.com" class="hover:text-radarNeon transition-colors">radar11club@gmail.com</a>
           <a href="/privacidad.html" class="hover:text-radarNeon transition-colors">Privacidad y aviso legal</a>
         </div>
@@ -1314,6 +1310,81 @@
       </div>
     </div>
   </footer>
+
+  <!-- =========================================================
+       COMPARTIR EN REDES: imagen con las estadísticas
+       ========================================================= -->
+  <div id="shareCardModal" class="hidden fixed inset-0 z-[58] bg-black/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="shareCardTitle">
+    <div class="min-h-full flex items-start lg:items-center justify-center p-3 sm:p-6">
+      <div class="w-full max-w-5xl bg-radarCard border border-slate-700 rounded-3xl p-5 sm:p-7 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 mb-5">
+          <div>
+            <h2 id="shareCardTitle" class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white leading-tight">Comparte tu partido</h2>
+            <p class="text-sm text-slate-400">Elige la red y te preparamos la imagen a su medida.</p>
+          </div>
+          <button type="button" onclick="closeShareCard()" aria-label="Cerrar" class="w-11 h-11 rounded-xl border border-slate-700 text-slate-300 hover:text-white flex-shrink-0"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div id="scFormats" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-5" role="group" aria-label="Red social"></div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div>
+            <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-3 flex items-center justify-center min-h-[260px]">
+              <img id="scPreview" alt="Vista previa de la imagen que vas a compartir" class="max-h-[56vh] lg:max-h-[62vh] w-auto max-w-full rounded-lg" />
+            </div>
+            <p id="scSize" class="text-xs text-slate-400 text-center mt-2"></p>
+          </div>
+
+          <div class="space-y-5">
+            <div class="grid grid-cols-2 gap-3" id="scMatchFields">
+              <div><label for="scRound" class="block text-xs font-semibold text-slate-300 mb-1">Jornada</label><input id="scRound" maxlength="24" class="sc-input" placeholder="Jornada 10" /></div>
+              <div><label for="scScore" class="block text-xs font-semibold text-slate-300 mb-1">Marcador (tu equipo primero)</label><input id="scScore" maxlength="8" class="sc-input" placeholder="2-1" /></div>
+              <div class="col-span-2"><label for="scRival" class="block text-xs font-semibold text-slate-300 mb-1">Rival</label><input id="scRival" maxlength="40" class="sc-input" placeholder="Nombre del rival" /></div>
+            </div>
+
+            <div>
+              <p class="text-xs font-semibold text-slate-300 mb-2">Qué se ve en la imagen</p>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <select id="scName" aria-label="Nombre" class="sc-input">
+                  <option value="first">Solo mi nombre de pila</option>
+                  <option value="full">Nombre y apellidos</option>
+                  <option value="user">Mi @usuario</option>
+                  <option value="none">Sin nombre</option>
+                </select>
+                <select id="scBg" aria-label="Fondo" class="sc-input">
+                  <option value="night">Fondo azul noche</option>
+                  <option value="grass">Fondo césped</option>
+                  <option value="photo">Una foto mía de fondo</option>
+                </select>
+              </div>
+              <input type="file" id="scPhotoInput" accept="image/*" class="hidden" />
+              <div id="scToggles" class="flex flex-wrap gap-2 mt-3"></div>
+            </div>
+
+            <div>
+              <p class="text-xs font-semibold text-slate-300 mb-2">Estadísticas <span class="text-slate-500 font-normal">(hasta 6)</span></p>
+              <div id="scStats" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <label id="scMinorBox" class="hidden items-start gap-3 bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-sm text-amber-100 cursor-pointer">
+              <input type="checkbox" id="scMinorOk" class="mt-1 w-5 h-5 flex-shrink-0" /><span id="scMinorText"></span>
+            </label>
+
+            <div class="space-y-2.5">
+              <button type="button" id="scShareBtn" onclick="shareCardNow()" class="w-full py-3.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] disabled:opacity-40 text-[#050B14] font-extrabold text-base">Compartir</button>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="scSaveBtn" onclick="saveCardImage()" class="py-3 rounded-xl border border-slate-600 hover:border-radarNeon/60 disabled:opacity-40 text-white font-semibold text-sm"><i class="fa-solid fa-download mr-1.5 text-radarNeon"></i>Guardar imagen</button>
+                <button type="button" id="scCopyBtn" onclick="copyCardImage()" class="py-3 rounded-xl border border-slate-600 hover:border-radarNeon/60 disabled:opacity-40 text-white font-semibold text-sm"><i class="fa-regular fa-copy mr-1.5 text-radarNeon"></i>Copiar imagen</button>
+              </div>
+              <p id="scHint" class="text-sm text-slate-400"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a id="waFloat" href="https://wa.me/34609550188?text=Hola%20equipo%20de%20Radar11,%20tengo%20una%20pregunta." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" class="fixed right-4 bottom-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-[#04120A] flex items-center justify-center text-3xl shadow-2xl"><i class="fa-brands fa-whatsapp"></i></a>
 
   <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[calc(100%-2rem)] rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl" role="status" aria-live="polite"></div>
 
@@ -1523,7 +1594,6 @@
       groups: [],
       selectedGroupId: null,
       groupShares: [],
-      publicFeed: [],
       followed: [],
       followers: [],
       avatarUrl: '',
@@ -1546,6 +1616,18 @@
       youtube: '',
       x: ''
     };
+
+    // Quién está detrás de Radar11 (vacío = la sección no se muestra)
+    const ABOUT_RADAR11 = {
+      name: '',
+      text: ''
+    };
+
+    function renderAbout(visible) {
+      document.getElementById('aboutName').textContent = ABOUT_RADAR11.name;
+      document.getElementById('aboutText').textContent = ABOUT_RADAR11.text;
+      document.getElementById('aboutSection').classList.toggle('hidden', !visible || !ABOUT_RADAR11.text);
+    }
 
     // ---------- utilidades ----------
 
@@ -1764,6 +1846,7 @@
       document.getElementById('siteFooter').classList.remove('hidden');
       document.getElementById('publicSiteContent').classList.remove('hidden');
       document.getElementById('inicioExtra').classList.toggle('hidden', sectionName !== 'inicio');
+      renderAbout(sectionName === 'inicio');
       setNavMode(false);
 
       document.querySelectorAll('.page-section').forEach((sec) => {
@@ -2038,9 +2121,7 @@
 
     async function logoutUser() {
       await sb.auth.signOut();
-      const feed = activeState.publicFeed;
       activeState = emptyState();
-      activeState.publicFeed = feed;
       updateAuthUI();
       navigateToSection('inicio');
     }
@@ -2089,11 +2170,8 @@
       activeState.session = session;
 
       if (!session || !session.user) {
-        const feed = activeState.publicFeed;
         activeState = emptyState();
-        activeState.publicFeed = feed;
         updateAuthUI();
-        await loadPublicFeed();
         return;
       }
 
@@ -2159,7 +2237,6 @@
       }
       await loadGroupShares(activeState.selectedGroupId);
       await loadAvatarUrl(profile);
-      await loadPublicFeed();
       updateAuthUI();
     }
 
@@ -2170,34 +2247,6 @@
       }
       const { data } = await sb.from('group_shares').select('*').eq('group_id', groupId).order('created_at', { ascending: false }).limit(50);
       activeState.groupShares = data || [];
-    }
-
-    async function loadPublicFeed() {
-      const { data } = await sb
-        .from('matches')
-        .select('id, label, season, rating, note, goals, assists, created_at')
-        .eq('is_public', true)
-        .order('created_at', { ascending: false })
-        .limit(12);
-
-      activeState.publicFeed = data || [];
-      const box = document.getElementById('publicFeedBox');
-      if (!box) return;
-
-      if (!activeState.publicFeed.length) {
-        box.innerHTML = '<p class="text-xs text-slate-500">Todavía no hay partidos marcados como públicos en el muro.</p>';
-        return;
-      }
-
-      box.innerHTML = activeState.publicFeed.map((m) => `
-        <div class="bg-[#050B14] border border-slate-800 rounded-2xl p-4 space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-radarNeon">${esc(m.label || 'Partido')} · ${esc(m.season || '26/27')}</span>
-            <span class="px-2 py-0.5 rounded bg-radarNeon/15 text-radarNeon text-xs font-extrabold">Nota ${Number(m.rating || 0).toFixed(1)}</span>
-          </div>
-          <p class="text-xs text-slate-300">${esc(m.note || `Goles: ${m.goals || 0} · Asistencias: ${m.assists || 0}`)}</p>
-        </div>
-      `).join('');
     }
 
     // ---------- Pasaporte del jugador ----------
@@ -2242,23 +2291,13 @@
       }
 
       const phrases = [
-        `Arquetipo asignado: ${archetype} a partir de los ${matches.length} partido(s) analizados y tu posición (${position || 'sin especificar'}).`,
+        `Estilo de juego: ${archetype} a partir de los ${matches.length} partido(s) analizados y tu posición (${position || 'sin especificar'}).`,
         `Acumulas ${totals.recoveries} recuperaciones, ${totals.duelsWon} duelos ganados y ${totals.headers} remates de cabeza en ${totals.minutes}' analizados.`,
         `En balón registras ${totals.passes} pases, ${totals.dribbles} regates, ${totals.goals} gol(es) y ${totals.assists} asistencia(s), con ${totals.losses} pérdidas.`,
         'Lectura sujeta a los datos cargados por Radar11 tras la revisión del encuentro.'
       ];
 
       return { archetype, phrases };
-    }
-
-    async function toggleMatchPublic(matchId, makePublic) {
-      const { error } = await sb.rpc('set_match_public', { mid: matchId, make_public: makePublic });
-      if (error) return toast(friendlyError(error), 'error');
-      const m = activeState.matches.find((x) => x.id === matchId);
-      if (m) m.is_public = makePublic;
-      renderPlayerAnalysisContent();
-      loadPublicFeed();
-      toast(makePublic ? 'Partido publicado en el muro' : 'Partido retirado del muro');
     }
 
     // ---------- utilidades del Pasaporte ----------
@@ -2438,7 +2477,7 @@
         <button type="button" onclick="openMatch('${esc(m.id)}')" class="match-tile aspect-square text-left bg-[#050B14] border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
           <span class="flex items-center justify-between gap-1 text-[11px] text-slate-400">${esc(date || seasonLabel(m.season))}${RESULT_BADGE[m.result] ? `<span class="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-extrabold ${RESULT_BADGE[m.result][1]}">${esc(m.result)}</span>` : ''}</span>
           <span class="font-display-sport font-extrabold text-4xl sm:text-5xl text-radarNeon leading-none">${fmtNum(m.rating)}</span>
-          <span class="text-xs sm:text-sm font-semibold text-white line-clamp-2">${esc(m.label || 'Partido')}</span>
+          <span class="text-xs sm:text-sm font-semibold text-white line-clamp-2">${esc(m.label || 'Partido')}${scoreText(m) ? ` · ${scoreText(m)}` : ''}</span>
         </button>`;
     }
 
@@ -2467,7 +2506,7 @@
             <div class="flex items-center gap-3 min-w-0">
               <button type="button" onclick="closeMatch()" class="px-3 py-2 rounded-xl border border-slate-700 bg-[#050B14] text-xs font-semibold text-white flex-shrink-0">← Volver</button>
               <div class="min-w-0">
-                <h3 class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white leading-tight">${esc(m.label || 'Partido')}</h3>
+                <h3 class="font-display-sport font-extrabold uppercase text-2xl sm:text-3xl text-white leading-tight">${esc(m.label || 'Partido')}${scoreText(m) ? ` <span class="text-radarNeon whitespace-nowrap">${scoreText(m)}</span>` : ''}</h3>
                 <p class="text-xs text-slate-400">${RESULT_BADGE[m.result] ? `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-extrabold mr-1.5 ${RESULT_BADGE[m.result][1]}">${RESULT_BADGE[m.result][0]}</span>` : ''}${esc(meta)}</p>
               </div>
             </div>
@@ -2476,6 +2515,7 @@
               <span class="font-display-sport font-extrabold text-3xl leading-none">${fmtNum(m.rating)}</span>
             </div>
           </div>
+          <button type="button" onclick="openShareMatch('${esc(m.id)}')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm"><i class="fa-solid fa-share-nodes mr-2"></i>Compartir en mis redes</button>
           ${m.note ? `<p class="text-sm text-slate-200 bg-[#050B14] border border-slate-800 rounded-2xl p-4">${esc(m.note)}</p>` : ''}
           ${statsGrid([
             ['Minutos', `${s.minutes}'`], ['Distancia (aprox.)', s.distanceGames ? kmText(s.distance) : '—'], ['Goles', s.goals], ['Asistencias', s.assists], ['Pases', s.passes],
@@ -2501,10 +2541,6 @@
               ${video ? `<a href="${esc(video)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-radarNeon/15 border border-radarNeon/40 text-radarNeon text-xs font-bold"><i class="fa-solid fa-video"></i> Ver vídeo del análisis</a>` : ''}
             </div>
           </div>
-          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-            <input type="checkbox" ${m.is_public ? 'checked' : ''} onchange="toggleMatchPublic('${esc(m.id)}', this.checked)" class="w-4 h-4 rounded border-slate-700 bg-[#050B14] text-radarNeon" />
-            Mostrar este partido en el muro público (sin tu nombre)
-          </label>
         </div>`;
     }
 
@@ -2549,6 +2585,7 @@
               <p class="text-sm font-bold text-white mt-2">Vídeo de highlights de la temporada</p>
               <p class="text-xs text-slate-400 mt-1">Radar11 lo prepara con las mejores jugadas de los partidos analizados de esta temporada.</p>
             </div>`}
+          <button type="button" onclick="openShareSeason(${selectedSeasonIdx})" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-radarNeon hover:bg-[#19ff8c] text-[#050B14] font-extrabold text-sm"><i class="fa-solid fa-share-nodes mr-2"></i>Compartir mi temporada</button>
           ${statsGrid(seasonStats(entry.matches), 'lg:grid-cols-6')}
           ${arch ? `
             <div class="bg-[#050B14] border border-radarNeon/30 rounded-2xl p-5">
@@ -2706,6 +2743,653 @@
         </table>`;
     }
 
+    // =====================================================================
+    // Compartir en redes: dibuja la imagen en el propio móvil u ordenador.
+    // Nada se sube a Radar11: la imagen solo sale de aquí si el usuario la comparte.
+    // =====================================================================
+
+    // hint = qué hacer en el móvil · web = página que se abre en el ordenador
+    const SHARE_FORMATS = {
+      ig_story: { net: 'Instagram', label: 'Historia', icon: 'fa-instagram', w: 1080, h: 1920, safeTop: 250, safeBottom: 280, hint: 'Se abrirá el menú de tu móvil: elige Instagram y después Historia.', web: 'https://www.instagram.com/' },
+      ig_post: { net: 'Instagram', label: 'Publicación', icon: 'fa-instagram', w: 1080, h: 1350, safeTop: 56, safeBottom: 56, hint: 'Se abrirá el menú de tu móvil: elige Instagram y después Publicación.', web: 'https://www.instagram.com/' },
+      wa_status: { net: 'WhatsApp', label: 'Estado', icon: 'fa-whatsapp', w: 1080, h: 1920, safeTop: 230, safeBottom: 260, hint: 'Se abrirá el menú de tu móvil: elige WhatsApp y después Mi estado.', web: 'https://web.whatsapp.com/' },
+      wa_chat: { net: 'WhatsApp', label: 'Chat', icon: 'fa-whatsapp', w: 1080, h: 1350, safeTop: 56, safeBottom: 56, hint: 'Se abrirá el menú de tu móvil: elige WhatsApp y el chat o grupo.', web: 'https://web.whatsapp.com/' },
+      x_post: { net: 'X', label: 'Post', icon: 'fa-x-twitter', w: 1600, h: 900, safeTop: 56, safeBottom: 56, hint: 'Se abrirá el menú de tu móvil: elige X y escribe tu post.', web: 'https://x.com/intent/post' },
+      snap: { net: 'Snapchat', label: 'Historia', icon: 'fa-snapchat', w: 1080, h: 1920, safeTop: 230, safeBottom: 300, hint: 'Se abrirá el menú de tu móvil: elige Snapchat y después Mi historia.', web: '' }
+    };
+    const SHARE_MAX_STATS = 6;
+
+    let sc = null;          // lo que se está compartiendo ahora
+    let scRenderId = 0;
+
+    // "J10 vs Getafe B" -> { round: 'Jornada 10', rival: 'Getafe B' }
+    function parseMatchLabel(label) {
+      const text = String(label || '').trim();
+      const roundName = (t) => String(t || '').replace(/^j(?:ornada)?\.?\s*(\d+)$/i, 'Jornada $1').trim();
+      let m = /^(.*?)\s*\b(?:vs|contra)\b\.?\s*(.+)$/i.exec(text);
+      if (m) return { round: roundName(m[1]), rival: m[2].trim() };
+      m = /^j(?:ornada)?\.?\s*(\d+)\s*[-·:,]?\s*(.*)$/i.exec(text);
+      if (m) return { round: `Jornada ${m[1]}`, rival: m[2].trim() };
+      return { round: text, rival: '' };
+    }
+
+    // Marcador con los goles de tu equipo primero: '3-1'. Vacío si no se ha cargado.
+    function scoreText(m) {
+      return m.goals_for == null || m.goals_against == null ? '' : `${Number(m.goals_for)}-${Number(m.goals_against)}`;
+    }
+
+    // Si hay marcador, manda él: 3-1 es victoria aunque no se marcara el resultado
+    function resultOf(score, fallback) {
+      const g = /^\s*(\d+)\s*[-:]\s*(\d+)\s*$/.exec(score || '');
+      if (!g) return fallback;
+      return Number(g[1]) > Number(g[2]) ? 'V' : (Number(g[1]) < Number(g[2]) ? 'D' : 'E');
+    }
+
+    function shareStatsOf(s, matchCount) {
+      const n = (key, label, value, text) => ({ key, label, value: Number(value) || 0, text: text || String(value) });
+      return [
+        matchCount ? n('games', 'Partidos', matchCount) : null,
+        matchCount && (s.wins + s.draws + s.defeats) ? n('record', 'V-E-D', 1, recordText(s)) : null,
+        n('goals', 'Goles', s.goals),
+        n('assists', 'Asistencias', s.assists),
+        n('minutes', 'Minutos', s.minutes, `${s.minutes}'`),
+        s.distanceGames ? n('distance', 'Distancia', s.distance, kmText(s.distance)) : null,
+        n('recoveries', 'Recuperaciones', s.recoveries),
+        n('duels', 'Duelos ganados', s.duelsWon),
+        n('passes', 'Pases', s.passes),
+        n('dribbles', 'Regates', s.dribbles),
+        n('headers', 'Remates de cabeza', s.headers)
+      ].filter(Boolean);
+    }
+
+    function sharePlayer(playerId) {
+      const me = activeState.profile || {};
+      if (!playerId || playerId === me.id) return { ...me, avatarUrl: activeState.avatarUrl, own: true };
+      return { ...(activeState.followed.find((p) => p.id === playerId) || {}), avatarUrl: '', own: false };
+    }
+
+    function openShareMatch(matchId) {
+      const m = activeState.matches.find((x) => x.id === matchId);
+      if (!m) return;
+      const parsed = parseMatchLabel(m.label);
+      const heat = Array.isArray(m.heatmap) && m.heatmap.some((v) => Number(v) > 0) ? m.heatmap : null;
+      startShareCard({
+        kind: 'match', round: parsed.round, rival: parsed.rival, score: scoreText(m),
+        date: m.match_date ? new Date(m.match_date).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+        season: seasonLabel(m.season), club: m.club || '', result: m.result || '', rating: Number(m.rating || 0),
+        heat, bars: null, stats: shareStatsOf(sumStats([m]), 0), player: sharePlayer(m.player_id)
+      });
+    }
+
+    function openShareSeason(idx) {
+      const entry = buildSeasons(activeState.matches || [])[idx];
+      if (!entry) return;
+      const s = sumStats(entry.matches);
+      startShareCard({
+        kind: 'season', round: 'Mi temporada', rival: '', score: '', date: '',
+        season: seasonLabel(entry.season), club: entry.club === 'Club sin indicar' ? '' : entry.club, result: '',
+        rating: s.ratingSum / entry.matches.length, heat: null,
+        bars: entry.matches.length > 1 ? entry.matches.slice(-12).map((m) => Number(m.rating || 0)) : null,
+        stats: shareStatsOf(s, entry.matches.length), player: sharePlayer(null)
+      });
+    }
+
+    function startShareCard(data) {
+      const minor = data.player.own ? /14/.test(data.player.age_group || '') : true;
+      const best = data.stats.filter((s) => s.value > 0).slice(0, SHARE_MAX_STATS);
+      sc = {
+        ...data, minor, format: 'ig_story', bg: 'night', photo: null, avatar: null, blob: null, url: '',
+        // En menores, por defecto solo el nombre de pila: ni foto ni club
+        name: minor ? 'first' : 'full',
+        show: { rating: true, visual: true, date: true, club: !minor, avatar: false },
+        picked: best.map((s) => s.key)
+      };
+      document.getElementById('shareCardTitle').textContent = data.kind === 'match' ? 'Comparte tu partido' : 'Comparte tu temporada';
+      document.getElementById('scMatchFields').classList.toggle('hidden', data.kind !== 'match');
+      document.getElementById('scRound').value = data.round;
+      document.getElementById('scRival').value = data.rival;
+      document.getElementById('scScore').value = data.score;
+      document.getElementById('scName').value = sc.name;
+      document.getElementById('scName').querySelector('[value="user"]').disabled = !data.player.username;
+      document.getElementById('scBg').value = 'night';
+      document.getElementById('scMinorOk').checked = false;
+      const box = document.getElementById('scMinorBox');
+      box.classList.toggle('hidden', !minor);
+      box.classList.toggle('flex', minor);
+      document.getElementById('scMinorText').textContent = data.player.own
+        ? 'He enseñado esta imagen a mi padre, madre o tutor y le parece bien que la publique.'
+        : 'Soy su padre, madre o tutor, o tengo su permiso, y he revisado los datos que salen en la imagen.';
+      document.getElementById('shareCardModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderShareControls();
+      renderShareImage();
+      if (data.player.avatarUrl) {
+        const current = sc;
+        loadImage(data.player.avatarUrl).then((img) => { current.avatar = img; if (sc === current) renderShareControls(); }).catch(() => {});
+      }
+    }
+
+    function closeShareCard() {
+      if (sc && sc.url) URL.revokeObjectURL(sc.url);
+      sc = null;
+      scRenderId += 1;
+      document.getElementById('shareCardModal').classList.add('hidden');
+      document.getElementById('scPreview').removeAttribute('src');
+      document.body.style.overflow = '';
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('No se pudo abrir la imagen'));
+        img.src = src;
+      });
+    }
+
+    // Solo ofrecemos el menú de compartir donde sirve de verdad: en móvil y tableta
+    function canShareImages() {
+      try {
+        if (!navigator.share || !navigator.canShare || !window.matchMedia('(pointer: coarse)').matches) return false;
+        return navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 'a.png', { type: 'image/png' })] });
+      } catch {
+        return false;
+      }
+    }
+
+    function shareChip(on, label, attrs) {
+      return `<button type="button" ${attrs} aria-pressed="${on}" class="px-2.5 sm:px-3 py-2 rounded-full border text-[13px] sm:text-sm font-semibold ${on ? 'bg-radarNeon/15 border-radarNeon text-radarNeon' : 'bg-[#050B14] border-slate-700 text-slate-300'}">${label}</button>`;
+    }
+
+    function renderShareControls() {
+      if (!sc) return;
+      const f = SHARE_FORMATS[sc.format];
+      document.getElementById('scFormats').innerHTML = Object.entries(SHARE_FORMATS).map(([k, v]) =>
+        shareChip(k === sc.format, `<i class="fa-brands ${v.icon} mr-1.5"></i>${v.net === 'X' ? 'X' : `${v.net} · ${v.label}`}`, `onclick="setShareFormat('${k}')"`)).join('');
+      const toggles = [['rating', 'Nota']];
+      if (sc.heat) toggles.push(['visual', 'Mapa de calor']);
+      if (sc.bars) toggles.push(['visual', 'Nota de cada partido']);
+      if (sc.date) toggles.push(['date', 'Fecha']);
+      if (sc.club) toggles.push(['club', 'Mi club']);
+      if (sc.avatar) toggles.push(['avatar', 'Mi foto de perfil']);
+      document.getElementById('scToggles').innerHTML = toggles.map(([k, label]) => shareChip(sc.show[k], label, `onclick="toggleShareField('${k}')"`)).join('');
+      document.getElementById('scStats').innerHTML = sc.stats.map((s) =>
+        shareChip(sc.picked.includes(s.key), `${esc(s.label)} <span class="opacity-70">${esc(s.text)}</span>`, `onclick="toggleShareStat('${s.key}')"`)).join('');
+      document.getElementById('scSize').textContent = `${f.net} · ${f.label} · ${f.w} × ${f.h} píxeles`;
+      const native = canShareImages();
+      document.getElementById('scShareBtn').innerHTML = native
+        ? `<i class="fa-brands ${f.icon} mr-2"></i>Compartir en ${f.net}`
+        : (f.web ? `<i class="fa-brands ${f.icon} mr-2"></i>Guardar imagen y abrir ${f.net}` : '<i class="fa-solid fa-download mr-2"></i>Guardar imagen');
+      document.getElementById('scHint').textContent = native
+        ? f.hint
+        : (f.web
+          ? `En el ordenador, guardamos la imagen y abrimos ${f.net} para que la añadas. Desde el móvil se comparte directamente.`
+          : 'Snapchat se publica desde el móvil: abre Radar11 allí y compártela directamente.');
+      document.getElementById('scSaveBtn').classList.toggle('hidden', !native);
+      document.getElementById('scCopyBtn').classList.toggle('hidden', !(navigator.clipboard && window.ClipboardItem));
+      document.getElementById('scCopyBtn').classList.toggle('col-span-2', !native);
+      updateShareButtons();
+    }
+
+    function updateShareButtons() {
+      const blocked = !sc || !sc.blob || (sc.minor && !document.getElementById('scMinorOk').checked);
+      ['scShareBtn', 'scSaveBtn', 'scCopyBtn'].forEach((id) => { document.getElementById(id).disabled = blocked; });
+    }
+
+    function setShareFormat(key) { sc.format = key; renderShareControls(); renderShareImage(); }
+
+    function toggleShareField(key) { sc.show[key] = !sc.show[key]; renderShareControls(); renderShareImage(); }
+
+    function toggleShareStat(key) {
+      if (sc.picked.includes(key)) sc.picked = sc.picked.filter((k) => k !== key);
+      else if (sc.picked.length >= SHARE_MAX_STATS) return toast(`Caben ${SHARE_MAX_STATS} estadísticas. Quita una para añadir otra.`, 'error');
+      else sc.picked.push(key);
+      renderShareControls();
+      renderShareImage();
+    }
+
+    // ---------- dibujo de la imagen ----------
+
+    function boxPath(c, x, y, w, h, r) {
+      const q = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + q, y);
+      c.arcTo(x + w, y, x + w, y + h, q);
+      c.arcTo(x + w, y + h, x, y + h, q);
+      c.arcTo(x, y + h, x, y, q);
+      c.arcTo(x, y, x + w, y, q);
+      c.closePath();
+    }
+
+    const sportFont = (px) => `800 ${px}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+    const textFont = (px, weight) => `${weight || 600} ${px}px Inter, Arial, sans-serif`;
+
+    // Escribe un texto reduciendo la letra (y, si no basta, cortando) para que quepa
+    function fitText(c, text, x, y, maxW, px, font, minPx) {
+      let size = px;
+      let t = String(text);
+      c.font = font(size);
+      while (size > (minPx || px * 0.5) && c.measureText(t).width > maxW) { size -= 2; c.font = font(size); }
+      while (t.length > 2 && c.measureText(t).width > maxW) t = `${t.replace(/…$/, '').slice(0, -1).trimEnd()}…`;
+      c.fillText(t, x, y);
+      return size;
+    }
+
+    function drawRadarLogo(c, x, y, size) {
+      const k = size / 100;
+      c.save();
+      c.translate(x, y);
+      c.scale(k, k);
+      c.beginPath(); c.arc(50, 50, 44, 0, Math.PI * 2);
+      c.fillStyle = '#050B14'; c.fill();
+      c.save(); c.clip();
+      c.fillStyle = '#fff';
+      [[50, 3, 66, 14, 58, 25, 42, 25, 34, 14], [94, 35, 89, 54, 76, 50, 75, 33, 86, 23], [6, 35, 14, 23, 25, 33, 24, 50, 11, 54], [22, 87, 13, 71, 26, 64, 38, 75, 34, 90], [78, 87, 66, 90, 62, 75, 74, 64, 87, 71]].forEach((p) => {
+        c.beginPath();
+        for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+        c.closePath(); c.fill();
+      });
+      c.restore();
+      c.beginPath(); c.arc(50, 50, 44, 0, Math.PI * 2);
+      c.strokeStyle = '#fff'; c.lineWidth = 4.5; c.stroke();
+      c.strokeStyle = '#00E676'; c.lineWidth = 2.6;
+      [26, 17, 8.5].forEach((r) => { c.beginPath(); c.arc(50, 50, r, 0, Math.PI * 2); c.stroke(); });
+      c.lineWidth = 3.2; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(50, 50); c.lineTo(78, 22); c.stroke();
+      c.fillStyle = '#00E676';
+      c.beginPath(); c.arc(50, 50, 4.2, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function drawCover(c, img, x, y, w, h) {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      const k = Math.max(w / iw, h / ih);
+      c.drawImage(img, x + (w - iw * k) / 2, y + (h - ih * k) / 2, iw * k, ih * k);
+    }
+
+    function drawBackground(c, W, H) {
+      c.fillStyle = '#050B14';
+      c.fillRect(0, 0, W, H);
+      if (sc.bg === 'photo' && sc.photo) {
+        drawCover(c, sc.photo, 0, 0, W, H);
+        const g = c.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(5,11,20,0.45)'); g.addColorStop(0.35, 'rgba(5,11,20,0.55)'); g.addColorStop(1, 'rgba(5,11,20,0.9)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        return;
+      }
+      if (sc.bg === 'grass') {
+        const band = H / 12;
+        for (let i = 0; i < 12; i += 1) { c.fillStyle = i % 2 ? '#0B3F25' : '#0E4A2C'; c.fillRect(0, i * band, W, band + 1); }
+        const g = c.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(4,18,10,0.25)'); g.addColorStop(1, 'rgba(4,18,10,0.75)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+      } else {
+        [[W * 0.95, H * 0.05, 0.32], [W * 0.02, H * 0.95, 0.24]].forEach(([x, y, a]) => {
+          const g = c.createRadialGradient(x, y, 0, x, y, Math.max(W, H) * 0.55);
+          g.addColorStop(0, `rgba(0,230,118,${a})`); g.addColorStop(1, 'rgba(0,230,118,0)');
+          c.fillStyle = g; c.fillRect(0, 0, W, H);
+        });
+      }
+      // Ondas de radar en la esquina
+      c.strokeStyle = 'rgba(0,230,118,0.16)'; c.lineWidth = 3;
+      for (let r = 120; r < W * 0.8; r += 120) { c.beginPath(); c.arc(W * 0.95, H * 0.05, r, 0, Math.PI * 2); c.stroke(); }
+    }
+
+    function drawPanel(c, x, y, w, h, r) {
+      boxPath(c, x, y, w, h, r);
+      c.fillStyle = 'rgba(5,11,20,0.62)'; c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 2; c.stroke();
+    }
+
+    function drawHeat(c, x, y, w, h) {
+      c.save();
+      boxPath(c, x, y, w, h, 24); c.clip();
+      c.fillStyle = '#0B3D24'; c.fillRect(x, y, w, h);
+      const cw = w / 6, ch = h / 3;
+      sc.heat.slice(0, 18).forEach((v, i) => {
+        const level = Math.max(0, Math.min(3, Number(v) || 0));
+        if (!level) return;
+        const cx = x + (i % 6 + 0.5) * cw, cy = y + (Math.floor(i / 6) + 0.5) * ch;
+        const color = ['', '0,230,118', '190,235,60', '255,196,40'][level];
+        c.save();
+        c.translate(cx, cy); c.scale(cw * 1.05, ch * 1.05);
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        const a = [0, 0.42, 0.6, 0.85][level];
+        g.addColorStop(0, `rgba(${color},${a})`); g.addColorStop(0.45, `rgba(${color},${a * 0.6})`); g.addColorStop(1, `rgba(${color},0)`);
+        c.fillStyle = g; c.fillRect(-1, -1, 2, 2);
+        c.restore();
+      });
+      c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 3;
+      const p = 14, ix = x + p, iy = y + p, iw = w - p * 2, ih = h - p * 2;
+      c.strokeRect(ix, iy, iw, ih);
+      c.beginPath(); c.moveTo(x + w / 2, iy); c.lineTo(x + w / 2, iy + ih); c.stroke();
+      c.beginPath(); c.arc(x + w / 2, y + h / 2, ih * 0.15, 0, Math.PI * 2); c.stroke();
+      const area = (ew, eh) => { c.strokeRect(ix, y + h / 2 - eh / 2, ew, eh); c.strokeRect(ix + iw - ew, y + h / 2 - eh / 2, ew, eh); };
+      area(iw * 0.15, ih * 0.6); area(iw * 0.055, ih * 0.28);
+      c.restore();
+    }
+
+    function drawBars(c, x, y, w, h) {
+      drawPanel(c, x, y, w, h, 24);
+      const n = sc.bars.length, pad = 28, gap = 14;
+      const bw = Math.min(110, (w - pad * 2 - gap * (n - 1)) / n);
+      const x0 = x + (w - (bw * n + gap * (n - 1))) / 2;
+      const base = y + h - pad, top = y + pad + 44;
+      const best = Math.max(...sc.bars);
+      sc.bars.forEach((v, i) => {
+        const bh = Math.max(10, (base - top) * Math.min(1, v / 10));
+        const bx = x0 + i * (bw + gap);
+        boxPath(c, bx, base - bh, bw, bh, 10);
+        c.fillStyle = v === best ? '#00E676' : 'rgba(0,230,118,0.4)'; c.fill();
+        c.fillStyle = '#fff'; c.textAlign = 'center';
+        fitText(c, fmtNum(v), bx + bw / 2, base - bh - 12, bw + gap - 4, 36, sportFont, 20);
+      });
+      c.textAlign = 'left';
+    }
+
+    function drawStats(c, stats, x, y, w, h, cols) {
+      const gap = 18, rows = Math.ceil(stats.length / cols);
+      const th = (h - gap * (rows - 1)) / rows;
+      stats.forEach((s, i) => {
+        const row = Math.floor(i / cols);
+        const inRow = Math.min(cols, stats.length - row * cols);
+        const tw = (w - gap * (inRow - 1)) / inRow;
+        const tx = x + (i - row * cols) * (tw + gap), ty = y + row * (th + gap);
+        drawPanel(c, tx, ty, tw, th, 24);
+        const big = Math.min(th * 0.56, 120), small = Math.max(22, Math.min(30, th * 0.18));
+        const top = ty + (th - big * 0.74 - small - 18) / 2;
+        c.textAlign = 'center';
+        c.fillStyle = '#fff';
+        fitText(c, s.text, tx + tw / 2, top + big * 0.74, tw - 32, big, sportFont, 30);
+        c.fillStyle = '#A9B7C9';
+        fitText(c, s.label, tx + tw / 2, top + big * 0.74 + 18 + small * 0.8, tw - 24, small, textFont, 18);
+        c.textAlign = 'left';
+      });
+    }
+
+    function shareName() {
+      const full = String(sc.player.full_name || '').trim();
+      if (sc.name === 'none') return '';
+      if (sc.name === 'user') return sc.player.username ? `@${sc.player.username}` : '';
+      return sc.name === 'first' ? full.split(/\s+/)[0] : full;
+    }
+
+    function drawHead(c, x, y, w) {
+      drawRadarLogo(c, x, y, 84);
+      c.textBaseline = 'alphabetic';
+      c.font = 'italic 800 64px "Barlow Condensed", "Arial Narrow", sans-serif';
+      c.fillStyle = '#fff'; c.fillText('Radar', x + 100, y + 63);
+      const rw = c.measureText('Radar').width;
+      c.fillStyle = '#00E676'; c.fillText('11', x + 104 + rw, y + 63);
+      c.textAlign = 'right'; c.fillStyle = '#CBD5E1'; c.font = textFont(30);
+      c.fillText(`Temporada ${sc.season}`, x + w, y + 55);
+      c.textAlign = 'left';
+      return 84;
+    }
+
+    // Un rival con nombre largo se parte en dos líneas en vez de cortarse
+    function titleLines(c, text, w, big) {
+      c.font = sportFont(big);
+      const wide = c.measureText(text).width;
+      if (wide <= w) return [{ text, size: big }];
+      if (wide <= w / 0.68) return [{ text, size: Math.floor(big * w / wide) }];
+      const words = text.split(' ');
+      let best = null;
+      for (let i = 1; i < words.length; i += 1) {
+        const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+        const m = Math.max(c.measureText(a).width, c.measureText(b).width);
+        if (!best || m < best.m) best = { a, b, m };
+      }
+      if (!best) return [{ text, size: big }];
+      const size = Math.min(big * 0.72, Math.floor(big * w / best.m));
+      return [{ text: best.a, size, next: true }, { text: best.b, size }];
+    }
+
+    // Título, rival y fecha. Devuelve la altura ocupada.
+    function drawTitle(c, x, y, w, big) {
+      const season = sc.kind === 'season';
+      const round = season ? '' : document.getElementById('scRound').value.trim();
+      const rival = season ? '' : document.getElementById('scRival').value.trim();
+      const score = season ? '' : document.getElementById('scScore').value.trim();
+      const main = season ? 'Mi temporada' : (rival ? `vs ${rival}` : (round || 'Mi partido'));
+      let cy = y;
+      if (rival && round) {
+        c.fillStyle = '#00E676';
+        cy += big * 0.36;
+        fitText(c, round.toUpperCase(), x, cy, w, big * 0.46, sportFont);
+        cy += big * 0.1;
+      }
+      c.fillStyle = '#fff';
+      titleLines(c, main.toUpperCase(), w, big).forEach((t) => {
+        cy += t.size * 0.8;
+        fitText(c, t.text, x, cy, w, t.size, sportFont);
+        cy += t.next ? t.size * 0.14 : 0;
+      });
+      const badge = { V: ['Victoria', '#00E676', '#04120A'], E: ['Empate', '#64748B', '#fff'], D: ['Derrota', '#DC4C4C', '#fff'] }[resultOf(score, sc.result)];
+      const line = sc.show.date && sc.date ? sc.date : '';
+      if (badge || score || line) {
+        cy += 28;
+        let bx = x;
+        const rowH = score ? 104 : 56;
+        if (score) {
+          c.fillStyle = '#00E676';
+          c.font = sportFont(136);
+          const text = score.replace(/\s*[-:]\s*/, ' - ');
+          c.fillText(text, bx, cy + 100);
+          bx += c.measureText(text).width + 34;
+        }
+        const by = cy + (rowH - 56) / 2;
+        if (badge) {
+          c.font = textFont(32, 700);
+          const bw = c.measureText(badge[0]).width + 44;
+          boxPath(c, bx, by, bw, 56, 16);
+          c.fillStyle = badge[1]; c.fill();
+          c.fillStyle = badge[2]; c.fillText(badge[0], bx + 22, by + 40);
+          bx += bw + 22;
+        }
+        if (line) { c.fillStyle = '#CBD5E1'; fitText(c, line, bx, by + 39, x + w - bx, 30, textFont, 18); }
+        cy += rowH;
+      }
+      return cy - y;
+    }
+
+    // Jugador a la izquierda y nota a la derecha. Devuelve la altura ocupada (0 si no hay nada).
+    function drawPlayer(c, x, y, w) {
+      const name = shareName();
+      const club = sc.show.club ? sc.club : '';
+      const photo = sc.show.avatar && sc.avatar;
+      if (!name && !club && !photo && !sc.show.rating) return 0;
+      const H = 150;
+      let tx = x;
+      const right = sc.show.rating ? 200 : 0;
+      if (sc.show.rating) {
+        boxPath(c, x + w - 180, y, 180, H, 30);
+        c.fillStyle = '#00E676'; c.fill();
+        c.fillStyle = '#04120A'; c.textAlign = 'center';
+        c.font = textFont(26, 700); c.fillText(sc.kind === 'season' ? 'Nota media' : 'Nota', x + w - 90, y + 40);
+        c.font = sportFont(104); c.fillText(fmtNum(sc.rating), x + w - 90, y + 126);
+        c.textAlign = 'left';
+      }
+      if (photo) {
+        c.save(); c.beginPath(); c.arc(x + 66, y + H / 2, 66, 0, Math.PI * 2); c.clip();
+        drawCover(c, sc.avatar, x, y + H / 2 - 66, 132, 132); c.restore();
+        c.strokeStyle = '#00E676'; c.lineWidth = 5; c.beginPath(); c.arc(x + 66, y + H / 2, 66, 0, Math.PI * 2); c.stroke();
+        tx = x + 156;
+      }
+      const tw = x + w - right - tx;
+      if (name) {
+        c.fillStyle = '#fff';
+        fitText(c, sc.name === 'user' ? name : name.toUpperCase(), tx, y + (club ? 72 : 96), tw, 72, sportFont, 38);
+      }
+      if (club) { c.fillStyle = '#00E676'; fitText(c, club, tx, y + (name ? 118 : 90), tw, 34, textFont, 22); }
+      return H;
+    }
+
+    function drawFoot(c, x, bottom, w) {
+      c.font = textFont(28, 700); c.fillStyle = '#00E676'; c.fillText('radar11.club', x, bottom);
+      c.textAlign = 'right'; c.font = textFont(26, 500); c.fillStyle = '#CBD5E1';
+      c.fillText('El talento merece ser visto', x + w, bottom);
+      c.textAlign = 'left';
+    }
+
+    // Reparte el espacio entre estadísticas y mapa de calor (o gráfico de notas)
+    function drawData(c, x, y, w, h) {
+      const stats = sc.picked.map((k) => sc.stats.find((s) => s.key === k)).filter(Boolean);
+      const visual = sc.show.visual && (sc.heat || sc.bars);
+      const cols = stats.length === 4 ? (visual ? 4 : 2) : 3;
+      const rows = Math.ceil(stats.length / cols);
+      let sh = 0;
+      if (stats.length) {
+        const maxTile = visual ? 134 : 260;
+        sh = Math.min(visual ? h * 0.52 : h, rows * maxTile + (rows - 1) * 18);
+      }
+      const vh = visual ? h - sh - (sh ? 24 : 0) : 0;
+      const label = sc.heat ? 'Mapa de calor' : 'Nota de cada partido';
+      const total = visual ? h : sh;
+      let cy = y + (h - total) / 2;
+      if (stats.length) { drawStats(c, stats, x, cy, w, sh, cols); cy += sh + 24; }
+      if (visual) {
+        c.fillStyle = '#CBD5E1'; c.font = textFont(26); c.fillText(label, x, cy + 24);
+        if (sc.heat) { c.textAlign = 'right'; c.fillText('Ataca hacia la derecha', x + w, cy + 24); c.textAlign = 'left'; }
+        const ph = vh - 42;
+        if (sc.heat) drawHeat(c, x, cy + 42, w, ph); else drawBars(c, x, cy + 42, w, ph);
+      }
+    }
+
+    function drawShareCard(canvas) {
+      const f = SHARE_FORMATS[sc.format];
+      const W = f.w, H = f.h;
+      canvas.width = W; canvas.height = H;
+      const c = canvas.getContext('2d');
+      drawBackground(c, W, H);
+      const x = 60, w = W - 120, top = f.safeTop, bottom = H - f.safeBottom;
+      if (W > H) {
+        const lw = 660, gap = 60, rx = x + lw + gap;
+        drawHead(c, x, top, lw);
+        const th = drawTitle(c, x, top + 150, lw, 130);
+        drawPlayer(c, x, Math.max(top + 150 + th + 50, bottom - 240), lw);
+        drawFoot(c, x, bottom, lw);
+        drawData(c, rx, top, W - 60 - rx, bottom - top);
+        return;
+      }
+      let y = top + drawHead(c, x, top, w) + 40;
+      y += drawTitle(c, x, y, w, 132) + 36;
+      const ph = drawPlayer(c, x, y, w);
+      if (ph) y += ph + 30;
+      drawData(c, x, y, w, bottom - 58 - y);
+      drawFoot(c, x, bottom, w);
+    }
+
+    async function renderShareImage() {
+      const id = ++scRenderId;
+      sc.blob = null;
+      updateShareButtons();
+      try {
+        await Promise.all([sportFont(80), 'italic 800 64px "Barlow Condensed"', textFont(30), textFont(30, 700), textFont(26, 500)].map((f) => document.fonts.load(f, 'Aáñ0')));
+      } catch { /* sin conexión: se usa la letra del sistema */ }
+      if (id !== scRenderId || !sc) return;
+      const canvas = document.createElement('canvas');
+      drawShareCard(canvas);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (id !== scRenderId || !sc) return;
+      if (!blob) return toast('No se pudo crear la imagen. Prueba sin foto.', 'error');
+      if (sc.url) URL.revokeObjectURL(sc.url);
+      sc.blob = blob;
+      sc.url = URL.createObjectURL(blob);
+      document.getElementById('scPreview').src = sc.url;
+      updateShareButtons();
+    }
+
+    function shareFileName() {
+      const base = sc.kind === 'season' ? `temporada-${sc.season}` : ['radar11', document.getElementById('scRound').value, document.getElementById('scRival').value].join('-');
+      const slug = base.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return `${slug || 'radar11'}-${sc.format.replace('_', '-')}.png`;
+    }
+
+    function saveBlob(blob, name) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+
+    function saveCardImage() {
+      if (!sc || !sc.blob) return;
+      saveBlob(sc.blob, shareFileName());
+      toast('Imagen guardada');
+    }
+
+    async function copyCardImage() {
+      if (!sc || !sc.blob) return;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': sc.blob })]);
+        toast('Imagen copiada. Pégala donde quieras publicarla.');
+      } catch {
+        toast('No se pudo copiar. Usa «Guardar imagen».', 'error');
+      }
+    }
+
+    async function shareCardNow() {
+      if (!sc || !sc.blob) return;
+      const f = SHARE_FORMATS[sc.format];
+      if (!canShareImages()) {
+        if (f.web) window.open(f.web, '_blank', 'noopener');
+        saveCardImage();
+        return;
+      }
+      try {
+        // Solo la imagen, sin texto: con texto añadido, algunas apps no aceptan la foto
+        await navigator.share({ files: [new File([sc.blob], shareFileName(), { type: 'image/png' })] });
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        toast('No se pudo abrir el menú de compartir. Guarda la imagen y súbela desde la app.', 'error');
+      }
+    }
+
+    let scTypeTimer = null;
+    ['scRound', 'scRival', 'scScore'].forEach((id) => document.getElementById(id).addEventListener('input', () => {
+      if (!sc) return;
+      sc.blob = null;
+      updateShareButtons();
+      clearTimeout(scTypeTimer);
+      scTypeTimer = setTimeout(() => { if (sc) renderShareImage(); }, 250);
+    }));
+    document.getElementById('scName').addEventListener('change', (e) => { if (sc) { sc.name = e.target.value; renderShareImage(); } });
+    document.getElementById('scBg').addEventListener('change', (e) => {
+      if (!sc) return;
+      if (e.target.value === 'photo' && !sc.photo) {
+        e.target.value = sc.bg;
+        document.getElementById('scPhotoInput').click();
+        return;
+      }
+      sc.bg = e.target.value;
+      renderShareImage();
+    });
+    document.getElementById('scPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file || !sc) return;
+      const current = sc;
+      try {
+        const url = URL.createObjectURL(await resizeImageToBlob(file, 1920));
+        const img = await loadImage(url);
+        URL.revokeObjectURL(url);
+        if (sc !== current) return;
+        sc.photo = img;
+        sc.bg = 'photo';
+        document.getElementById('scBg').value = 'photo';
+        renderShareImage();
+      } catch (err) {
+        toast(friendlyError(err), 'error');
+      }
+    });
+    document.getElementById('scMinorOk').addEventListener('change', updateShareButtons);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sc) closeShareCard(); });
+
     // ---------- redes sociales y app ----------
 
     function renderSocialLinks() {
@@ -2767,6 +3451,8 @@
         </div>`;
         return;
       }
+      // Los entrenadores no pueden publicar datos de sus jugadores; las familias, sí
+      const isFamily = (activeState.profile || {}).role === 'family';
       const nameOf = (pid) => (activeState.followed.find((p) => p.id === pid) || {}).full_name || 'Jugador';
       box.innerHTML = matches.slice().reverse().map((m) => {
         const clips = Array.isArray(m.highlights) ? m.highlights.length : 0;
@@ -2778,6 +3464,7 @@
               <p class="text-xs text-slate-300">${esc(m.note || '')}</p>
               <p class="text-xs text-slate-400">${Number(m.minutes || 0)}' · ${Number(m.goals || 0)} goles · ${Number(m.assists || 0)} asistencias · ${Number(m.recoveries || 0)} recuperaciones · ${clips} destacados</p>
               ${video ? `<a href="${esc(video)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-radarNeon underline">Ver vídeo</a>` : ''}
+              ${isFamily ? `<button type="button" onclick="openShareMatch('${esc(m.id)}')" class="block pt-1 text-sm font-bold text-radarNeon"><i class="fa-solid fa-share-nodes mr-1.5"></i>Compartir en redes</button>` : ''}
             </div>
             <span class="px-3 py-2 rounded-xl bg-radarNeon text-[#050B14] text-sm font-extrabold self-start sm:self-auto">Nota ${Number(m.rating || 0).toFixed(1)}</span>
           </div>`;
@@ -3176,28 +3863,18 @@
 
     // ---------- formulario de partido piloto ----------
 
-    function updateLegalCopy() {
-      const ageStatus = document.getElementById('ageStatus').value;
-      const rgpdLabel = document.getElementById('rgpdLabel');
-      if (ageStatus === 'Menor de edad (solicita padre/madre/tutor)') {
-        rgpdLabel.innerHTML = 'He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad</a> y confirmo que actúo como padre, madre o tutor legal. *';
-      } else {
-        rgpdLabel.innerHTML = 'He leído y acepto la <a href="/privacidad.html" target="_blank" class="text-radarNeon underline hover:text-white">Política de Privacidad</a> para coordinar el contacto. *';
-      }
-    }
-
     const pilotForm = document.getElementById('pilotForm');
     pilotForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('coordinatorName').value.trim();
-      const club = document.getElementById('clubName').value.trim() || 'Solicitud individual';
+      const club = document.getElementById('clubName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const email = document.getElementById('email').value.trim();
       const ageStatus = document.getElementById('ageStatus').value;
       const rgpdChecked = document.getElementById('rgpd').checked;
       const formError = document.getElementById('formError');
 
-      if (!name || !phone || !email || !rgpdChecked) {
+      if (!name || !club || !phone || !email || !rgpdChecked) {
         formError.textContent = 'Rellena los campos obligatorios y acepta la política de privacidad.';
         formError.classList.remove('hidden');
         return;
@@ -3244,6 +3921,7 @@
     });
 
     renderSocialLinks();
+    renderAbout(true);
     setupInstallApp();
 
     (async () => {
