@@ -62,6 +62,7 @@
       <button class="tab" data-tab="partidos">Partidos cargados</button>
       <button class="tab" data-tab="registros">Registros</button>
       <button class="tab" data-tab="pilotos">Partido piloto</button>
+      <button class="tab" data-tab="denuncias">Denuncias <span id="reportsCount" class="hidden ml-1 px-1.5 rounded-full bg-red-500 text-white text-xs"></span></button>
     </nav>
 
     <!-- PEDIDOS -->
@@ -168,6 +169,15 @@
         <th>Fecha</th><th>Nombre</th><th>Club</th><th>Cargo</th><th>Teléfono</th><th>Correo</th><th>Estado</th>
       </tr></thead><tbody id="pilotsBody"></tbody></table></div>
     </section>
+
+    <!-- DENUNCIAS DE MENSAJES -->
+    <section id="tab-denuncias" class="hidden bg-radarCard border border-slate-800 rounded-3xl p-5 space-y-3">
+      <h2 class="text-lg font-extrabold text-white">Mensajes denunciados en los grupos</h2>
+      <p class="text-sm text-slate-400">Los chats son privados: aquí solo ves los mensajes que alguien ha denunciado.</p>
+      <div class="overflow-x-auto"><table class="w-full"><thead><tr>
+        <th>Fecha</th><th>Mensaje</th><th>Lo escribió</th><th>Lo denuncia</th><th>Motivo</th><th>Estado</th><th></th>
+      </tr></thead><tbody id="reportsBody"></tbody></table></div>
+    </section>
   </div>
 
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl"></div>
@@ -180,7 +190,7 @@
     const LINK_STATUSES = ['Pendiente de análisis', 'En análisis', 'Analizado', 'Rechazado'];
     const PILOT_STATUSES = ['Nueva', 'Contactado', 'Piloto hecho', 'Cliente', 'Descartado'];
     const ROLE = { player: 'Jugador', family: 'Familia', coach: 'Entrenador' };
-    const state = { me: null, profiles: [], links: [], matches: [], pilots: [] };
+    const state = { me: null, profiles: [], links: [], matches: [], pilots: [], reports: [] };
 
     const $ = (id) => document.getElementById(id);
     const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -236,16 +246,17 @@
 
     // ---- datos
     async function loadAll() {
-      const [p, l, m, pi] = await Promise.all([
+      const [p, l, m, pi, rep] = await Promise.all([
         sb.from('profiles').select('*').order('created_at', { ascending: false }),
         sb.from('match_links').select('*').order('created_at', { ascending: false }),
         sb.from('matches').select('*').order('created_at', { ascending: false }),
-        sb.from('pilot_requests').select('*').order('created_at', { ascending: false })
+        sb.from('pilot_requests').select('*').order('created_at', { ascending: false }),
+        sb.from('group_reports').select('*').order('created_at', { ascending: false })
       ]);
       const err = p.error || l.error || m.error || pi.error;
       if (err) toast('Error cargando datos: ' + err.message + ' (¿has ejecutado supabase/schema.sql?)', true);
-      state.profiles = p.data || []; state.links = l.data || []; state.matches = m.data || []; state.pilots = pi.data || [];
-      renderStats(); renderLinks(); renderMatches(); renderProfiles(); renderPilots(); fillPlayerSelect();
+      state.profiles = p.data || []; state.links = l.data || []; state.matches = m.data || []; state.pilots = pi.data || []; state.reports = rep.data || [];
+      renderStats(); renderLinks(); renderMatches(); renderProfiles(); renderPilots(); renderReports(); fillPlayerSelect();
     }
 
     function renderStats() {
@@ -456,6 +467,25 @@
         <td>${esc([p.club, p.category].filter(Boolean).join(' · '))}</td>
         <td>${esc(p.position || '')}</td>
       </tr>`).join('') : '<tr><td colspan="9" class="text-slate-500">Sin resultados.</td></tr>';
+    }
+
+    function renderReports() {
+      const open = state.reports.filter((x) => x.status === 'Nueva').length;
+      $('reportsCount').textContent = open;
+      $('reportsCount').classList.toggle('hidden', !open);
+      $('reportsBody').innerHTML = state.reports.length ? state.reports.map((x) => `<tr>
+        <td class="whitespace-nowrap">${fmtDate(x.created_at)}</td>
+        <td class="max-w-xs break-words">${esc(x.message_text)}</td>
+        <td>${esc(nameOf(x.message_user))}</td><td>${esc(nameOf(x.reporter))}</td><td>${esc(x.reason)}</td><td>${esc(x.status)}</td>
+        <td class="whitespace-nowrap">${x.status === 'Nueva' ? `<button class="btn2" onclick="resolveReport('${x.id}', true)">Borrar mensaje</button> <button class="btn2" onclick="resolveReport('${x.id}', false)">Está bien</button>` : ''}</td>
+      </tr>`).join('') : '<tr><td colspan="7" class="text-slate-500">No hay denuncias.</td></tr>';
+    }
+
+    async function resolveReport(id, del) {
+      if (del && !confirm('¿Borrar este mensaje del grupo?')) return;
+      const { error } = await sb.rpc('resolve_report', { rid: id, delete_message: del });
+      if (error) return toast(error.message, true);
+      toast(del ? 'Mensaje borrado' : 'Denuncia revisada'); loadAll();
     }
 
     function renderPilots() {
